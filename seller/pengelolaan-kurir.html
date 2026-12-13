@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengelolaan Kurir | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'dark-green-active': '#3B7043',
+            'light-green': '#E7EDE4',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'danger': '#C53030'
+          },
+          fontFamily: {
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .modal-overlay {
+      background: rgba(0, 0, 0, .48);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-content {
+      animation: slideUp .2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(25px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .5;
+    }
+  </style>
+</head>
+
+<body class="bg-cream-background text-main-text antialiased">
+
+  <div class="max-w-[430px] min-h-screen mx-auto bg-cream-background relative pb-8">
+
+    <!-- HEADER -->
+    <header class="bg-dark-green text-white px-5 pt-6 pb-7 rounded-b-[24px] shadow-sm">
+      <div class="flex items-center gap-3">
+        <button
+          id="btn-back"
+          type="button"
+          class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center active:scale-95 transition"
+          aria-label="Kembali ke beranda"
+        >
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+
+        <div class="min-w-0">
+          <p class="text-xs text-green-100">Pesanan Seller</p>
+          <h1 class="text-xl font-bold">Pengelolaan Kurir</h1>
+          <p class="text-xs text-green-100 mt-1">Atur pengiriman pesanan pelanggan</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-4 pt-5 space-y-5">
+
+      <!-- RINGKASAN -->
+      <section class="grid grid-cols-3 gap-2">
+        <div class="bg-white rounded-2xl p-3 border border-light-green shadow-sm">
+          <p class="text-[10px] leading-4 text-secondary-text">Menunggu Kurir</p>
+          <p id="count-menunggu" class="text-2xl font-bold text-dark-green mt-1">0</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 border border-light-green shadow-sm">
+          <p class="text-[10px] leading-4 text-secondary-text">Kurir Ditugaskan</p>
+          <p id="count-ditugaskan" class="text-2xl font-bold mt-1">0</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3 border border-light-green shadow-sm">
+          <p class="text-[10px] leading-4 text-secondary-text">Sedang Diantar</p>
+          <p id="count-diantar" class="text-2xl font-bold text-dark-green-active mt-1">0</p>
+        </div>
+      </section>
+
+      <!-- DAFTAR PESANAN -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="font-semibold text-base">Daftar Pesanan</h2>
+            <p class="text-xs text-secondary-text mt-0.5">Pesanan dengan metode pengiriman kurir</p>
+          </div>
+
+          <span id="orders-total-badge" class="text-xs bg-light-green text-dark-green px-3 py-1 rounded-full font-semibold">
+            0 pesanan
+          </span>
+        </div>
+
+        <div id="orders-list" class="space-y-3"></div>
+
+        <div id="empty-state" hidden class="bg-white border border-light-green rounded-2xl p-6 text-center">
+          <div class="w-14 h-14 rounded-full bg-light-green text-dark-green mx-auto flex items-center justify-center">
+            <span class="material-symbols-outlined text-3xl">local_shipping</span>
+          </div>
+          <h3 class="font-semibold mt-3">Belum Ada Pesanan Kurir</h3>
+          <p class="text-xs text-secondary-text mt-1 leading-5">
+            Pesanan dengan metode pengiriman kurir akan muncul di halaman ini.
+          </p>
+          <a href="./pesanan.html" class="inline-flex mt-4 bg-dark-green text-white rounded-full px-5 py-2.5 text-xs font-semibold">
+            Lihat Semua Pesanan
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MODAL PILIH KURIR -->
+    <div id="modal-picker" hidden class="modal-overlay fixed inset-0 z-50 flex items-end justify-center">
+      <div class="modal-content bg-cream-background w-full max-w-[430px] rounded-t-[24px] p-5 pb-8 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center border-b border-light-green pb-3">
+          <div>
+            <h2 class="font-bold text-lg">Pilih Kurir</h2>
+            <p id="picker-order-id" class="text-xs text-secondary-text mt-1"></p>
+          </div>
+
+          <button id="btn-close-picker" class="w-9 h-9 rounded-full bg-white flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div id="courier-options" class="space-y-3 mt-4"></div>
+      </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI -->
+    <div id="modal-confirm" hidden class="modal-overlay fixed inset-0 z-[60] flex items-end justify-center">
+      <div class="modal-content bg-white w-full max-w-[430px] rounded-t-[24px] p-5 pb-8">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-bold text-lg">Konfirmasi Kurir</h2>
+          <button id="btn-close-confirm" class="w-9 h-9 rounded-full bg-cream-background flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="bg-cream-background rounded-2xl p-4 space-y-3 border border-light-green">
+          <div class="flex justify-between gap-3 text-sm">
+            <span class="text-secondary-text">ID Pesanan</span>
+            <strong id="confirm-order-id"></strong>
+          </div>
+
+          <div class="flex justify-between gap-3 text-sm">
+            <span class="text-secondary-text">Pembeli</span>
+            <strong id="confirm-buyer"></strong>
+          </div>
+
+          <div class="border-t border-light-green pt-3">
+            <p class="text-xs text-secondary-text">Kurir terpilih</p>
+            <p id="confirm-courier" class="font-semibold text-dark-green mt-1"></p>
+            <p id="confirm-phone" class="text-xs text-secondary-text mt-1"></p>
+          </div>
+
+          <div class="border-t border-light-green pt-3">
+            <p class="text-xs text-secondary-text">Alamat tujuan</p>
+            <p id="confirm-address" class="text-sm mt-1"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <button id="btn-cancel-confirm" class="rounded-full border border-light-green py-3 text-sm font-semibold">
+            Batal
+          </button>
+
+          <button id="btn-submit-confirm" class="rounded-full bg-dark-green text-white py-3 text-sm font-semibold">
+            Tugaskan Kurir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETAIL PENGIRIMAN -->
+    <div id="modal-detail" hidden class="modal-overlay fixed inset-0 z-50 flex items-end justify-center">
+      <div class="modal-content bg-cream-background w-full max-w-[430px] rounded-t-[24px] p-5 pb-8 max-h-[90vh] overflow-y-auto">
+
+        <div class="flex items-center justify-between border-b border-light-green pb-3">
+          <div>
+            <h2 class="font-bold text-lg">Detail Pengiriman</h2>
+            <p id="detail-order-id" class="text-xs text-dark-green mt-1"></p>
+          </div>
+
+          <button id="btn-close-detail" class="w-9 h-9 rounded-full bg-white flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <!-- INFORMASI PESANAN -->
+        <div class="bg-white rounded-2xl border border-light-green p-4 mt-4 space-y-3">
+          <div class="flex justify-between gap-3">
+            <div>
+              <p class="text-xs text-secondary-text">Nama Pembeli</p>
+              <p id="detail-buyer" class="font-semibold text-sm mt-1"></p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-secondary-text">Total Pesanan</p>
+              <p id="detail-total" class="font-bold text-dark-green text-sm mt-1"></p>
+            </div>
+          </div>
+
+          <div class="border-t border-light-green pt-3">
+            <p class="text-xs text-secondary-text">Produk</p>
+            <p id="detail-items" class="text-sm mt-1"></p>
+          </div>
+
+          <div class="border-t border-light-green pt-3">
+            <p class="text-xs text-secondary-text">Alamat Pengiriman</p>
+            <p id="detail-address" class="text-sm mt-1"></p>
+          </div>
+        </div>
+
+        <!-- INFORMASI KURIR -->
+        <div class="bg-white rounded-2xl border border-light-green p-4 mt-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-semibold text-sm">Informasi Kurir</h3>
+            <span id="detail-courier-status" class="text-[10px] bg-light-green text-dark-green rounded-full px-3 py-1 font-semibold"></span>
+          </div>
+
+          <div id="detail-courier-info" class="mt-3"></div>
+
+          <button id="btn-contact-courier" class="hidden w-full mt-3 rounded-full bg-light-green text-dark-green py-2.5 text-xs font-semibold flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">call</span>
+            Hubungi Kurir
+          </button>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="bg-white rounded-2xl border border-light-green p-4 mt-3">
+          <div class="flex justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Progres Pengiriman</h3>
+            <span id="detail-stage-pill" class="text-[10px] bg-light-green text-dark-green rounded-full px-3 py-1 font-semibold"></span>
+          </div>
+
+          <ol id="delivery-timeline" class="mt-4 space-y-4"></ol>
+
+          <button id="btn-advance-status" class="w-full mt-4 bg-yellow-accent text-dark-green rounded-full py-3 text-sm font-semibold flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">fast_forward</span>
+            Perbarui Status Pengiriman
+          </button>
+        </div>
+
+        <button id="btn-change-courier" class="w-full mt-3 border border-dark-green text-dark-green rounded-full py-3 text-sm font-semibold">
+          Ganti Kurir
+        </button>
+
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed z-[100] bottom-6 left-1/2 -translate-x-1/2 bg-main-text text-white text-xs px-5 py-3 rounded-full shadow-xl whitespace-nowrap max-w-[90vw]">
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SELLER_ORDERS_KEY = 'hyperlocal_seller_orders_v1';
+      const COURIER_ORDERS_KEY = 'hyperlocal_seller_courier_orders_v1';
+
+      const STAGES = [
+        {
+          key: 'menunggu_kurir',
+          label: 'Menunggu Kurir',
+          description: 'Pesanan menunggu penugasan kurir.'
+        },
+        {
+          key: 'kurir_ditugaskan',
+          label: 'Kurir Ditugaskan',
+          description: 'Penjual sudah memilih kurir.'
+        },
+        {
+          key: 'kurir_menuju_penjual',
+          label: 'Kurir Menuju Penjual',
+          description: 'Kurir sedang menuju lokasi penjual.'
+        },
+        {
+          key: 'pesanan_diambil_kurir',
+          label: 'Pesanan Diambil Kurir',
+          description: 'Kurir sudah mengambil pesanan.'
+        },
+        {
+          key: 'dalam_perjalanan',
+          label: 'Dalam Perjalanan',
+          description: 'Pesanan sedang diantar ke pembeli.'
+        },
+        {
+          key: 'pesanan_diterima',
+          label: 'Pesanan Diterima',
+          description: 'Pembeli sudah menerima pesanan.'
+        }
+      ];
+
+      const COURIERS = [
+        {
+          id: 'KUR01',
+          name: 'Andi Saputra',
+          initials: 'AS',
+          phone: '081234567890',
+          vehicle: 'Sepeda Motor',
+          status: 'Tersedia',
+          estimate: 'Estimasi jemput 5 menit'
+        },
+        {
+          id: 'KUR02',
+          name: 'Budi Santoso',
+          initials: 'BS',
+          phone: '081398765432',
+          vehicle: 'Sepeda Motor',
+          status: 'Tersedia',
+          estimate: 'Estimasi jemput 10 menit'
+        },
+        {
+          id: 'KUR03',
+          name: 'Dimas Pratama',
+          initials: 'DP',
+          phone: '081544332211',
+          vehicle: 'Sepeda Motor',
+          status: 'Sedang Bertugas',
+          estimate: 'Sedang mengantar pesanan lain'
+        }
+      ];
+
+      let orders = [];
+      let activeOrderId = null;
+      let pendingCourier = null;
+      let toastTimer = null;
+
+      const $ = id => document.getElementById(id);
+
+      const modalPicker = $('modal-picker');
+      const modalConfirm = $('modal-confirm');
+      const modalDetail = $('modal-detail');
+
+      function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function (char) {
+          return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+          }[char];
+        });
+      }
+
+      function rupiah(value) {
+        return 'Rp' + Number(value || 0).toLocaleString('id-ID');
+      }
+
+      function showToast(message) {
+        const toast = $('toast');
+        toast.textContent = message;
+        toast.hidden = false;
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 2500);
+      }
+
+      function loadArray(key) {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || '[]');
+          return Array.isArray(value) ? value : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function saveOrders() {
+        try {
+          localStorage.setItem(SELLER_ORDERS_KEY, JSON.stringify(orders));
+
+          const courierOrders = orders.filter(order => !order.isPickup);
+          localStorage.setItem(COURIER_ORDERS_KEY, JSON.stringify(courierOrders));
+
+          return true;
+        } catch (error) {
+          showToast('Gagal menyimpan perubahan pesanan.');
+          return false;
+        }
+      }
+
+      function getOrderId(order) {
+        return String(order.id || order.orderId || order.order_id || '');
+      }
+
+      function getBuyerName(order) {
+        return order.buyerName ||
+          order.customerName ||
+          order.customer_name ||
+          order.namaPembeli ||
+          'Pembeli';
+      }
+
+      function getAddress(order) {
+        return order.address ||
+          order.deliveryAddress ||
+          order.shippingAddress ||
+          order.alamat ||
+          'Alamat belum tersedia';
+      }
+
+      function getItems(order) {
+        if (order.itemsSummary) return order.itemsSummary;
+        if (order.itemsText) return order.itemsText;
+
+        if (Array.isArray(order.items)) {
+          return order.items.map(item => {
+            const name = item.name || item.productName || item.nama || 'Produk';
+            const quantity = item.quantity || item.qty || 1;
+            const unit = item.unit ? ' ' + item.unit : '';
+            return name + ' ' + quantity + unit;
+          }).join(', ');
+        }
+
+        return 'Detail produk belum tersedia';
+      }
+
+      function getTotal(order) {
+        return Number(
+          order.total ??
+          order.totalPrice ??
+          order.grandTotal ??
+          order.total_payment ??
+          order.subtotal ??
+          0
+        );
+      }
+
+      function isPickupOrder(order) {
+        const method = String(
+          order.deliveryMethod ||
+          order.delivery_method ||
+          order.shippingMethod ||
+          ''
+        ).toLowerCase();
+
+        return order.isPickup === true ||
+          method.includes('ambil sendiri') ||
+          method.includes('pickup');
+      }
+
+      function normalizeOrder(order) {
+        const id = getOrderId(order);
+        const courier = order.courier || null;
+
+        let status = order.deliveryStatus || order.delivery_status || '';
+
+        if (!status && courier) {
+          status = 'kurir_ditugaskan';
+        }
+
+        if (!status) {
+          status = 'menunggu_kurir';
+        }
+
+        return {
+          ...order,
+          id: id,
+          buyerName: getBuyerName(order),
+          address: getAddress(order),
+          itemsSummary: getItems(order),
+          total: getTotal(order),
+          deliveryMethod: order.deliveryMethod || order.delivery_method || 'Pengiriman Kurir',
+          isPickup: isPickupOrder(order),
+          courier: courier,
+          deliveryStatus: status
+        };
+      }
+
+      function loadOrders() {
+        const sellerOrders = loadArray(SELLER_ORDERS_KEY);
+        const courierOrders = loadArray(COURIER_ORDERS_KEY);
+
+        let source = sellerOrders.length ? sellerOrders : courierOrders;
+
+        if (sellerOrders.length && courierOrders.length) {
+          source = sellerOrders.map(order => {
+            const savedCourierOrder = courierOrders.find(
+              item => getOrderId(item) === getOrderId(order)
+            );
+
+            if (!savedCourierOrder) return order;
+
+            return {
+              ...order,
+              courier: savedCourierOrder.courier || order.courier,
+              deliveryStatus: savedCourierOrder.deliveryStatus || order.deliveryStatus
+            };
+          });
+        }
+
+        return source.map(normalizeOrder).filter(order => {
+          return order.id && !order.isPickup && (
+            String(order.deliveryMethod).toLowerCase().includes('kurir') ||
+            order.courier ||
+            order.deliveryStatus !== 'siap_diambil'
+          );
+        });
+      }
+
+      function getStage(status) {
+        const index = STAGES.findIndex(stage => stage.key === status);
+        return index < 0 ? 0 : index;
+      }
+
+      function getStatusLabel(order) {
+        if (order.deliveryStatus === 'siap_dikirim') {
+          return 'Menunggu Kurir';
+        }
+
+        const index = getStage(order.deliveryStatus);
+        return STAGES[index].label;
+      }
+
+      function statusClass(status) {
+        if (status === 'menunggu_kurir' || status === 'siap_dikirim') {
+          return 'bg-yellow-100 text-yellow-800';
+        }
+
+        if (status === 'pesanan_diterima') {
+          return 'bg-dark-green text-white';
+        }
+
+        return 'bg-light-green text-dark-green';
+      }
+
+      function updateSummary() {
+        let waiting = 0;
+        let assigned = 0;
+        let delivering = 0;
+
+        orders.forEach(order => {
+          if (order.deliveryStatus === 'menunggu_kurir' ||
+              order.deliveryStatus === 'siap_dikirim') {
+            waiting++;
+          } else if (order.deliveryStatus === 'kurir_ditugaskan') {
+            assigned++;
+          } else if (
+            ['kurir_menuju_penjual', 'pesanan_diambil_kurir', 'dalam_perjalanan'].includes(order.deliveryStatus)
+          ) {
+            delivering++;
+          }
+        });
+
+        $('count-menunggu').textContent = waiting;
+        $('count-ditugaskan').textContent = assigned;
+        $('count-diantar').textContent = delivering;
+        $('orders-total-badge').textContent = orders.length + ' pesanan';
+      }
+
+      function renderOrders() {
+        updateSummary();
+
+        const list = $('orders-list');
+        const empty = $('empty-state');
+
+        if (!orders.length) {
+          list.innerHTML = '';
+          empty.hidden = false;
+          return;
+        }
+
+        empty.hidden = true;
+
+        list.innerHTML = orders.map(order => {
+          const id = escapeHTML(order.id);
+          const buyer = escapeHTML(order.buyerName);
+          const items = escapeHTML(order.itemsSummary);
+          const address = escapeHTML(order.address);
+          const status = escapeHTML(getStatusLabel(order));
+          const badge = statusClass(order.deliveryStatus);
+
+          let action = '';
+
+          if (order.deliveryStatus === 'menunggu_kurir' ||
+              order.deliveryStatus === 'siap_dikirim') {
+            action = `
+              <button
+                type="button"
+                data-action="assign"
+                data-id="${id}"
+                class="w-full bg-dark-green text-white rounded-full py-3 text-xs font-semibold flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-base">two_wheeler</span>
+                Pilih Kurir
+              </button>
+            `;
+          } else {
+            action = `
+              <button
+                type="button"
+                data-action="detail"
+                data-id="${id}"
+                class="w-full bg-light-green text-dark-green rounded-full py-3 text-xs font-semibold flex items-center justify-center gap-2"
+              >
+                <span class="material-symbols-outlined text-base">local_shipping</span>
+                Detail Pengiriman
+              </button>
+            `;
+          }
+
+          return `
+            <article class="bg-white rounded-2xl p-4 border border-light-green shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-dark-green">#${id}</span>
+                <span class="${badge} rounded-full px-3 py-1 text-[10px] font-semibold">
+                  ${status}
+                </span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-semibold text-sm">${buyer}</p>
+                  <p class="font-bold text-sm text-dark-green">${rupiah(order.total)}</p>
+                </div>
+                <p class="text-xs text-secondary-text mt-1">${items}</p>
+              </div>
+
+              <div class="border-t border-light-green pt-3 space-y-2">
+                <div class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-dark-green text-base">location_on</span>
+                  <p class="text-xs leading-5">${address}</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary-text text-base">local_shipping</span>
+                  <p class="text-xs text-secondary-text">Pengiriman Kurir</p>
+                </div>
+
+                ${order.courier ? `
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-dark-green text-base">person</span>
+                    <p class="text-xs">Kurir: <strong>${escapeHTML(order.courier.name)}</strong></p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="border-t border-light-green pt-3">
+                ${action}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openPicker(orderId) {
+        const order = orders.find(item => item.id === orderId);
+        if (!order) return;
+
+        activeOrderId = orderId;
+        pendingCourier = null;
+
+        $('picker-order-id').textContent = 'Untuk pesanan #' + order.id;
+
+        $('courier-options').innerHTML = COURIERS.map(courier => {
+          const available = courier.status === 'Tersedia';
+
+          return `
+            <div class="bg-white rounded-2xl border border-light-green p-3 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-dark-green text-white flex items-center justify-center font-bold text-sm shrink-0">
+                ${escapeHTML(courier.initials)}
+              </div>
+
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold text-sm">${escapeHTML(courier.name)}</p>
+                <p class="text-[10px] text-secondary-text mt-1">
+                  ${escapeHTML(courier.vehicle)} · ${escapeHTML(courier.phone)}
+                </p>
+                <p class="text-[10px] mt-1 ${available ? 'text-dark-green' : 'text-danger'}">
+                  ${escapeHTML(courier.estimate)}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                data-courier-id="${courier.id}"
+                ${available ? '' : 'disabled'}
+                class="btn-select-courier rounded-full px-4 py-2 text-xs font-semibold ${available ? 'bg-dark-green text-white' : 'bg-gray-100 text-gray-500'}"
+              >
+                Pilih
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        modalPicker.hidden = false;
+      }
+
+      function openConfirmation(courier) {
+        const order = orders.find(item => item.id === activeOrderId);
+        if (!order) return;
+
+        pendingCourier = courier;
+
+        $('confirm-order-id').textContent = '#' + order.id;
+        $('confirm-buyer').textContent = order.buyerName;
+        $('confirm-courier').textContent = courier.name;
+        $('confirm-phone').textContent = courier.phone;
+        $('confirm-address').textContent = order.address;
+
+        modalPicker.hidden = true;
+        modalConfirm.hidden = false;
+      }
+
+      function assignCourier() {
+        const order = orders.find(item => item.id === activeOrderId);
+
+        if (!order || !pendingCourier) {
+          showToast('Pilih kurir terlebih dahulu.');
+          return;
+        }
+
+        order.courier = {
+          id: pendingCourier.id,
+          name: pendingCourier.name,
+          phone: pendingCourier.phone,
+          vehicle: pendingCourier.vehicle
+        };
+
+        order.deliveryStatus = 'kurir_ditugaskan';
+        order.courierAssignedAt = new Date().toISOString();
+
+        if (!saveOrders()) return;
+
+        modalConfirm.hidden = true;
+        pendingCourier = null;
+
+        renderOrders();
+        showToast('Kurir berhasil ditugaskan.');
+
+        openDetail(order.id);
+      }
+
+      function openDetail(orderId) {
+        const order = orders.find(item => item.id === orderId);
+        if (!order) return;
+
+        activeOrderId = orderId;
+
+        const stageIndex = getStage(order.deliveryStatus);
+        const currentStage = STAGES[stageIndex];
+
+        $('detail-order-id').textContent = '#' + order.id;
+        $('detail-buyer').textContent = order.buyerName;
+        $('detail-total').textContent = rupiah(order.total);
+        $('detail-items').textContent = order.itemsSummary;
+        $('detail-address').textContent = order.address;
+        $('detail-stage-pill').textContent = currentStage.label;
+
+        $('detail-courier-status').textContent = order.courier
+          ? 'Kurir Ditugaskan'
+          : 'Belum Ada Kurir';
+
+        if (order.courier) {
+          $('detail-courier-info').innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-light-green text-dark-green flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl">two_wheeler</span>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">${escapeHTML(order.courier.name)}</p>
+                <p class="text-xs text-secondary-text mt-1">${escapeHTML(order.courier.vehicle || 'Sepeda Motor')}</p>
+                <p class="text-xs text-secondary-text">${escapeHTML(order.courier.phone)}</p>
+              </div>
+            </div>
+          `;
+
+          $('btn-contact-courier').classList.remove('hidden');
+        } else {
+          $('detail-courier-info').innerHTML = `
+            <p class="text-xs text-secondary-text">
+              Belum ada kurir yang ditugaskan untuk pesanan ini.
+            </p>
+          `;
+
+          $('btn-contact-courier').classList.add('hidden');
+        }
+
+        $('delivery-timeline').innerHTML = STAGES.map((stage, index) => {
+          const completed = index <= stageIndex;
+          const current = index === stageIndex;
+
+          return `
+            <li class="flex gap-3">
+              <div class="flex flex-col items-center">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+                  completed
+                    ? 'bg-dark-green text-white'
+                    : 'bg-gray-100 text-secondary-text border border-gray-200'
+                }">
+                  <span class="material-symbols-outlined text-sm">
+                    ${completed ? 'check' : 'radio_button_unchecked'}
+                  </span>
+                </div>
+                ${index < STAGES.length - 1 ? `
+                  <div class="w-0.5 h-8 ${index < stageIndex ? 'bg-dark-green' : 'bg-gray-200'}"></div>
+                ` : ''}
+              </div>
+
+              <div class="pb-2">
+                <p class="text-xs font-semibold ${current ? 'text-dark-green' : completed ? 'text-main-text' : 'text-secondary-text'}">
+                  ${stage.label}
+                  ${current ? '<span class="text-[9px] ml-1 text-dark-green">(Saat ini)</span>' : ''}
+                </p>
+                <p class="text-[10px] text-secondary-text mt-1">${stage.description}</p>
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        const finished = stageIndex >= STAGES.length - 1;
+
+        $('btn-advance-status').hidden = finished || !order.courier;
+        $('btn-change-courier').hidden = finished;
+
+        modalDetail.hidden = false;
+      }
+
+      function advanceStatus() {
+        const order = orders.find(item => item.id === activeOrderId);
+        if (!order || !order.courier) return;
+
+        const currentIndex = getStage(order.deliveryStatus);
+
+        if (currentIndex >= STAGES.length - 1) {
+          showToast('Pesanan sudah diterima pembeli.');
+          return;
+        }
+
+        order.deliveryStatus = STAGES[currentIndex + 1].key;
+        order.deliveryUpdatedAt = new Date().toISOString();
+
+        if (!saveOrders()) return;
+
+        renderOrders();
+        openDetail(order.id);
+
+        showToast('Status pengiriman diperbarui.');
+      }
+
+      function closeAllModals() {
+        modalPicker.hidden = true;
+        modalConfirm.hidden = true;
+        modalDetail.hidden = true;
+      }
+
+      // KEMBALI KE BERANDA SELLER
+      $('btn-back').addEventListener('click', function () {
+        window.location.href = './dashboard.html';
+      });
+
+      // AKSI PADA KARTU PESANAN
+      $('orders-list').addEventListener('click', function (event) {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+
+        const id = button.dataset.id;
+
+        if (button.dataset.action === 'assign') {
+          openPicker(id);
+        }
+
+        if (button.dataset.action === 'detail') {
+          openDetail(id);
+        }
+      });
+
+      // PILIH KURIR
+      $('courier-options').addEventListener('click', function (event) {
+        const button = event.target.closest('[data-courier-id]');
+        if (!button || button.disabled) return;
+
+        const courier = COURIERS.find(item => item.id === button.dataset.courierId);
+        if (courier) openConfirmation(courier);
+      });
+
+      // TUTUP MODAL
+      $('btn-close-picker').addEventListener('click', () => {
+        modalPicker.hidden = true;
+      });
+
+      $('btn-close-confirm').addEventListener('click', () => {
+        modalConfirm.hidden = true;
+      });
+
+      $('btn-cancel-confirm').addEventListener('click', () => {
+        modalConfirm.hidden = true;
+        if (activeOrderId) openPicker(activeOrderId);
+      });
+
+      $('btn-close-detail').addEventListener('click', () => {
+        modalDetail.hidden = true;
+      });
+
+      // KONFIRMASI PENUGASAN
+      $('btn-submit-confirm').addEventListener('click', assignCourier);
+
+      // PERBARUI STATUS
+      $('btn-advance-status').addEventListener('click', advanceStatus);
+
+      // GANTI KURIR
+      $('btn-change-courier').addEventListener('click', function () {
+        modalDetail.hidden = true;
+        if (activeOrderId) openPicker(activeOrderId);
+      });
+
+      // HUBUNGI KURIR MELALUI TELEPON
+      $('btn-contact-courier').addEventListener('click', function () {
+        const order = orders.find(item => item.id === activeOrderId);
+        if (!order || !order.courier) return;
+
+        const phone = String(order.courier.phone || '').replace(/\D/g, '');
+        if (!phone) {
+          showToast('Nomor telepon kurir belum tersedia.');
+          return;
+        }
+
+        window.location.href = 'tel:' + phone;
+      });
+
+      // TUTUP MODAL KETIKA AREA GELAP DIKLIK
+      [modalPicker, modalConfirm, modalDetail].forEach(modal => {
+        modal.addEventListener('click', function (event) {
+          if (event.target === modal) {
+            modal.hidden = true;
+          }
+        });
+      });
+
+      // TUTUP MODAL DENGAN TOMBOL ESC
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeAllModals();
+      });
+
+      // MUAT DATA AWAL
+      orders = loadOrders();
+      renderOrders();
+
+    })();
+  </script>
+
+</body>
+</html>

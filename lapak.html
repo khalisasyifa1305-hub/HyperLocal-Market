@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lapak | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'light-green': '#E7EDE4',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'main-text': '#292929',
+            'secondary-text': '#757575'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+    }
+
+    .toast {
+      animation: fade .2s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-cream-background text-main-text">
+
+<div class="max-w-[430px] mx-auto min-h-screen pb-28">
+
+  <!-- HEADER LAPAK -->
+  <header class="relative h-48">
+
+    <img
+      id="stall-cover"
+      src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85"
+      alt="Suasana pasar"
+      class="w-full h-full object-cover"
+    >
+
+    <div class="absolute inset-0 bg-dark-green/55"></div>
+
+    <div class="absolute inset-x-0 top-0 p-4 flex justify-between">
+
+      <button id="stall-back"
+        class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow"
+        aria-label="Kembali">
+
+        <span class="material-symbols-outlined">arrow_back</span>
+
+      </button>
+
+      <button id="share-stall"
+        class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow"
+        aria-label="Bagikan lapak">
+
+        <span class="material-symbols-outlined">share</span>
+
+      </button>
+
+    </div>
+
+    <div class="absolute bottom-4 left-4 text-white">
+
+      <p class="text-xs">HyperLocal Market</p>
+
+      <h1 id="stall-title" class="font-bold text-xl">
+        Pasar Sayur Bu Rina
+      </h1>
+
+      <p id="stall-address" class="text-xs">
+        Pasar Mencos · Blok B No. 12
+      </p>
+
+    </div>
+
+  </header>
+
+
+  <main class="px-4 -mt-3 relative space-y-4">
+
+    <!-- INFORMASI LAPAK -->
+    <section class="bg-white rounded-xl p-3 shadow-sm">
+
+      <div class="flex items-center gap-3">
+
+        <img
+          id="seller-image"
+          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=200&q=80"
+          alt="Foto pedagang"
+          class="w-14 h-14 rounded-full object-cover"
+        >
+
+        <div class="flex-1 min-w-0">
+
+          <h2 id="seller-name" class="font-semibold text-sm">
+            Lapak Bu Rina
+          </h2>
+
+          <p class="text-xs text-secondary-text">
+            Pedagang bahan pangan segar
+          </p>
+
+          <span class="text-[10px] text-dark-green">
+            ● Buka · 05.00–17.00 WIB
+          </span>
+
+        </div>
+
+        <button id="follow-stall"
+          aria-pressed="false"
+          class="w-9 h-9 rounded-full bg-light-green text-dark-green">
+
+          <span id="follow-icon" class="material-symbols-outlined">
+            favorite
+          </span>
+
+        </button>
+
+      </div>
+
+      <div class="grid grid-cols-3 bg-cream-background rounded-lg mt-3 py-3 text-center">
+
+        <div>
+          <b class="text-sm">4.9 ★</b>
+          <p class="text-[10px] text-secondary-text">128 ulasan</p>
+        </div>
+
+        <div>
+          <b class="text-sm">0,4 km</b>
+          <p class="text-[10px] text-secondary-text">Jarak</p>
+        </div>
+
+        <div>
+          <b id="stall-product-count" class="text-sm">10</b>
+          <p class="text-[10px] text-secondary-text">Produk</p>
+        </div>
+
+      </div>
+
+      <p id="stall-description" class="text-xs text-secondary-text mt-3">
+        Blok B No. 12, Pasar Mencos. Menyediakan sayuran, buah, dan bumbu dapur.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 mt-3">
+
+        <button id="chat-seller"
+          class="bg-dark-green text-white rounded-full py-2 text-xs font-semibold">
+
+          <span class="material-symbols-outlined text-sm">chat</span>
+          Chat Penjual
+
+        </button>
+
+        <button id="stall-info"
+          class="bg-light-green text-dark-green rounded-full py-2 text-xs font-semibold">
+
+          <span class="material-symbols-outlined text-sm">info</span>
+          Info Lapak
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- PENCARIAN -->
+    <form id="search-form"
+      class="bg-white rounded-xl p-3 flex items-center gap-2 shadow-sm">
+
+      <span class="material-symbols-outlined text-secondary-text">
+        search
+      </span>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Cari produk di lapak ini..."
+        class="border-0 p-0 w-full text-sm focus:ring-0"
+      >
+
+      <button type="button" id="clear-search"
+        class="text-secondary-text"
+        aria-label="Hapus pencarian">
+
+        <span class="material-symbols-outlined text-lg">close</span>
+
+      </button>
+
+    </form>
+
+
+    <!-- KATEGORI -->
+    <section>
+
+      <h2 class="font-semibold text-sm mb-2">
+        Kategori
+      </h2>
+
+      <div id="filters"
+        class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+
+        <button class="filter-chip shrink-0 px-3 py-2 rounded-full text-xs border bg-dark-green text-white"
+          data-filter="Semua">Semua</button>
+
+        <button class="filter-chip shrink-0 px-3 py-2 rounded-full text-xs border bg-white"
+          data-filter="Sayuran">Sayuran</button>
+
+        <button class="filter-chip shrink-0 px-3 py-2 rounded-full text-xs border bg-white"
+          data-filter="Buah">Buah</button>
+
+        <button class="filter-chip shrink-0 px-3 py-2 rounded-full text-xs border bg-white"
+          data-filter="Bumbu">Bumbu</button>
+
+      </div>
+
+    </section>
+
+
+    <!-- DAFTAR PRODUK -->
+    <section>
+
+      <div class="flex justify-between items-center mb-2">
+
+        <div>
+          <h2 class="font-semibold text-sm">
+            Produk di Lapak
+          </h2>
+
+          <p class="text-[10px] text-secondary-text">
+            Pilihan produk segar hari ini
+          </p>
+        </div>
+
+        <span id="count" class="text-[11px] text-secondary-text">
+          10 produk
+        </span>
+
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-2 gap-3"></div>
+
+      <div id="empty" hidden
+        class="bg-white rounded-xl p-6 text-center">
+
+        <span class="material-symbols-outlined text-3xl text-secondary-text">
+          search_off
+        </span>
+
+        <p class="font-semibold text-sm mt-2">
+          Produk tidak ditemukan
+        </p>
+
+        <p class="text-xs text-secondary-text mt-1">
+          Coba kata kunci atau kategori lainnya.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- NAVBAR DASHBOARD -->
+  <div id="buyer-navbar"></div>
+
+
+  <!-- TOAST -->
+  <div id="toast" hidden
+    class="toast fixed bottom-20 left-1/2 -translate-x-1/2 bg-main-text text-white rounded-full px-4 py-2 text-xs shadow-lg z-50">
+  </div>
+
+</div>
+
+
+<script>
+
+// DATA PRODUK
+const products = [
+  {
+    id: 'tomat-merah',
+    name: 'Tomat Merah',
+    category: 'Sayuran',
+    price: 10000,
+    unit: 'kg',
+    stock: 15,
+    oldPrice: 14000,
+    badge: 'Segar Hari Ini',
+    market: 'Pasar Mencos',
+    seller: 'Pasar Sayur Bu Rina',
+    image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'bayam-segar',
+    name: 'Bayam Segar',
+    category: 'Sayuran',
+    price: 5000,
+    unit: 'ikat',
+    stock: 24,
+    badge: 'Panen Pagi',
+    market: 'Pasar Mencos',
+    seller: 'Pasar Sayur Bu Rina',
+    image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'wortel',
+    name: 'Wortel',
+    category: 'Sayuran',
+    price: 12000,
+    unit: 'kg',
+    stock: 18,
+    badge: 'Segar Hari Ini',
+    market: 'Pasar Rumput',
+    seller: 'Pedagang Pasar Rumput',
+    image: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'cabai-merah',
+    name: 'Cabai Merah',
+    category: 'Bumbu',
+    price: 35000,
+    unit: 'kg',
+    stock: 8,
+    oldPrice: 42000,
+    badge: 'Baru Dipetik',
+    market: 'Pasar Rumput',
+    seller: 'Pedagang Pasar Rumput',
+    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'kentang',
+    name: 'Kentang',
+    category: 'Sayuran',
+    price: 16000,
+    unit: 'kg',
+    stock: 20,
+    badge: 'Stok Tersedia',
+    market: 'Pasar Rumput',
+    seller: 'Pedagang Pasar Rumput',
+    image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'pisang',
+    name: 'Pisang',
+    category: 'Buah',
+    price: 18000,
+    unit: 'sisir',
+    stock: 12,
+    badge: 'Segar Hari Ini',
+    market: 'Pasar Mencos',
+    seller: 'Pasar Sayur Bu Rina',
+    image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'bawang-merah',
+    name: 'Bawang Merah',
+    category: 'Bumbu',
+    price: 28000,
+    unit: 'kg',
+    stock: 15,
+    badge: 'Segar Hari Ini',
+    market: 'Pasar Mencos',
+    seller: 'Pasar Sayur Bu Rina',
+    image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'timun-segar',
+    name: 'Timun Segar',
+    category: 'Sayuran',
+    price: 9000,
+    unit: 'kg',
+    stock: 10,
+    badge: 'Stok Tersedia',
+    market: 'Pasar Rumput',
+    seller: 'Pedagang Pasar Rumput',
+    image: 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'jeruk',
+    name: 'Jeruk',
+    category: 'Buah',
+    price: 18000,
+    unit: 'kg',
+    stock: 14,
+    badge: 'Segar Hari Ini',
+    market: 'Pasar Mencos',
+    seller: 'Pasar Sayur Bu Rina',
+    image: 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=700&q=85'
+  },
+  {
+    id: 'brokoli',
+    name: 'Brokoli',
+    category: 'Sayuran',
+    price: 22000,
+    unit: 'kg',
+    stock: 7,
+    badge: 'Stok Tersedia',
+    market: 'Pasar Rumput',
+    seller: 'Pedagang Pasar Rumput',
+    image: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=85'
+  }
+];
+
+
+// DATA LAPAK
+const stalls = {
+  'Pasar Mencos': {
+    title: 'Pasar Sayur Bu Rina',
+    seller: 'Lapak Bu Rina',
+    address: 'Pasar Mencos · Blok B No. 12',
+    description: 'Blok B No. 12, Pasar Mencos. Menyediakan sayuran, buah, dan bumbu dapur.',
+    location: 'Blok B No. 12'
+  },
+
+  'Pasar Rumput': {
+    title: 'Lapak Pasar Rumput',
+    seller: 'Pedagang Pasar Rumput',
+    address: 'Pasar Rumput · Blok A No. 05',
+    description: 'Blok A No. 05, Pasar Rumput. Menyediakan berbagai sayuran dan bumbu segar.',
+    location: 'Blok A No. 05'
+  }
+};
+
+
+const $ = id => document.getElementById(id);
+
+const rupiah = number =>
+  'Rp' + Number(number).toLocaleString('id-ID');
+
+let activeCategory = 'Semua';
+
+const params = new URLSearchParams(window.location.search);
+const requestedMarket = params.get('pasar') || 'Pasar Mencos';
+
+const currentStall = stalls[requestedMarket] || stalls['Pasar Mencos'];
+
+const stallProducts = products.filter(product =>
+  product.market === (stalls[requestedMarket] ? requestedMarket : 'Pasar Mencos')
+);
+
+
+// TOAST
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    $('toast').hidden = true;
+  }, 2200);
+}
+
+
+// SET INFORMASI LAPAK
+function setStallInfo() {
+  $('stall-title').textContent = currentStall.title;
+  $('stall-address').textContent = currentStall.address;
+  $('seller-name').textContent = currentStall.seller;
+  $('stall-description').textContent = currentStall.description;
+
+  $('stall-product-count').textContent = stallProducts.length;
+
+  document.title = currentStall.title + ' | HyperLocal Market';
+
+  const favoriteList = JSON.parse(
+    localStorage.getItem('hyperlocal_market_favorite_stores_v1') || '[]'
+  );
+
+  const isFavorite = favoriteList.includes(requestedMarket);
+
+  $('follow-stall').setAttribute('aria-pressed', isFavorite);
+  $('follow-stall').classList.toggle('text-red-500', isFavorite);
+
+  $('follow-icon').style.fontVariationSettings =
+    isFavorite ? "'FILL' 1" : "'FILL' 0";
+}
+
+
+// RENDER PRODUK
+function renderProducts() {
+  const keyword = $('search').value.trim().toLowerCase();
+
+  const filtered = stallProducts.filter(product => {
+    const matchCategory =
+      activeCategory === 'Semua' ||
+      product.category === activeCategory;
+
+    const matchSearch =
+      product.name.toLowerCase().includes(keyword);
+
+    return matchCategory && matchSearch;
+  });
+
+  $('product-grid').innerHTML = '';
+
+  $('count').textContent = filtered.length + ' produk';
+  $('empty').hidden = filtered.length > 0;
+
+  filtered.forEach(product => {
+    const card = document.createElement('article');
+
+    card.className =
+      'product-card bg-white rounded-xl p-2 shadow-sm flex flex-col cursor-pointer';
+
+    card.innerHTML = `
+      <img
+        src="${product.image}"
+        alt="${product.name}"
+        loading="lazy"
+        class="w-full h-28 object-cover rounded-lg"
+      >
+
+      <div class="pt-2 flex-1">
+
+        <span class="text-[10px] text-dark-green bg-light-green px-2 py-1 rounded-full">
+          ${product.badge}
+        </span>
+
+        <h3 class="text-sm font-semibold mt-2">
+          ${product.name}
+        </h3>
+
+        <p class="text-[11px] text-secondary-text">
+          Stok: ${product.stock} ${product.unit}
+        </p>
+
+      </div>
+
+      <div class="flex items-center justify-between gap-1 pt-2">
+
+        <div>
+          <b class="text-xs text-dark-green">
+            ${rupiah(product.price)}/${product.unit}
+          </b>
+
+          ${product.oldPrice ? `
+            <del class="block text-[10px] text-secondary-text">
+              ${rupiah(product.oldPrice)}
+            </del>
+          ` : ''}
+        </div>
+
+        <button
+          class="quick-add w-8 h-8 rounded-full bg-dark-green text-white flex items-center justify-center"
+          aria-label="Tambah ${product.name} ke keranjang">
+
+          <span class="material-symbols-outlined">add</span>
+
+        </button>
+
+      </div>
+    `;
+
+    // KLIK KARTU PRODUK
+    card.addEventListener('click', function () {
+      window.location.href =
+        'detail-produk.html?produk=' + encodeURIComponent(product.name);
+    });
+
+    // TOMBOL TAMBAH KE KERANJANG
+    card.querySelector('.quick-add').addEventListener('click', function (event) {
+      event.stopPropagation();
+      addToCart(product);
+    });
+
+    $('product-grid').appendChild(card);
+  });
+}
+
+
+// TAMBAH KE KERANJANG
+function addToCart(product) {
+  let cart = [];
+
+  try {
+    cart = JSON.parse(
+      localStorage.getItem('hyperlocal_market_cart_v1') || '[]'
+    );
+
+    if (!Array.isArray(cart)) {
+      cart = [];
+    }
+  } catch (error) {
+    cart = [];
+  }
+
+  const cartId = product.id + '-' +
+    ('1 ' + product.unit).toLowerCase().replace(/\s+/g, '-');
+
+  const existing = cart.find(item => item.id === cartId);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: cartId,
+      name: product.name,
+      seller: product.seller,
+      price: product.price,
+      unit: '1 ' + product.unit,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem(
+    'hyperlocal_market_cart_v1',
+    JSON.stringify(cart)
+  );
+
+  toast(product.name + ' ditambahkan ke keranjang');
+}
+
+
+// FILTER KATEGORI
+document.querySelectorAll('.filter-chip').forEach(button => {
+  button.addEventListener('click', function () {
+    activeCategory = button.dataset.filter;
+
+    document.querySelectorAll('.filter-chip').forEach(item => {
+      item.className =
+        'filter-chip shrink-0 px-3 py-2 rounded-full text-xs border bg-white';
+    });
+
+    button.className =
+      'filter-chip shrink-0 px-3 py-2 rounded-full text-xs border bg-dark-green text-white';
+
+    renderProducts();
+  });
+});
+
+
+// PENCARIAN
+$('search').addEventListener('input', renderProducts);
+
+$('search-form').addEventListener('submit', function(event) {
+  event.preventDefault();
+  renderProducts();
+});
+
+$('clear-search').onclick = function() {
+  $('search').value = '';
+  renderProducts();
+};
+
+
+// FAVORIT LAPAK
+$('follow-stall').onclick = function() {
+  let favorites = [];
+
+  try {
+    favorites = JSON.parse(
+      localStorage.getItem('hyperlocal_market_favorite_stores_v1') || '[]'
+    );
+
+    if (!Array.isArray(favorites)) {
+      favorites = [];
+    }
+  } catch (error) {
+    favorites = [];
+  }
+
+  const index = favorites.indexOf(requestedMarket);
+
+  if (index === -1) {
+    favorites.push(requestedMarket);
+    toast('Lapak disimpan ke favorit');
+  } else {
+    favorites.splice(index, 1);
+    toast('Lapak dihapus dari favorit');
+  }
+
+  localStorage.setItem(
+    'hyperlocal_market_favorite_stores_v1',
+    JSON.stringify(favorites)
+  );
+
+  const active = favorites.includes(requestedMarket);
+
+  $('follow-stall').setAttribute('aria-pressed', active);
+  $('follow-stall').classList.toggle('text-red-500', active);
+
+  $('follow-icon').style.fontVariationSettings =
+    active ? "'FILL' 1" : "'FILL' 0";
+};
+
+
+// CHAT PENJUAL
+const SELLER_WHATSAPP = '';
+
+$('chat-seller').onclick = function() {
+  const message =
+    'Halo, saya ingin bertanya mengenai produk di ' +
+    currentStall.title +
+    '. Apakah produknya masih tersedia?';
+
+  const url = SELLER_WHATSAPP
+    ? 'https://wa.me/' + SELLER_WHATSAPP + '?text=' + encodeURIComponent(message)
+    : 'https://wa.me/?text=' + encodeURIComponent(message);
+
+  window.open(url, '_blank', 'noopener');
+};
+
+
+// INFO LAPAK
+$('stall-info').onclick = function() {
+  toast(currentStall.address + ' · Buka 05.00–17.00 WIB');
+};
+
+
+// BAGIKAN LAPAK
+$('share-stall').onclick = async function() {
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: currentStall.title,
+        text: 'Lihat lapak ini di HyperLocal Market',
+        url: location.href
+      });
+    } else {
+      await navigator.clipboard.writeText(location.href);
+      toast('Tautan lapak disalin');
+    }
+  } catch (error) {
+    toast('Gunakan menu berbagi browser');
+  }
+};
+
+
+// KEMBALI
+$('stall-back').onclick = function() {
+  if (history.length > 1) {
+    history.back();
+  } else {
+    location.href = 'buyer/dashboard.html';
+  }
+};
+
+
+// JALANKAN HALAMAN
+setStallInfo();
+renderProducts();
+
+
+// MEMUAT NAVBAR DARI DASHBOARD
+fetch('buyer/navbar.html')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Navbar gagal dimuat');
+    }
+
+    return response.text();
+  })
+  .then(html => {
+    const navbarContainer = $('buyer-navbar');
+    navbarContainer.innerHTML = html;
+
+    // Sesuaikan alamat navigasi untuk halaman root
+    navbarContainer.querySelectorAll('a').forEach(link => {
+      const href = link.getAttribute('href');
+
+      if (!href) return;
+
+      if (href.includes('dashboard.html')) {
+        link.setAttribute('href', 'buyer/dashboard.html');
+      } else if (href.includes('pesanan.html')) {
+        link.setAttribute('href', 'pesanan.html');
+      } else if (href.includes('keranjang.html')) {
+        link.setAttribute('href', 'keranjang.html');
+      } else if (href.includes('profil.html')) {
+        link.setAttribute('href', 'profil.html');
+      }
+    });
+
+    // Jalankan ulang script navbar
+    navbarContainer.querySelectorAll('script').forEach(oldScript => {
+      const newScript = document.createElement('script');
+
+      Array.from(oldScript.attributes).forEach(attribute => {
+        newScript.setAttribute(attribute.name, attribute.value);
+      });
+
+      newScript.textContent = oldScript.textContent;
+      oldScript.replaceWith(newScript);
+    });
+  })
+  .catch(error => {
+    console.error('Navbar error:', error);
+  });
+
+</script>
+
+</body>
+</html>

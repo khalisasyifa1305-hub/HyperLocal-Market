@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'on-dark-green': '#FFFFFF',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'surface': '#FFFFFF',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'light-green': '#E7EDE4',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '14px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-lg': '16px',
+          },
+          fontFamily: {
+            'title': ['Poppins', 'sans-serif'],
+            'product': ['Poppins', 'sans-serif'],
+            'body': ['Poppins', 'sans-serif'],
+            'heading': ['Poppins', 'sans-serif'],
+            'price': ['Poppins', 'sans-serif'],
+          },
+          fontSize: {
+            'section-title': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'product-name': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'body-md': ['13px', { lineHeight: '18px' }],
+            'body-sm': ['11px', { lineHeight: '16px' }],
+            'price': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+          }
+        }
+      }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body class="bg-light-green text-main-text font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-green relative pb-40 overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-dark-green px-gutter-lg py-4 flex items-center justify-between">
+
+      <button id="btn-back" type="button"
+        aria-label="Kembali"
+        class="w-10 h-10 rounded-full bg-white text-dark-green shadow-sm flex items-center justify-center active:scale-95">
+        <span class="material-symbols-outlined text-xl">chevron_left</span>
+      </button>
+
+      <h1 class="font-title text-section-title text-white">
+        Keranjang
+      </h1>
+
+      <div class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-full shadow-sm">
+        <span class="material-symbols-outlined text-base text-dark-green">shopping_cart</span>
+        <span id="header-item-count" class="font-product text-body-sm text-dark-green tabular-nums">0</span>
+      </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="px-gutter-lg pt-4 flex flex-col gap-4">
+
+      <div id="cart-populated" class="flex flex-col gap-4">
+
+        <div id="cart-groups" class="flex flex-col gap-4"></div>
+
+        <!-- ORDER SUMMARY -->
+        <section class="bg-white rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+
+          <h2 class="font-title text-section-title text-main-text">
+            Ringkasan Pesanan
+          </h2>
+
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-secondary-text">Jumlah Produk</span>
+            <span id="summary-qty" class="font-product text-body-md text-main-text tabular-nums">0 item</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-secondary-text">Subtotal Produk</span>
+            <span id="summary-subtotal" class="font-product text-body-md text-main-text tabular-nums">Rp0</span>
+          </div>
+
+          <div class="border-t border-light-green pt-2.5 flex items-center justify-between">
+            <span class="font-title text-section-title text-main-text">Total Sementara</span>
+            <span id="summary-total" class="font-heading text-section-title text-dark-green tabular-nums">Rp0</span>
+          </div>
+
+          <p class="font-body text-body-sm text-secondary-text">
+            Biaya pengiriman akan dipilih dan dihitung pada halaman Checkout.
+          </p>
+
+        </section>
+
+      </div>
+
+      <!-- EMPTY CART -->
+      <section id="cart-empty" hidden
+        class="bg-white rounded-lg p-8 shadow-sm flex flex-col items-center text-center gap-3">
+
+        <div class="w-16 h-16 rounded-full bg-light-green text-dark-green flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl">shopping_cart</span>
+        </div>
+
+        <h2 class="font-title text-section-title text-main-text">
+          Keranjang kamu masih kosong
+        </h2>
+
+        <p class="font-body text-body-md text-secondary-text max-w-xs">
+          Yuk mulai pilih sayuran, buah, dan bahan pangan segar dari pasar terdekat.
+        </p>
+
+        <button id="btn-start-shopping" type="button"
+          class="mt-2 bg-dark-green text-white rounded-full px-6 py-2.5 font-title text-product-name">
+          Mulai Belanja
+        </button>
+
+      </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast-banner" hidden role="status" aria-live="polite"
+      class="fixed bottom-40 left-1/2 -translate-x-1/2 bg-main-text text-white font-body text-body-sm px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap">
+    </div>
+
+    <!-- CHECKOUT BAR -->
+    <footer id="cart-footer"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-light-green px-gutter-lg py-3 shadow-[0_-4px_16px_rgba(37,79,44,0.08)] z-30 flex flex-col gap-2">
+
+      <div class="flex items-center justify-between">
+        <span class="font-body text-body-md text-secondary-text">Total Sementara</span>
+        <span id="footer-total" class="font-heading text-section-title text-dark-green tabular-nums">Rp0</span>
+      </div>
+
+      <button id="btn-checkout" type="button"
+        class="w-full bg-dark-green text-white rounded-full py-3 px-5 font-title text-product-name flex items-center justify-center gap-2 shadow-sm active:scale-95">
+
+        Lanjut ke Checkout
+
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+
+      </button>
+
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+
+      var STORAGE_KEY = 'hyperlocal_market_cart_v1';
+
+      function loadCart() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var parsed = raw ? JSON.parse(raw) : [];
+
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch (error) {
+          console.error('Gagal membaca keranjang:', error);
+        }
+
+        return [];
+      }
+
+      function saveCart(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function formatRupiah(num) {
+        return 'Rp' + Number(num).toLocaleString('id-ID');
+      }
+
+      var cartItems = loadCart();
+
+      var groupsEl = document.getElementById('cart-groups');
+      var populatedEl = document.getElementById('cart-populated');
+      var emptyEl = document.getElementById('cart-empty');
+      var footerEl = document.getElementById('cart-footer');
+
+      var headerCountEl = document.getElementById('header-item-count');
+      var summaryQtyEl = document.getElementById('summary-qty');
+      var summarySubtotalEl = document.getElementById('summary-subtotal');
+      var summaryTotalEl = document.getElementById('summary-total');
+      var footerTotalEl = document.getElementById('footer-total');
+
+      var toastBanner = document.getElementById('toast-banner');
+      var toastTimer = null;
+
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.hidden = false;
+
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+        }
+
+        toastTimer = setTimeout(function () {
+          toastBanner.hidden = true;
+        }, 2000);
+      }
+
+      function renderCart() {
+        saveCart(cartItems);
+
+        var totalQty = 0;
+        var subtotal = 0;
+        var grouped = {};
+
+        cartItems.forEach(function (item) {
+          totalQty += Number(item.qty);
+          subtotal += Number(item.price) * Number(item.qty);
+
+          if (!grouped[item.seller]) {
+            grouped[item.seller] = [];
+          }
+
+          grouped[item.seller].push(item);
+        });
+
+        headerCountEl.textContent = String(totalQty);
+
+        if (cartItems.length === 0) {
+          populatedEl.hidden = true;
+          footerEl.hidden = true;
+          emptyEl.hidden = false;
+          return;
+        }
+
+        populatedEl.hidden = false;
+        footerEl.hidden = false;
+        emptyEl.hidden = true;
+
+        summaryQtyEl.textContent = totalQty + ' item';
+        summarySubtotalEl.textContent = formatRupiah(subtotal);
+        summaryTotalEl.textContent = formatRupiah(subtotal);
+        footerTotalEl.textContent = formatRupiah(subtotal);
+
+        groupsEl.innerHTML = '';
+
+        Object.keys(grouped).forEach(function (seller) {
+          var section = document.createElement('section');
+          section.className = 'flex flex-col gap-2.5';
+
+          var sellerHeader = document.createElement('div');
+          sellerHeader.className = 'flex items-center gap-1.5 px-1';
+
+          sellerHeader.innerHTML =
+            '<span class="material-symbols-outlined text-base text-dark-green">storefront</span>' +
+            '<h2 class="font-title text-product-name text-main-text"></h2>';
+
+          sellerHeader.querySelector('h2').textContent = seller;
+          section.appendChild(sellerHeader);
+
+          grouped[seller].forEach(function (item) {
+            var card = document.createElement('article');
+
+            card.className = 'bg-white rounded-lg p-3 shadow-sm flex items-center gap-3';
+
+            card.innerHTML =
+              '<div class="w-16 h-16 rounded bg-light-green flex items-center justify-center shrink-0">' +
+                '<span class="material-symbols-outlined text-dark-green text-2xl opacity-45">image</span>' +
+              '</div>' +
+
+              '<div class="flex-1 min-w-0 flex flex-col gap-1">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<h3 class="font-product text-product-name text-main-text truncate"></h3>' +
+                    '<p class="font-body text-body-sm text-secondary-text"></p>' +
+                  '</div>' +
+
+                  '<button type="button" aria-label="Hapus produk" class="btn-remove text-secondary-text p-0.5 shrink-0">' +
+                    '<span class="material-symbols-outlined text-lg">close</span>' +
+                  '</button>' +
+                '</div>' +
+
+                '<div class="flex items-center justify-between gap-2 pt-1">' +
+                  '<span class="font-price text-price text-dark-green tabular-nums"></span>' +
+
+                  '<div class="flex items-center bg-cream-background rounded-full p-0.5 border border-light-green">' +
+                    '<button type="button" aria-label="Kurangi jumlah" class="btn-minus w-6 h-6 rounded-full bg-white text-main-text flex items-center justify-center shadow-sm">' +
+                      '<span class="material-symbols-outlined text-sm">remove</span>' +
+                    '</button>' +
+
+                    '<span class="quantity w-7 text-center font-product text-body-sm text-main-text tabular-nums"></span>' +
+
+                    '<button type="button" aria-label="Tambah jumlah" class="btn-plus w-6 h-6 rounded-full bg-dark-green text-white flex items-center justify-center">' +
+                      '<span class="material-symbols-outlined text-sm">add</span>' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+
+            card.querySelector('h3').textContent = item.name;
+            card.querySelector('p').textContent = '1 ' + item.unit + ' • ' + formatRupiah(item.price);
+            card.querySelector('.font-price').textContent = formatRupiah(item.price * item.qty);
+            card.querySelector('.quantity').textContent = item.qty;
+
+            card.querySelector('.btn-minus').addEventListener('click', function () {
+              if (item.qty > 1) {
+                item.qty--;
+                renderCart();
+              } else {
+                showToast('Gunakan tombol hapus untuk menghapus produk');
+              }
+            });
+
+            card.querySelector('.btn-plus').addEventListener('click', function () {
+              item.qty++;
+              renderCart();
+            });
+
+            card.querySelector('.btn-remove').addEventListener('click', function () {
+              cartItems = cartItems.filter(function (x) {
+                return x.id !== item.id;
+              });
+
+              showToast(item.name + ' dihapus dari keranjang');
+              renderCart();
+            });
+
+            section.appendChild(card);
+          });
+
+          groupsEl.appendChild(section);
+        });
+      }
+
+      document.getElementById('btn-back').addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'buyer/dashboard.html';
+        }
+      });
+
+      document.getElementById('btn-checkout').addEventListener('click', function () {
+        window.location.href = 'checkout.html';
+      });
+
+      document.getElementById('btn-start-shopping').addEventListener('click', function () {
+        window.location.href = 'buyer/dashboard.html';
+      });
+
+      renderCart();
+
+    })();
+  </script>
+
+</body>
+</html>

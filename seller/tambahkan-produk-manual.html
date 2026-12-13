@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Produk Manual — HyperLocal Market</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-green': '#254F2C',
+        'on-dark-green': '#FFFFFF',
+        'dark-green-active': '#3B7043',
+        'cream-background': '#FAF8F2',
+        'on-cream-background': '#292929',
+        'yellow-accent': '#F2A93B',
+        'on-yellow-accent': '#254F2C',
+        'surface': '#FFFFFF',
+        'on-surface': '#292929',
+        'main-text': '#292929',
+        'secondary-text': '#757575',
+        'light-green': '#E7EDE4',
+        'on-light-green': '#254F2C',
+        'danger': '#C53030'
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px'
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px'
+      },
+      fontFamily: {
+        'heading': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'price': ['"Poppins"', 'sans-serif'],
+        'product': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'badge': ['"Poppins"', 'sans-serif']
+      },
+      fontSize: {
+        'heading-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'section-title': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'price': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+        'product-name': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+        'nav-label': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'badge-sm': ['10px', { lineHeight: '14px', fontWeight: '500' }]
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms'
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)'
+      }
+    }
+  }
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+
+<body class="bg-cream-background text-main-text font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-cream-background relative pb-28 overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="bg-dark-green text-on-dark-green rounded-b-xl px-gutter-lg py-4 shadow-[0_4px_16px_rgba(37,79,44,0.12)]">
+      <div class="flex items-center gap-3">
+        <button id="btn-back" type="button" aria-label="Kembali ke halaman sebelumnya" class="w-10 h-10 rounded-full bg-dark-green-active text-on-dark-green flex items-center justify-center shrink-0 transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <div class="min-w-0">
+          <h1 class="font-title text-section-title text-on-dark-green">Tambah Produk</h1>
+          <p class="font-body text-body-sm text-light-green">Lengkapi informasi produk yang ingin kamu jual</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-gutter-lg pt-4 flex flex-col gap-4">
+      <form id="manual-product-form" novalidate class="flex flex-col gap-4">
+
+        <section aria-labelledby="photo-heading" class="bg-surface rounded-lg p-4 shadow-[0_2px_10px_rgba(37,79,44,0.05)] border border-light-green flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="photo-heading" class="font-title text-section-title text-main-text">Foto Produk</h2>
+            <span class="bg-light-green text-on-light-green font-badge text-badge-sm px-2.5 py-0.5 rounded-full">Wajib Kamera</span>
+          </div>
+
+          <div class="relative w-full h-56 rounded-lg bg-light-green overflow-hidden flex items-center justify-center">
+            <video id="camera-preview" autoplay playsinline muted hidden class="w-full h-full object-cover"></video>
+            <img id="photo-result" alt="Hasil foto produk dari kamera" hidden class="w-full h-full object-cover">
+            <canvas id="capture-canvas" hidden></canvas>
+
+            <div id="camera-fallback" class="flex flex-col items-center justify-center text-center px-5 gap-2">
+              <div class="w-12 h-12 rounded-full bg-surface text-dark-green flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">photo_camera</span>
+              </div>
+              <p id="camera-status-text" class="font-product text-body-sm text-dark-green text-pretty">
+                Gunakan kamera belakang untuk memotret produk secara langsung.
+              </p>
+              <button id="btn-enable-camera" type="button" class="bg-dark-green text-on-dark-green font-label text-badge-sm px-4 py-1.5 rounded-full shadow-sm">
+                Aktifkan Kamera
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="btn-take-photo" type="button" class="w-full bg-yellow-accent text-on-yellow-accent font-title text-product-name py-2.5 px-4 rounded-full shadow-sm flex items-center justify-center gap-2 transition-transform duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">photo_camera</span>
+              <span>Ambil Foto</span>
+            </button>
+
+            <button id="btn-retake-photo" type="button" hidden class="w-full bg-cream-background text-main-text border border-light-green font-title text-product-name py-2.5 px-4 rounded-full flex items-center justify-center gap-2 transition-transform duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-lg text-dark-green" aria-hidden="true">refresh</span>
+              <span>Ambil Ulang</span>
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="info-heading" class="bg-surface rounded-lg p-4 shadow-[0_2px_10px_rgba(37,79,44,0.05)] border border-light-green flex flex-col gap-3.5">
+          <h2 id="info-heading" class="font-title text-section-title text-main-text">Informasi Produk</h2>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-name" class="font-product text-body-sm text-main-text">Nama Produk <span class="text-dark-green">*</span></label>
+            <input id="prod-name" type="text" required placeholder="Masukkan nama produk" class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-category" class="font-product text-body-sm text-main-text">Kategori Produk <span class="text-dark-green">*</span></label>
+            <select id="prod-category" required class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text focus:border-dark-green focus:ring-0">
+              <option value="">Pilih kategori produk</option>
+              <option value="Sayuran">Sayuran</option>
+              <option value="Buah">Buah</option>
+              <option value="Daging">Daging</option>
+              <option value="Ikan">Ikan</option>
+              <option value="Bumbu">Bumbu</option>
+              <option value="Sembako">Sembako</option>
+              <option value="Telur">Telur</option>
+              <option value="Tahu & Tempe">Tahu & Tempe</option>
+              <option value="Susu">Susu</option>
+              <option value="Makanan Olahan">Makanan Olahan</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-desc" class="font-product text-body-sm text-main-text">Deskripsi Produk</label>
+            <textarea id="prod-desc" rows="4" placeholder="Jelaskan kondisi dan informasi produk" class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0"></textarea>
+          </div>
+        </section>
+
+        <section aria-labelledby="price-stock-heading" class="bg-surface rounded-lg p-4 shadow-[0_2px_10px_rgba(37,79,44,0.05)] border border-light-green flex flex-col gap-3.5">
+          <h2 id="price-stock-heading" class="font-title text-section-title text-main-text">Harga dan Stok</h2>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-price" class="font-product text-body-sm text-main-text">Harga Jual <span class="text-dark-green">*</span></label>
+            <div class="flex items-center rounded border border-light-green bg-cream-background overflow-hidden focus-within:border-dark-green">
+              <span class="px-3 py-2.5 bg-light-green font-product text-body-md text-dark-green shrink-0">Rp</span>
+              <input id="prod-price" type="number" min="100" required placeholder="12.000" class="w-full border-0 bg-transparent px-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text tabular-nums focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-normal-price" class="font-product text-body-sm text-main-text">Harga Normal (Opsional jika sedang diskon)</label>
+            <div class="flex items-center rounded border border-light-green bg-cream-background overflow-hidden focus-within:border-dark-green">
+              <span class="px-3 py-2.5 bg-light-green font-product text-body-md text-dark-green shrink-0">Rp</span>
+              <input id="prod-normal-price" type="number" min="100" placeholder="15.000" class="w-full border-0 bg-transparent px-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text tabular-nums focus:ring-0">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="prod-stock" class="font-product text-body-sm text-main-text">Jumlah Stok <span class="text-dark-green">*</span></label>
+              <input id="prod-stock" type="number" min="0" required placeholder="15" class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text tabular-nums focus:border-dark-green focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="prod-unit" class="font-product text-body-sm text-main-text">Satuan Produk <span class="text-dark-green">*</span></label>
+              <select id="prod-unit" required class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text focus:border-dark-green focus:ring-0">
+                <option value="">Pilih satuan</option>
+                <option value="Kg">Kg</option>
+                <option value="Gram">Gram</option>
+                <option value="Ikat">Ikat</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Botol">Botol</option>
+                <option value="Pak">Pak</option>
+                <option value="Bungkus">Bungkus</option>
+                <option value="Sisir">Sisir</option>
+                <option value="Liter">Liter</option>
+                <option value="Potong">Potong</option>
+                <option value="Butir">Butir</option>
+                <option value="Ekor">Ekor</option>
+                <option value="Dus">Dus</option>
+                <option value="__custom__">Lainnya (Isi Sendiri)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="custom-unit-wrap" hidden class="flex flex-col gap-1.5">
+            <label for="custom-unit-input" class="font-product text-body-sm text-main-text">Satuan Kustom <span class="text-dark-green">*</span></label>
+            <input id="custom-unit-input" type="text" placeholder="Contoh: Keranjang, Renteng, Kaleng" class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-status" class="font-product text-body-sm text-main-text">Status Ketersediaan</label>
+            <select id="prod-status" class="w-full rounded border-light-green bg-cream-background px-3 py-2.5 font-body text-body-md text-main-text focus:border-dark-green focus:ring-0">
+              <option value="Tersedia">Tersedia</option>
+              <option value="Habis">Habis</option>
+            </select>
+          </div>
+
+          <div class="pt-2.5 border-t border-light-green flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-product text-body-sm text-main-text">Pilihan Berat / Takaran</span>
+              <span class="font-body text-badge-sm text-secondary-text">Opsional</span>
+            </div>
+
+            <p class="font-body text-badge-sm text-secondary-text text-pretty">
+              Pilih atau tambahkan variasi berat maupun takaran (seperti 250g, 2 ikat, atau 1 pak).
+            </p>
+
+            <div id="weight-presets-list" class="flex flex-wrap gap-2"></div>
+
+            <div class="flex items-center gap-2">
+              <input id="custom-weight-input" type="text" placeholder="Contoh: 750g, 2 ikat, 1 botol" class="flex-1 rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-sm text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+              <button id="btn-add-weight" type="button" class="bg-light-green text-on-light-green font-label text-badge-sm px-3.5 py-2 rounded-full flex items-center gap-1 shrink-0 transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">add</span>
+                <span>Tambah</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="seller-info-heading" class="bg-surface rounded-lg p-4 shadow-[0_2px_10px_rgba(37,79,44,0.05)] border border-light-green flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="seller-info-heading" class="font-title text-section-title text-main-text">Informasi Penjual</h2>
+            <span class="bg-light-green text-on-light-green font-badge text-badge-sm px-2.5 py-0.5 rounded-full">Otomatis</span>
+          </div>
+
+          <div class="bg-cream-background rounded-lg p-3 grid grid-cols-1 gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-main-text">Nama Toko</span>
+              <span id="info-store-name" class="font-product text-body-sm text-dark-green">Toko Sayur Pak Budi</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-main-text">Lokasi Pasar</span>
+              <span id="info-market-location" class="font-product text-body-sm text-dark-green">Pasar Mencos</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-body text-body-sm text-main-text">Nama Seller</span>
+              <span id="info-seller-name" class="font-product text-body-sm text-dark-green">Pak Budi</span>
+            </div>
+          </div>
+        </section>
+
+      </form>
+    </main>
+
+    <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-main-text text-surface font-body text-body-sm px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-light-green px-gutter-lg py-3 shadow-[0_-4px_16px_rgba(37,79,44,0.08)] z-40 grid grid-cols-3 gap-2.5">
+      <button id="btn-cancel" type="button" class="col-span-1 bg-cream-background text-main-text border border-light-green rounded-full py-2.5 px-3 font-title text-product-name">
+        Batal
+      </button>
+
+      <button id="btn-save-product" type="button" class="col-span-2 bg-dark-green text-on-dark-green rounded-full py-2.5 px-4 font-title text-product-name flex items-center justify-center gap-1.5 shadow-sm">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">check_circle</span>
+        <span>Simpan Produk</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'hyperlocal_products_v1';
+      var SELLER_PROFILE_KEY = 'hyperlocal_seller_profile_v1';
+
+      var defaultSeller = {
+        storeName: 'Toko Sayur Pak Budi',
+        marketLocation: 'Pasar Mencos',
+        sellerName: 'Pak Budi'
+      };
+
+      function loadSellerProfile() {
+        try {
+          var raw = localStorage.getItem(SELLER_PROFILE_KEY);
+          if (!raw) return defaultSeller;
+
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return defaultSeller;
+
+          return {
+            storeName: parsed.storeName || defaultSeller.storeName,
+            marketLocation: parsed.marketLocation || parsed.location || defaultSeller.marketLocation,
+            sellerName: parsed.sellerName || parsed.name || defaultSeller.sellerName
+          };
+        } catch (error) {
+          return defaultSeller;
+        }
+      }
+
+      var sellerInfo = loadSellerProfile();
+
+      document.getElementById('info-store-name').textContent = sellerInfo.storeName;
+      document.getElementById('info-market-location').textContent = sellerInfo.marketLocation;
+      document.getElementById('info-seller-name').textContent = sellerInfo.sellerName;
+
+      var videoEl = document.getElementById('camera-preview');
+      var photoResultEl = document.getElementById('photo-result');
+      var canvasEl = document.getElementById('capture-canvas');
+      var fallbackEl = document.getElementById('camera-fallback');
+      var statusTextEl = document.getElementById('camera-status-text');
+      var btnEnableCam = document.getElementById('btn-enable-camera');
+      var btnTakePhoto = document.getElementById('btn-take-photo');
+      var btnRetakePhoto = document.getElementById('btn-retake-photo');
+      var toastBanner = document.getElementById('toast-banner');
+
+      var activeStream = null;
+      var capturedPhotoDataUrl = '';
+      var capturedTimestampIso = '';
+      var toastTimer = null;
+
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.hidden = false;
+
+        if (toastTimer) clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function () {
+          toastBanner.hidden = true;
+        }, 2500);
+      }
+
+      function stopCamera() {
+        if (activeStream) {
+          activeStream.getTracks().forEach(function (track) {
+            track.stop();
+          });
+          activeStream = null;
+        }
+
+        videoEl.srcObject = null;
+      }
+
+      function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusTextEl.textContent = 'Kamera tidak tersedia. Buka halaman melalui HTTPS dan izinkan akses kamera.';
+          showToast('Browser tidak mendukung akses kamera');
+          return;
+        }
+
+        stopCamera();
+
+        navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        }).then(function (stream) {
+          activeStream = stream;
+          videoEl.srcObject = stream;
+          videoEl.hidden = false;
+          photoResultEl.hidden = true;
+          fallbackEl.hidden = true;
+          btnTakePhoto.hidden = false;
+          btnRetakePhoto.hidden = true;
+        }).catch(function () {
+          videoEl.hidden = true;
+          photoResultEl.hidden = true;
+          fallbackEl.hidden = false;
+          statusTextEl.textContent = 'Izin kamera ditolak atau kamera tidak tersedia. Periksa izin kamera di browser.';
+          showToast('Kamera gagal dibuka');
+        });
+      }
+
+      btnEnableCam.addEventListener('click', startCamera);
+
+      btnTakePhoto.addEventListener('click', function () {
+        if (!activeStream || videoEl.readyState < 2) {
+          showToast('Aktifkan kamera terlebih dahulu untuk mengambil foto');
+          return;
+        }
+
+        canvasEl.width = videoEl.videoWidth || 640;
+        canvasEl.height = videoEl.videoHeight || 640;
+
+        var context = canvasEl.getContext('2d');
+        context.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+
+        capturedPhotoDataUrl = canvasEl.toDataURL('image/jpeg', 0.85);
+        capturedTimestampIso = new Date().toISOString();
+
+        photoResultEl.src = capturedPhotoDataUrl;
+        photoResultEl.hidden = false;
+        videoEl.hidden = true;
+
+        btnTakePhoto.hidden = true;
+        btnRetakePhoto.hidden = false;
+
+        stopCamera();
+        showToast('Foto produk berhasil diambil');
+      });
+
+      btnRetakePhoto.addEventListener('click', function () {
+        capturedPhotoDataUrl = '';
+        capturedTimestampIso = '';
+        photoResultEl.removeAttribute('src');
+        photoResultEl.hidden = true;
+        startCamera();
+      });
+
+      var weightPresets = [
+        { label: '250g', selected: true, custom: false },
+        { label: '500g', selected: true, custom: false },
+        { label: '1kg', selected: true, custom: false },
+        { label: '2kg', selected: false, custom: false }
+      ];
+
+      var weightListEl = document.getElementById('weight-presets-list');
+      var customWeightInput = document.getElementById('custom-weight-input');
+
+      function renderWeightPresets() {
+        weightListEl.innerHTML = '';
+
+        weightPresets.forEach(function (preset, index) {
+          var wrap = document.createElement('div');
+
+          wrap.className = 'inline-flex items-center rounded-full border ' +
+            (preset.selected
+              ? 'bg-dark-green text-on-dark-green border-dark-green'
+              : 'bg-cream-background text-main-text border-light-green');
+
+          var toggleButton = document.createElement('button');
+          toggleButton.type = 'button';
+          toggleButton.className = 'px-3 py-1.5 font-label text-badge-sm flex items-center gap-1';
+          toggleButton.setAttribute('aria-pressed', preset.selected ? 'true' : 'false');
+
+          var check = preset.selected
+            ? '<span class="material-symbols-outlined text-sm" aria-hidden="true">check</span>'
+            : '';
+
+          var label = document.createElement('span');
+          label.textContent = preset.label;
+
+          if (check) {
+            var checkElement = document.createElement('span');
+            checkElement.className = 'material-symbols-outlined text-sm';
+            checkElement.textContent = 'check';
+            toggleButton.appendChild(checkElement);
+          }
+
+          toggleButton.appendChild(label);
+
+          toggleButton.addEventListener('click', function () {
+            preset.selected = !preset.selected;
+            renderWeightPresets();
+          });
+
+          wrap.appendChild(toggleButton);
+
+          if (preset.custom) {
+            var removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.setAttribute('aria-label', 'Hapus takaran ' + preset.label);
+            removeButton.className = 'pr-2 pl-0.5 py-1.5 flex items-center justify-center opacity-80';
+
+            var removeIcon = document.createElement('span');
+            removeIcon.className = 'material-symbols-outlined text-sm';
+            removeIcon.textContent = 'close';
+
+            removeButton.appendChild(removeIcon);
+
+            removeButton.addEventListener('click', function () {
+              weightPresets.splice(index, 1);
+              renderWeightPresets();
+            });
+
+            wrap.appendChild(removeButton);
+          }
+
+          weightListEl.appendChild(wrap);
+        });
+      }
+
+      document.getElementById('btn-add-weight').addEventListener('click', function () {
+        var value = customWeightInput.value.trim();
+
+        if (!value) {
+          showToast('Masukkan ukuran berat atau takaran terlebih dahulu');
+          return;
+        }
+
+        var exists = weightPresets.some(function (preset) {
+          return preset.label.toLowerCase() === value.toLowerCase();
+        });
+
+        if (exists) {
+          showToast('Takaran tersebut sudah ada');
+          return;
+        }
+
+        weightPresets.push({
+          label: value,
+          selected: true,
+          custom: true
+        });
+
+        customWeightInput.value = '';
+        renderWeightPresets();
+      });
+
+      customWeightInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          document.getElementById('btn-add-weight').click();
+        }
+      });
+
+      renderWeightPresets();
+
+      var unitSelect = document.getElementById('prod-unit');
+      var customUnitWrap = document.getElementById('custom-unit-wrap');
+      var customUnitInput = document.getElementById('custom-unit-input');
+
+      unitSelect.addEventListener('change', function () {
+        var isCustom = unitSelect.value === '__custom__';
+        customUnitWrap.hidden = !isCustom;
+        customUnitInput.required = isCustom;
+
+        if (isCustom) customUnitInput.focus();
+      });
+
+      function createProductId() {
+        return 'PRD-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function createProductRecord(fields) {
+        var stockNumber = Number(fields.stock);
+
+        return {
+          id: createProductId(),
+          name: fields.name,
+          category: fields.category,
+          photo: fields.photo,
+          storeName: sellerInfo.storeName,
+          sellerName: sellerInfo.sellerName,
+          marketLocation: sellerInfo.marketLocation,
+          price: Number(fields.price),
+          normalPrice: fields.normalPrice ? Number(fields.normalPrice) : null,
+          stock: stockNumber,
+          unit: fields.unit,
+          weightOptions: fields.weightOptions,
+          status: stockNumber <= 0 ? 'Habis' : fields.status,
+          description: fields.description,
+          photoTimestamp: fields.photoTimestamp,
+          sourceMethod: 'manual',
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      function loadProducts() {
+        var raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) return [];
+
+        var products = JSON.parse(raw);
+        return Array.isArray(products) ? products : [];
+      }
+
+      function saveProduct(record) {
+        var products = loadProducts();
+
+        products.unshift(record);
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      }
+
+      function validateProduct(fields) {
+        if (!fields.photo) {
+          showToast('Foto produk wajib diambil melalui kamera');
+          return false;
+        }
+
+        if (!fields.name) {
+          showToast('Nama produk wajib diisi');
+          document.getElementById('prod-name').focus();
+          return false;
+        }
+
+        if (!fields.category) {
+          showToast('Kategori produk wajib dipilih');
+          document.getElementById('prod-category').focus();
+          return false;
+        }
+
+        if (!fields.price || Number(fields.price) < 100) {
+          showToast('Harga jual minimal Rp100');
+          document.getElementById('prod-price').focus();
+          return false;
+        }
+
+        if (fields.normalPrice && Number(fields.normalPrice) < 100) {
+          showToast('Harga normal minimal Rp100');
+          document.getElementById('prod-normal-price').focus();
+          return false;
+        }
+
+        if (fields.normalPrice && Number(fields.normalPrice) <= Number(fields.price)) {
+          showToast('Harga normal harus lebih tinggi dari harga jual');
+          document.getElementById('prod-normal-price').focus();
+          return false;
+        }
+
+        if (fields.stock === '' || Number(fields.stock) < 0) {
+          showToast('Jumlah stok wajib diisi dan tidak boleh negatif');
+          document.getElementById('prod-stock').focus();
+          return false;
+        }
+
+        if (!fields.unit) {
+          showToast('Satuan produk wajib dipilih atau diisi');
+          unitSelect.focus();
+          return false;
+        }
+
+        return true;
+      }
+
+      document.getElementById('btn-save-product').addEventListener('click', function () {
+        var name = document.getElementById('prod-name').value.trim();
+        var category = document.getElementById('prod-category').value;
+        var description = document.getElementById('prod-desc').value.trim();
+        var price = document.getElementById('prod-price').value.trim();
+        var normalPrice = document.getElementById('prod-normal-price').value.trim();
+        var stock = document.getElementById('prod-stock').value.trim();
+
+        var unit = unitSelect.value === '__custom__'
+          ? customUnitInput.value.trim()
+          : unitSelect.value;
+
+        var status = document.getElementById('prod-status').value;
+
+        var selectedWeights = weightPresets
+          .filter(function (preset) {
+            return preset.selected;
+          })
+          .map(function (preset) {
+            return preset.label;
+          });
+
+        var fields = {
+          name: name,
+          category: category,
+          description: description,
+          price: price,
+          normalPrice: normalPrice,
+          stock: stock,
+          unit: unit,
+          status: status,
+          photo: capturedPhotoDataUrl,
+          photoTimestamp: capturedTimestampIso
+        };
+
+        if (!validateProduct(fields)) return;
+
+        var record = createProductRecord({
+          name: name,
+          category: category,
+          description: description,
+          price: price,
+          normalPrice: normalPrice,
+          stock: stock,
+          unit: unit,
+          status: status,
+          photo: capturedPhotoDataUrl,
+          photoTimestamp: capturedTimestampIso,
+          weightOptions: selectedWeights
+        });
+
+        try {
+          saveProduct(record);
+          showToast('Produk berhasil ditambahkan');
+
+          document.getElementById('btn-save-product').disabled = true;
+
+          setTimeout(function () {
+            stopCamera();
+
+            if (window.history.length > 1) {
+              window.history.back();
+            } else {
+              window.location.href = 'produk-seller.html';
+            }
+          }, 1200);
+
+        } catch (error) {
+          console.error('Gagal menyimpan produk:', error);
+          showToast('Gagal menyimpan. Penyimpanan browser mungkin penuh.');
+        }
+      });
+
+      function handleLeave() {
+        stopCamera();
+
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'produk-seller.html';
+        }
+      }
+
+      document.getElementById('btn-back').addEventListener('click', handleLeave);
+      document.getElementById('btn-cancel').addEventListener('click', handleLeave);
+
+      window.addEventListener('pagehide', stopCamera);
+      window.addEventListener('beforeunload', stopCamera);
+
+    })();
+  </script>
+
+</body>
+</html>

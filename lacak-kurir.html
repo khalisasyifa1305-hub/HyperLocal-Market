@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Kurir - HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'dark-green-active': '#3B7043',
+            'light-green': '#E7EDE4',
+            'yellow-accent': '#F2A93B',
+            'cream-background': '#FAF8F2',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'surface': '#FFFFFF'
+          },
+          fontFamily: {
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #FAF8F2;
+      color: #292929;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+
+    .map-marker {
+      animation: marker-pulse 2s infinite;
+    }
+
+    @keyframes marker-pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(242, 169, 59, .4);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(242, 169, 59, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(242, 169, 59, 0);
+      }
+    }
+
+    .chat-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #D5DED2;
+      border-radius: 10px;
+    }
+
+    .chat-bubble {
+      animation: appear .2s ease-out;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-panel {
+      animation: slide-up .22s ease-out;
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-cream-background text-main-text antialiased">
+
+<div class="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-x-hidden bg-cream-background pb-28 shadow-sm">
+
+  <!-- HEADER -->
+  <header class="relative z-20 bg-dark-green px-4 pb-5 pt-4 text-white shadow-sm">
+    <div class="flex items-center justify-between gap-3">
+
+      <div class="flex items-center gap-3">
+        <button id="btn-close" type="button"
+          aria-label="Kembali ke detail pesanan"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition active:scale-95">
+          <span class="material-symbols-outlined text-xl">chevron_left</span>
+        </button>
+
+        <div>
+          <h1 class="text-[16px] font-semibold">Lacak Kurir</h1>
+          <p class="text-[10px] text-white/75">Pantau perjalanan pesanan kamu</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-2">
+        <span class="material-symbols-outlined text-[15px] text-yellow-accent">schedule</span>
+        <span id="eta-label" class="text-[11px] font-medium">ETA 12 menit</span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAP -->
+  <main class="flex flex-col">
+
+    <section class="relative h-[480px] overflow-hidden bg-[#F1F0E8]">
+
+      <svg viewBox="0 0 390 560"
+        class="absolute inset-0 h-full w-full"
+        preserveAspectRatio="xMidYMid slice"
+        aria-label="Ilustrasi peta rute kurir">
+
+        <rect width="390" height="560" fill="#FAF8F2"/>
+
+        <!-- Area bangunan -->
+        <rect x="20" y="36" width="90" height="75" rx="8" fill="#E7EDE4"/>
+        <rect x="130" y="36" width="110" height="75" rx="8" fill="#EFECE3"/>
+        <rect x="260" y="36" width="110" height="90" rx="8" fill="#E7EDE4"/>
+
+        <rect x="20" y="135" width="75" height="120" rx="8" fill="#EFECE3"/>
+        <rect x="115" y="135" width="125" height="95" rx="8" fill="#E7EDE4"/>
+        <rect x="260" y="150" width="110" height="105" rx="8" fill="#EFECE3"/>
+
+        <rect x="20" y="275" width="100" height="110" rx="8" fill="#E7EDE4"/>
+        <rect x="140" y="250" width="100" height="135" rx="8" fill="#EFECE3"/>
+        <rect x="260" y="275" width="110" height="110" rx="8" fill="#E7EDE4"/>
+
+        <rect x="20" y="405" width="100" height="100" rx="8" fill="#EFECE3"/>
+        <rect x="140" y="405" width="100" height="100" rx="8" fill="#E7EDE4"/>
+        <rect x="260" y="405" width="110" height="100" rx="8" fill="#EFECE3"/>
+
+        <!-- Jalan -->
+        <path d="M0 122 H390 M0 262 H390 M0 395 H390 M105 0 V560 M250 0 V560"
+          stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+
+        <path d="M0 122 H390 M0 262 H390 M0 395 H390 M105 0 V560 M250 0 V560"
+          stroke="#E1E4D9" stroke-width="1.5"/>
+
+        <!-- Nama area -->
+        <text x="45" y="82" fill="#757575" font-size="10" font-weight="500">AREA PASAR</text>
+        <text x="275" y="198" fill="#757575" font-size="11" font-weight="600">COBLONG</text>
+        <text x="270" y="213" fill="#757575" font-size="10">BANDUNG</text>
+        <text x="28" y="330" fill="#9A9A90" font-size="9">JALAN MELATI</text>
+        <text x="270" y="455" fill="#9A9A90" font-size="9">AREA PERUMAHAN</text>
+
+        <!-- Rute -->
+        <path d="M88 92 L88 215 L185 215"
+          fill="none" stroke="#254F2C" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+        <path d="M185 215 L185 262 L295 262 L295 315"
+          fill="none" stroke="#F2A93B" stroke-width="4"
+          stroke-dasharray="7 6" stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+        <!-- Titik penjual -->
+        <circle cx="88" cy="92" r="13" fill="#254F2C"/>
+        <circle cx="88" cy="92" r="5" fill="#FFFFFF"/>
+
+        <!-- Titik kurir -->
+        <circle cx="185" cy="215" r="19" fill="#F2A93B" opacity=".25"/>
+        <circle cx="185" cy="215" r="12" fill="#F2A93B" stroke="#FFFFFF" stroke-width="2.5"/>
+
+        <!-- Titik penerima -->
+        <circle cx="295" cy="315" r="13" fill="#292929"/>
+        <circle cx="295" cy="315" r="5" fill="#FFFFFF"/>
+
+      </svg>
+
+      <!-- LABEL LOKASI -->
+      <div class="absolute left-4 top-4 flex items-center gap-1.5 rounded-full border border-light-green bg-white px-3 py-2 shadow-sm">
+        <span class="material-symbols-outlined text-[15px] text-dark-green">storefront</span>
+        <span class="text-[10px] font-semibold text-dark-green" id="map-store">Pasar Rumput</span>
+      </div>
+
+      <!-- LABEL KURIR -->
+      <div class="absolute left-1/2 top-[37%] flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-dark-green px-3 py-2 text-white shadow-md">
+        <span class="material-symbols-outlined text-[15px]">two_wheeler</span>
+        <span class="text-[10px] font-medium">Pak Hendra · <span id="courier-eta">12 mnt</span></span>
+      </div>
+
+      <!-- LABEL TUJUAN -->
+      <div class="absolute bottom-[185px] right-4 flex items-center gap-1.5 rounded-full border border-light-green bg-white px-3 py-2 shadow-sm">
+        <span class="material-symbols-outlined text-[15px] text-dark-green">location_on</span>
+        <span class="text-[10px] font-medium">Lokasi kamu</span>
+      </div>
+
+      <!-- TOMBOL REFRESH -->
+      <button id="btn-refresh-location" type="button"
+        class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-light-green bg-white text-dark-green shadow-sm transition active:scale-95"
+        aria-label="Perbarui lokasi kurir">
+        <span class="material-symbols-outlined text-xl">my_location</span>
+      </button>
+
+    </section>
+
+    <!-- DETAIL PENGIRIMAN -->
+    <section class="relative z-10 -mt-5 mx-3 flex flex-col gap-3 rounded-2xl border border-light-green bg-white p-4 shadow-sm">
+
+      <!-- INFORMASI PESANAN -->
+      <div class="flex items-center justify-between gap-3">
+
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-light-green text-dark-green">
+            <span class="material-symbols-outlined text-xl">shopping_basket</span>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[13px] font-semibold" id="order-id">#HLM002</span>
+              <span id="order-status"
+                class="rounded-full bg-yellow-accent px-2.5 py-1 text-[9px] font-semibold text-dark-green">
+                Dikirim
+              </span>
+            </div>
+
+            <p id="order-products" class="mt-0.5 truncate text-[10px] text-secondary-text">
+              Wortel & Cabai Merah · 2 produk
+            </p>
+          </div>
+        </div>
+
+        <div class="shrink-0 text-right">
+          <p class="text-[9px] text-secondary-text">Jarak</p>
+          <p id="distance-label" class="text-[12px] font-semibold text-dark-green">1,4 km</p>
+        </div>
+
+      </div>
+
+      <div class="h-px bg-light-green"></div>
+
+      <!-- RUTE PENGIRIMAN -->
+      <div class="flex items-center justify-between gap-2 rounded-xl bg-cream-background p-3">
+
+        <div class="flex min-w-0 items-center gap-2">
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-dark-green text-white">
+            <span class="material-symbols-outlined text-[16px]">storefront</span>
+          </div>
+
+          <div class="min-w-0">
+            <p class="text-[9px] text-secondary-text">Penjual</p>
+            <p id="seller-name" class="truncate text-[11px] font-semibold">Pasar Rumput</p>
+          </div>
+        </div>
+
+        <span class="material-symbols-outlined shrink-0 text-base text-dark-green">arrow_forward</span>
+
+        <div class="flex min-w-0 items-center gap-2">
+          <div class="min-w-0 text-right">
+            <p class="text-[9px] text-secondary-text">Penerima</p>
+            <p id="receiver-address" class="truncate text-[11px] font-semibold">Jl. Melati No. 18</p>
+          </div>
+
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-main-text text-white">
+            <span class="material-symbols-outlined text-[16px]">location_on</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INFO UPDATE -->
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[15px] text-dark-green">update</span>
+        <p id="last-update" class="text-[9px] text-secondary-text">Lokasi terakhir diperbarui beberapa saat lalu</p>
+      </div>
+
+      <button id="btn-detail" type="button"
+        class="flex w-full items-center justify-center gap-2 rounded-full border border-dark-green py-2.5 text-[11px] font-semibold text-dark-green transition active:scale-[.98]">
+        Lihat Detail Pesanan
+        <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+      </button>
+
+    </section>
+
+    <!-- KARTU KURIR -->
+    <section class="mx-3 mt-3 flex items-center justify-between gap-3 rounded-2xl bg-dark-green p-4 text-white shadow-sm">
+
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-light-green text-dark-green">
+          <span class="material-symbols-outlined text-2xl">person</span>
+        </div>
+
+        <div class="min-w-0">
+          <p class="truncate text-[13px] font-semibold">Pak Hendra</p>
+          <p class="truncate text-[10px] text-white/75">Kurir Lokal · D 4821 KLM</p>
+          <div class="mt-1 flex items-center gap-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-green-300"></span>
+            <span class="text-[9px] text-white/80">Sedang mengantar pesanan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="btn-call-courier" type="button"
+          aria-label="Telepon kurir"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-dark-green shadow-sm transition active:scale-95">
+          <span class="material-symbols-outlined text-lg">call</span>
+        </button>
+
+        <button id="btn-chat-courier" type="button"
+          aria-label="Chat kurir"
+          class="relative flex h-10 w-10 items-center justify-center rounded-full bg-yellow-accent text-dark-green shadow-sm transition active:scale-95">
+          <span class="material-symbols-outlined text-lg">chat</span>
+          <span id="chat-indicator" hidden class="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-yellow-accent bg-red-500"></span>
+        </button>
+      </div>
+
+    </section>
+
+    <div class="mx-4 mb-5 mt-3 flex items-start gap-2 rounded-xl bg-light-green p-3">
+      <span class="material-symbols-outlined mt-0.5 text-[17px] text-dark-green">info</span>
+      <p class="text-[10px] leading-relaxed text-dark-green">
+        Informasi lokasi dan perjalanan kurir pada halaman ini merupakan simulasi untuk demonstrasi aplikasi.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- NAVBAR -->
+  <div id="buyer-navbar"></div>
+
+</div>
+
+<!-- BACKDROP CHAT -->
+<div id="chat-backdrop" hidden
+  class="fixed inset-0 z-[70] bg-black/35">
+</div>
+
+<!-- POPUP CHAT -->
+<section id="chat-room" hidden
+  class="chat-panel fixed bottom-5 left-1/2 z-[80] flex h-[min(570px,78vh)] w-[calc(100%-24px)] max-w-[406px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-light-green bg-cream-background shadow-2xl">
+
+  <!-- CHAT HEADER -->
+  <header class="flex shrink-0 items-center gap-3 bg-dark-green px-4 py-3 text-white">
+
+    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-green text-dark-green">
+      <span class="material-symbols-outlined text-2xl">person</span>
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <p class="text-[13px] font-semibold">Pak Hendra</p>
+      <div class="flex items-center gap-1">
+        <span class="h-1.5 w-1.5 rounded-full bg-green-300"></span>
+        <p class="text-[9px] text-white/75">Kurir Lokal</p>
+      </div>
+    </div>
+
+    <button id="chat-whatsapp" type="button"
+      aria-label="Hubungi kurir melalui WhatsApp"
+      class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition active:scale-95">
+      <span class="material-symbols-outlined text-lg">call</span>
+    </button>
+
+    <button id="close-chat" type="button"
+      aria-label="Tutup chat"
+      class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition active:scale-95">
+      <span class="material-symbols-outlined text-lg">close</span>
+    </button>
+
+  </header>
+
+  <!-- INFO PESANAN -->
+  <div class="shrink-0 border-b border-light-green bg-white px-4 py-2.5">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-[17px] text-dark-green">local_shipping</span>
+      <div>
+        <p id="chat-order-id" class="text-[10px] font-semibold text-dark-green">Pesanan #HLM002</p>
+        <p class="text-[9px] text-secondary-text">Pengiriman sedang berlangsung</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESAN -->
+  <div id="chat-messages"
+    class="chat-scroll flex flex-1 flex-col gap-3 overflow-y-auto px-3 py-4">
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="shrink-0 border-t border-light-green bg-white px-3 py-2">
+    <button id="chat-whatsapp-alt" type="button"
+      class="flex w-full items-center justify-center gap-2 rounded-lg bg-light-green py-2 text-[10px] font-medium text-dark-green transition active:scale-[.98]">
+      <span class="material-symbols-outlined text-[15px]">chat</span>
+      Hubungi melalui WhatsApp
+    </button>
+  </div>
+
+  <!-- INPUT CHAT -->
+  <form id="chat-form" class="flex shrink-0 items-center gap-2 border-t border-light-green bg-white px-3 py-3">
+
+    <input id="chat-input"
+      type="text"
+      maxlength="500"
+      placeholder="Tulis pesan..."
+      autocomplete="off"
+      class="min-w-0 flex-1 rounded-full border border-light-green bg-cream-background px-4 py-2.5 text-[11px] outline-none focus:border-dark-green focus:ring-0">
+
+    <button type="submit"
+      aria-label="Kirim pesan"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-dark-green text-white transition active:scale-95">
+      <span class="material-symbols-outlined text-lg">send</span>
+    </button>
+
+  </form>
+
+</section>
+
+<!-- TOAST -->
+<div id="toast-banner" hidden
+  class="fixed bottom-24 left-1/2 z-[100] -translate-x-1/2 rounded-full bg-main-text px-4 py-2 text-center text-[10px] text-white shadow-lg">
+</div>
+
+<script>
+(function () {
+
+  // =====================================
+  // DATA PESANAN
+  // =====================================
+
+  const orders = {
+    HLM001: {
+      id: 'HLM001',
+      status: 'Diproses',
+      products: 'Tomat Merah & Bayam Segar · 2 produk',
+      seller: 'Pasar Mencos',
+      address: 'Jl. Melati No. 18',
+      distance: '1,2 km',
+      eta: 18
+    },
+
+    HLM002: {
+      id: 'HLM002',
+      status: 'Dikirim',
+      products: 'Wortel & Cabai Merah · 2 produk',
+      seller: 'Pasar Rumput',
+      address: 'Jl. Melati No. 18',
+      distance: '1,4 km',
+      eta: 12
+    },
+
+    HLM003: {
+      id: 'HLM003',
+      status: 'Selesai',
+      products: 'Pisang & Jeruk · 2 produk',
+      seller: 'Pasar Mencos',
+      address: 'Jl. Melati No. 18',
+      distance: '1,1 km',
+      eta: 0
+    },
+
+    HLM004: {
+      id: 'HLM004',
+      status: 'Menunggu',
+      products: 'Kentang & Brokoli · 2 produk',
+      seller: 'Pasar Rumput',
+      address: 'Jl. Melati No. 18',
+      distance: '1,6 km',
+      eta: 25
+    }
+  };
+
+
+  // =====================================
+  // PESANAN TERPILIH
+  // =====================================
+
+  let selectedOrder = 'HLM002';
+
+  try {
+    const savedOrder = localStorage.getItem('hyperlocal_selected_order');
+
+    if (savedOrder) {
+      let savedId = savedOrder;
+
+      try {
+        const parsed = JSON.parse(savedOrder);
+
+        if (typeof parsed === 'string') {
+          savedId = parsed;
+        } else if (parsed && parsed.id) {
+          savedId = parsed.id;
+        }
+      } catch (error) {
+        savedId = savedOrder;
+      }
+
+      if (orders[savedId]) {
+        selectedOrder = savedId;
+      }
+    }
+  } catch (error) {
+    selectedOrder = 'HLM002';
+  }
+
+  const order = orders[selectedOrder];
+
+
+  // =====================================
+  // TAMPILKAN DATA PESANAN
+  // =====================================
+
+  document.getElementById('order-id').textContent = '#' + order.id;
+  document.getElementById('order-status').textContent = order.status;
+  document.getElementById('order-products').textContent = order.products;
+  document.getElementById('map-store').textContent = order.seller;
+  document.getElementById('seller-name').textContent = order.seller;
+  document.getElementById('receiver-address').textContent = order.address;
+  document.getElementById('distance-label').textContent = order.distance;
+  document.getElementById('chat-order-id').textContent = 'Pesanan #' + order.id;
+
+  document.getElementById('eta-label').textContent =
+    order.eta > 0 ? 'ETA ' + order.eta + ' menit' : 'Selesai';
+
+  document.getElementById('courier-eta').textContent =
+    order.eta > 0 ? order.eta + ' mnt' : 'Tiba';
+
+
+  // =====================================
+  // STATUS PESANAN
+  // =====================================
+
+  const statusBadge = document.getElementById('order-status');
+
+  if (order.status === 'Selesai') {
+    statusBadge.className =
+      'rounded-full bg-light-green px-2.5 py-1 text-[9px] font-semibold text-dark-green';
+  } else if (order.status === 'Menunggu') {
+    statusBadge.className =
+      'rounded-full bg-[#F5F1E8] px-2.5 py-1 text-[9px] font-semibold text-secondary-text';
+  }
+
+
+  // =====================================
+  // TOAST
+  // =====================================
+
+  let toastTimer;
+
+  function showToast(message) {
+    const toast = document.getElementById('toast-banner');
+
+    toast.textContent = message;
+    toast.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function () {
+      toast.hidden = true;
+    }, 2500);
+  }
+
+
+  // =====================================
+  // KONTAK KURIR
+  // =====================================
+
+  // Isi nomor kurir tanpa angka 0 di depan.
+  // Contoh: 6281234567890
+  const courierPhone = '';
+
+  function openWhatsApp() {
+    if (!courierPhone) {
+      showToast('Nomor WhatsApp kurir belum tersedia.');
+      return;
+    }
+
+    const message = encodeURIComponent(
+      'Halo Pak Hendra, saya ingin menanyakan pesanan ' + order.id + '.'
+    );
+
+    window.open(
+      'https://wa.me/' + courierPhone.replace(/\D/g, '') + '?text=' + message,
+      '_blank'
+    );
+  }
+
+
+  // =====================================
+  // NAVIGASI
+  // =====================================
+
+  document.getElementById('btn-close').addEventListener('click', function () {
+    window.location.href = 'detail-pesanan.html';
+  });
+
+  document.getElementById('btn-detail').addEventListener('click', function () {
+    window.location.href = 'detail-pesanan.html';
+  });
+
+  document.getElementById('btn-call-courier').addEventListener('click', function () {
+    if (!courierPhone) {
+      showToast('Nomor telepon kurir belum tersedia.');
+      return;
+    }
+
+    window.location.href = 'tel:' + courierPhone;
+  });
+
+
+  // =====================================
+  // PERBARUI LOKASI
+  // =====================================
+
+  document.getElementById('btn-refresh-location').addEventListener('click', function () {
+    const button = this;
+    const icon = button.querySelector('.material-symbols-outlined');
+
+    icon.textContent = 'sync';
+    button.disabled = true;
+
+    setTimeout(function () {
+      icon.textContent = 'my_location';
+      button.disabled = false;
+
+      const now = new Date();
+
+      document.getElementById('last-update').textContent =
+        'Lokasi diperbarui pukul ' +
+        now.toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit'
+        }) + ' WIB';
+
+      showToast('Informasi lokasi berhasil diperbarui.');
+    }, 800);
+  });
+
+
+  // =====================================
+  // CHAT POPUP
+  // =====================================
+
+  const chatRoom = document.getElementById('chat-room');
+  const chatBackdrop = document.getElementById('chat-backdrop');
+  const chatMessages = document.getElementById('chat-messages');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+
+  const chatStorageKey = 'hyperlocal_chat_' + order.id;
+
+  function openChat() {
+    chatRoom.hidden = false;
+    chatBackdrop.hidden = false;
+
+    loadChat();
+
+    setTimeout(function () {
+      chatInput.focus();
+    }, 150);
+  }
+
+  function closeChat() {
+    chatRoom.hidden = true;
+    chatBackdrop.hidden = true;
+  }
+
+  document.getElementById('btn-chat-courier').addEventListener('click', openChat);
+  document.getElementById('close-chat').addEventListener('click', closeChat);
+  chatBackdrop.addEventListener('click', closeChat);
+
+
+  // =====================================
+  // FORMAT JAM
+  // =====================================
+
+  function getCurrentTime() {
+    return new Date().toLocaleTimeString('id-ID', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+
+  // =====================================
+  // TAMPILKAN PESAN CHAT
+  // =====================================
+
+  function renderMessage(message) {
+    const isBuyer = message.sender === 'buyer';
+
+    const wrapper = document.createElement('div');
+
+    wrapper.className = isBuyer
+      ? 'chat-bubble flex max-w-[82%] flex-col self-end rounded-2xl rounded-tr-sm bg-dark-green px-3 py-2 text-white shadow-sm'
+      : 'chat-bubble flex max-w-[82%] flex-col self-start rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-main-text shadow-sm';
+
+    const content = document.createElement('p');
+    content.className = 'break-words text-[11px] leading-relaxed';
+    content.textContent = message.text;
+
+    const time = document.createElement('span');
+
+    time.className = isBuyer
+      ? 'mt-1 text-right text-[9px] text-white/70'
+      : 'mt-1 text-right text-[9px] text-secondary-text';
+
+    time.textContent = message.time;
+
+    wrapper.appendChild(content);
+    wrapper.appendChild(time);
+
+    chatMessages.appendChild(wrapper);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+
+  // =====================================
+  // SIMPAN DAN BACA RIWAYAT CHAT
+  // =====================================
+
+  function getMessages() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(chatStorageKey));
+      return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveMessage(messageText, sender) {
+    const messages = getMessages();
+
+    const message = {
+      text: messageText,
+      sender: sender,
+      time: getCurrentTime()
+    };
+
+    messages.push(message);
+
+    try {
+      localStorage.setItem(chatStorageKey, JSON.stringify(messages));
+    } catch (error) {
+      showToast('Pesan tidak berhasil disimpan.');
+    }
+
+    renderMessage(message);
+  }
+
+
+  // =====================================
+  // MUAT CHAT
+  // =====================================
+
+  function loadChat() {
+    chatMessages.innerHTML = '';
+
+    const messages = getMessages();
+
+    if (messages.length === 0) {
+      const welcomeMessage = {
+        text: 'Halo! Saya Pak Hendra, kurir yang mengantarkan pesanan kamu. Silakan kirim pesan jika ada informasi terkait pengiriman.',
+        sender: 'courier',
+        time: getCurrentTime()
+      };
+
+      try {
+        localStorage.setItem(
+          chatStorageKey,
+          JSON.stringify([welcomeMessage])
+        );
+      } catch (error) {}
+
+      renderMessage(welcomeMessage);
+      return;
+    }
+
+    messages.forEach(function (message) {
+      renderMessage(message);
+    });
+  }
+
+
+  // =====================================
+  // KIRIM PESAN
+  // =====================================
+
+  chatForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const messageText = chatInput.value.trim();
+
+    if (!messageText) {
+      return;
+    }
+
+    saveMessage(messageText, 'buyer');
+
+    chatInput.value = '';
+    chatInput.focus();
+
+    // Balasan kurir berupa simulasi.
+    setTimeout(function () {
+      const replies = [
+        'Baik, pesanan kamu sedang saya antarkan ya.',
+        'Siap, terima kasih sudah menghubungi.',
+        'Baik, saya kabari kembali jika sudah dekat.',
+        'Pesanan kamu sedang dalam perjalanan.',
+        'Terima kasih, mohon ditunggu sebentar ya.'
+      ];
+
+      const randomReply = replies[
+        Math.floor(Math.random() * replies.length)
+      ];
+
+      saveMessage(randomReply, 'courier');
+    }, 1500);
+  });
+
+
+  // =====================================
+  // WHATSAPP ALTERNATIF
+  // =====================================
+
+  document.getElementById('chat-whatsapp').addEventListener('click', openWhatsApp);
+  document.getElementById('chat-whatsapp-alt').addEventListener('click', openWhatsApp);
+
+
+  // =====================================
+  // TUTUP CHAT DENGAN ESCAPE
+  // =====================================
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !chatRoom.hidden) {
+      closeChat();
+    }
+  });
+
+
+  // =====================================
+  // LOAD NAVBAR BERSAMA
+  // =====================================
+
+  fetch('buyer/navbar.html')
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error('Navbar tidak ditemukan');
+      }
+
+      return response.text();
+    })
+    .then(function (html) {
+      const navbarContainer = document.getElementById('buyer-navbar');
+      navbarContainer.innerHTML = html;
+
+      // Sesuaikan link karena halaman ini berada di folder utama.
+      navbarContainer.querySelectorAll('a').forEach(function (link) {
+        const href = link.getAttribute('href');
+
+        if (!href) return;
+
+        if (href === 'dashboard.html' || href.endsWith('/dashboard.html')) {
+          link.setAttribute('href', 'buyer/dashboard.html');
+        } else if (href.endsWith('pesanan.html')) {
+          link.setAttribute('href', 'pesanan.html');
+        } else if (href.endsWith('keranjang.html')) {
+          link.setAttribute('href', 'keranjang.html');
+        } else if (href.endsWith('profil.html')) {
+          link.setAttribute('href', 'profil.html');
+        }
+      });
+
+      // Jalankan ulang script navbar setelah HTML dimasukkan.
+      navbarContainer.querySelectorAll('script').forEach(function (oldScript) {
+        const newScript = document.createElement('script');
+
+        Array.from(oldScript.attributes).forEach(function (attribute) {
+          newScript.setAttribute(attribute.name, attribute.value);
+        });
+
+        newScript.textContent = oldScript.textContent;
+        oldScript.replaceWith(newScript);
+      });
+
+    })
+    .catch(function (error) {
+      console.error('Gagal memuat navbar:', error);
+    });
+
+})();
+</script>
+
+</body>
+</html>

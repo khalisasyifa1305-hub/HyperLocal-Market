@@ -1,0 +1,2061 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Seller | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'dark-green-active': '#3B7043',
+            'light-green': '#E7EDE4',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'surface': '#FFFFFF',
+            'danger': '#C53030'
+          },
+          fontFamily: {
+            body: ['Poppins', 'sans-serif'],
+            heading: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      direction: ltr;
+      font-feature-settings: 'liga';
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-shell {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: auto;
+      background: #E7EDE4;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .modal-input {
+      width: 100%;
+      border: 1px solid #DCE5D8;
+      border-radius: 10px;
+      background: #FAF8F2;
+      padding: 11px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: #254F2C;
+      box-shadow: 0 0 0 2px rgba(37, 79, 44, 0.1);
+    }
+
+    .primary-button {
+      background: #254F2C;
+      color: white;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .primary-button:active {
+      background: #3B7043;
+    }
+
+    .secondary-button {
+      background: #E7EDE4;
+      color: #254F2C;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .menu-item {
+      transition: background 150ms ease;
+    }
+
+    .menu-item:active {
+      background: #FAF8F2;
+    }
+
+    .page-shell {
+      padding-bottom: 120px;
+    }
+
+    #seller-modal {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    #toast-banner {
+      max-width: calc(100% - 32px);
+      white-space: normal;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body class="bg-light-green text-main-text">
+
+<div class="page-shell">
+
+  <!-- HEADER -->
+  <header class="relative bg-dark-green text-white px-5 pt-7 pb-16">
+
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h1 class="text-[22px] font-bold">Profil Saya</h1>
+        <p class="text-[12px] opacity-85 mt-1">
+          Kelola akun dan informasi toko Anda
+        </p>
+      </div>
+
+      <button
+        id="btn-header-settings"
+        type="button"
+        aria-label="Pengaturan"
+        class="w-10 h-10 rounded-full bg-dark-green-active flex items-center justify-center active:scale-95 transition"
+      >
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+    </div>
+
+    <svg
+      viewBox="0 0 430 48"
+      preserveAspectRatio="none"
+      class="absolute bottom-0 left-0 w-full h-12 text-light-green fill-current"
+      aria-hidden="true"
+    >
+      <path d="M0,48 C130,45 270,18 430,0 L430,48 Z"></path>
+    </svg>
+
+  </header>
+
+  <main class="relative z-10 -mt-9 px-4 flex flex-col gap-4">
+
+    <!-- PROFIL PENJUAL -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm">
+
+      <div class="flex items-center gap-3">
+
+        <div class="w-16 h-16 rounded-full bg-light-green flex items-center justify-center overflow-hidden shrink-0">
+
+          <span
+            id="seller-avatar-icon"
+            class="material-symbols-outlined text-4xl text-dark-green"
+          >
+            person
+          </span>
+
+          <img
+            id="seller-avatar-img"
+            alt="Foto profil penjual"
+            hidden
+            class="w-full h-full object-cover"
+          >
+
+        </div>
+
+        <div class="flex-1 min-w-0">
+
+          <div class="flex items-center gap-2 flex-wrap">
+
+            <h2
+              id="seller-name"
+              class="font-semibold text-[15px] truncate"
+            >
+              Budi Santoso
+            </h2>
+
+            <span class="bg-light-green text-dark-green text-[10px] px-2 py-1 rounded-full font-medium">
+              Penjual
+            </span>
+
+          </div>
+
+          <p
+            id="seller-phone"
+            class="text-[11px] text-secondary-text mt-1"
+          >
+            0813 7788 9900
+          </p>
+
+          <p
+            id="seller-email"
+            class="text-[11px] text-secondary-text truncate"
+          >
+            budisantoso@email.com
+          </p>
+
+        </div>
+
+        <button
+          id="btn-edit-profile"
+          type="button"
+          class="bg-light-green text-dark-green text-[11px] font-semibold px-3 py-2 rounded-full shrink-0"
+        >
+          Edit
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- INFORMASI TOKO -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm">
+
+      <div class="flex items-center justify-between gap-2 mb-4">
+
+        <h2 class="font-semibold text-[14px] text-dark-green">
+          Informasi Toko
+        </h2>
+
+        <span
+          id="store-status-badge"
+          class="text-[10px] font-semibold px-3 py-1 rounded-full bg-light-green text-dark-green"
+        >
+          Toko Buka
+        </span>
+
+      </div>
+
+      <div class="flex items-start gap-3">
+
+        <div class="w-[68px] h-[68px] rounded-xl bg-cream-background border border-light-green flex items-center justify-center overflow-hidden shrink-0">
+
+          <span
+            id="store-photo-icon"
+            class="material-symbols-outlined text-3xl text-dark-green"
+          >
+            storefront
+          </span>
+
+          <img
+            id="store-photo-img"
+            alt="Foto toko"
+            hidden
+            class="w-full h-full object-cover"
+          >
+
+        </div>
+
+        <div class="flex-1 min-w-0">
+
+          <h3
+            id="store-name"
+            class="font-semibold text-[14px] truncate"
+          >
+            Toko Sayur Pak Budi
+          </h3>
+
+          <p
+            id="store-category"
+            class="text-[11px] text-dark-green mt-1"
+          >
+            Sayuran dan Buah
+          </p>
+
+          <div class="flex items-center gap-1 mt-1 text-secondary-text">
+
+            <span class="material-symbols-outlined text-sm">
+              location_on
+            </span>
+
+            <p
+              id="store-market"
+              class="text-[11px] truncate"
+            >
+              Pasar Baru, Blok B No. 14
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p
+        id="store-desc"
+        class="text-[11px] text-secondary-text mt-3 leading-relaxed"
+      >
+        Menyediakan sayuran segar panen pagi dan buah lokal pilihan setiap hari.
+      </p>
+
+      <div
+        id="store-closed-notice"
+        hidden
+        class="mt-3 p-3 rounded-xl bg-cream-background border border-light-green flex gap-2"
+      >
+
+        <span class="material-symbols-outlined text-danger text-lg">
+          info
+        </span>
+
+        <p class="text-[11px] text-secondary-text leading-relaxed">
+          Toko sedang tutup. Pembeli tidak bisa melakukan pemesanan selama toko tutup.
+        </p>
+
+      </div>
+
+      <div class="border-t border-light-green mt-4 pt-4 flex flex-col gap-3">
+
+        <div>
+
+          <p class="text-[11px] font-semibold mb-2">
+            Status Toko
+          </p>
+
+          <div class="grid grid-cols-2 gap-2">
+
+            <button
+              id="btn-store-open"
+              type="button"
+              class="rounded-full py-2 text-[11px] font-semibold bg-dark-green text-white"
+            >
+              <span class="material-symbols-outlined text-sm align-middle mr-1">
+                store
+              </span>
+              Toko Buka
+            </button>
+
+            <button
+              id="btn-store-close"
+              type="button"
+              class="rounded-full py-2 text-[11px] font-semibold bg-cream-background text-main-text border border-light-green"
+            >
+              <span class="material-symbols-outlined text-sm align-middle mr-1">
+                storefront
+              </span>
+              Toko Tutup
+            </button>
+
+          </div>
+
+        </div>
+
+        <button
+          id="btn-edit-store"
+          type="button"
+          class="w-full rounded-full py-2.5 bg-light-green text-dark-green text-[11px] font-semibold"
+        >
+          <span class="material-symbols-outlined text-sm align-middle mr-1">
+            edit
+          </span>
+          Edit Informasi Toko
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- PENGATURAN -->
+    <section>
+
+      <h2 class="text-[13px] font-semibold text-dark-green px-1 mb-2">
+        Pengaturan Toko & Akun
+      </h2>
+
+      <div class="bg-white rounded-2xl shadow-sm overflow-hidden divide-y divide-light-green">
+
+        <button
+          type="button"
+          data-action="hours"
+          class="menu-item w-full flex items-center justify-between px-4 py-4 text-left"
+        >
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-green">
+              schedule
+            </span>
+            <span class="text-[12px]">Jam Operasional</span>
+          </span>
+
+          <span class="material-symbols-outlined text-secondary-text">
+            chevron_right
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-action="notifications"
+          class="menu-item w-full flex items-center justify-between px-4 py-4 text-left"
+        >
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-green">
+              notifications
+            </span>
+            <span class="text-[12px]">Pengaturan Notifikasi</span>
+          </span>
+
+          <span class="material-symbols-outlined text-secondary-text">
+            chevron_right
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-action="payment"
+          class="menu-item w-full flex items-center justify-between px-4 py-4 text-left"
+        >
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-green">
+              account_balance_wallet
+            </span>
+            <span class="text-[12px]">Metode Pembayaran</span>
+          </span>
+
+          <span class="material-symbols-outlined text-secondary-text">
+            chevron_right
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-action="help"
+          class="menu-item w-full flex items-center justify-between px-4 py-4 text-left"
+        >
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-green">
+              help
+            </span>
+            <span class="text-[12px]">Bantuan dan Pusat Informasi</span>
+          </span>
+
+          <span class="material-symbols-outlined text-secondary-text">
+            chevron_right
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-action="terms"
+          class="menu-item w-full flex items-center justify-between px-4 py-4 text-left"
+        >
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-green">
+              description
+            </span>
+            <span class="text-[12px]">Syarat dan Ketentuan</span>
+          </span>
+
+          <span class="material-symbols-outlined text-secondary-text">
+            chevron_right
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-action="privacy"
+          class="menu-item w-full flex items-center justify-between px-4 py-4 text-left"
+        >
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-dark-green">
+              verified_user
+            </span>
+            <span class="text-[12px]">Kebijakan Privasi</span>
+          </span>
+
+          <span class="material-symbols-outlined text-secondary-text">
+            chevron_right
+          </span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- LOGOUT -->
+    <button
+      id="btn-logout"
+      type="button"
+      class="w-full bg-white rounded-2xl py-4 flex items-center justify-center gap-2 text-danger font-semibold text-[12px] shadow-sm"
+    >
+      <span class="material-symbols-outlined">
+        logout
+      </span>
+      Keluar Akun
+    </button>
+
+    <p class="text-center text-[10px] text-secondary-text pb-2">
+      HyperLocal Market · Seller
+    </p>
+
+  </main>
+
+</div>
+
+<!-- NAVBAR SELLER -->
+<div id="seller-navbar"></div>
+
+<!-- MODAL -->
+<div
+  id="seller-modal"
+  hidden
+  class="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-heading"
+>
+
+  <div class="w-full max-w-[430px] bg-white rounded-t-3xl sm:rounded-2xl p-5 max-h-[88vh] overflow-y-auto">
+
+    <div class="flex items-center justify-between pb-3 border-b border-light-green">
+
+      <h2
+        id="modal-heading"
+        class="font-semibold text-[15px]"
+      >
+        Pengaturan
+      </h2>
+
+      <button
+        id="btn-close-modal"
+        type="button"
+        aria-label="Tutup"
+        class="w-8 h-8 rounded-full bg-light-green text-dark-green flex items-center justify-center"
+      >
+        <span class="material-symbols-outlined">
+          close
+        </span>
+      </button>
+
+    </div>
+
+    <div
+      id="modal-body"
+      class="pt-4 flex flex-col gap-3"
+    ></div>
+
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div
+  id="toast-banner"
+  hidden
+  role="status"
+  aria-live="polite"
+  class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] bg-main-text text-white text-[11px] px-5 py-3 rounded-full shadow-lg"
+></div>
+
+<script>
+(function () {
+
+  // ==========================================
+  // STORAGE
+  // ==========================================
+
+  const PROFILE_KEY = 'hyperlocal_seller_profile_v1';
+  const PRODUCTS_KEY = 'hyperlocal_products_v1';
+  const NOTIFICATION_KEY = 'hyperlocal_seller_notifications_v1';
+  const PAYMENT_KEY = 'hyperlocal_seller_payment_v1';
+
+  const DEFAULT_STATE = {
+    seller: {
+      name: 'Budi Santoso',
+      email: 'budisantoso@email.com',
+      phone: '0813 7788 9900',
+      avatarUrl: ''
+    },
+
+    store: {
+      name: 'Toko Sayur Pak Budi',
+      category: 'Sayuran dan Buah',
+      market: 'Pasar Baru',
+      address: 'Blok B No. 14',
+      description: 'Menyediakan sayuran segar panen pagi dan buah lokal pilihan setiap hari.',
+      isOpen: true,
+      photoUrl: ''
+    },
+
+    hours: [
+      { day: 'Senin', active: true, open: '06:00', close: '16:00' },
+      { day: 'Selasa', active: true, open: '06:00', close: '16:00' },
+      { day: 'Rabu', active: true, open: '06:00', close: '16:00' },
+      { day: 'Kamis', active: true, open: '06:00', close: '16:00' },
+      { day: 'Jumat', active: true, open: '06:00', close: '16:00' },
+      { day: 'Sabtu', active: true, open: '06:00', close: '15:00' },
+      { day: 'Minggu', active: false, open: '07:00', close: '13:00' }
+    ]
+  };
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function loadState() {
+
+    try {
+
+      const saved = JSON.parse(
+        localStorage.getItem(PROFILE_KEY)
+      );
+
+      if (saved && saved.seller && saved.store) {
+
+        return {
+          ...clone(DEFAULT_STATE),
+          ...saved,
+
+          seller: {
+            ...DEFAULT_STATE.seller,
+            ...saved.seller
+          },
+
+          store: {
+            ...DEFAULT_STATE.store,
+            ...saved.store
+          },
+
+          hours: Array.isArray(saved.hours)
+            ? saved.hours
+            : clone(DEFAULT_STATE.hours)
+        };
+
+      }
+
+    } catch (error) {
+      console.error('Gagal membaca profil:', error);
+    }
+
+    return clone(DEFAULT_STATE);
+  }
+
+  let state = loadState();
+
+  const modal = document.getElementById('seller-modal');
+  const modalHeading = document.getElementById('modal-heading');
+  const modalBody = document.getElementById('modal-body');
+  const toastBanner = document.getElementById('toast-banner');
+
+  let toastTimer;
+
+  // ==========================================
+  // HELPER
+  // ==========================================
+
+  function escapeHTML(value) {
+
+    return String(value ?? '').replace(/[&<>"']/g, function (char) {
+
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      }[char];
+
+    });
+
+  }
+
+  function saveState() {
+
+    try {
+
+      localStorage.setItem(
+        PROFILE_KEY,
+        JSON.stringify(state)
+      );
+
+      return true;
+
+    } catch (error) {
+
+      showToast('Penyimpanan gagal. Periksa kapasitas browser.');
+
+      return false;
+
+    }
+
+  }
+
+  function showToast(message) {
+
+    toastBanner.textContent = message;
+    toastBanner.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function () {
+      toastBanner.hidden = true;
+    }, 2400);
+
+  }
+
+  function openModal(title, content) {
+
+    modalHeading.textContent = title;
+    modalBody.innerHTML = content;
+
+    modal.hidden = false;
+
+    document.body.style.overflow = 'hidden';
+
+  }
+
+  function closeModal() {
+
+    modal.hidden = true;
+
+    document.body.style.overflow = '';
+
+  }
+
+  // ==========================================
+  // FOTO
+  // ==========================================
+
+  function handleImageUpload(inputId, previewId, placeholderId, callback) {
+
+    const input = document.getElementById(inputId);
+
+    input.addEventListener('change', function (event) {
+
+      const file = event.target.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Pilih file gambar.');
+        input.value = '';
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        showToast('Ukuran gambar maksimal 8 MB.');
+        input.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+
+        const imageData = e.target.result;
+
+        callback(imageData);
+
+        const preview = document.getElementById(previewId);
+        const placeholder = document.getElementById(placeholderId);
+
+        preview.src = imageData;
+        preview.hidden = false;
+
+        placeholder.hidden = true;
+
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+  }
+
+  // ==========================================
+  // RENDER PROFIL
+  // ==========================================
+
+  function renderProfile() {
+
+    document.getElementById('seller-name').textContent =
+      state.seller.name;
+
+    document.getElementById('seller-phone').textContent =
+      state.seller.phone;
+
+    document.getElementById('seller-email').textContent =
+      state.seller.email;
+
+    const avatar = document.getElementById('seller-avatar-img');
+    const avatarIcon = document.getElementById('seller-avatar-icon');
+
+    if (state.seller.avatarUrl) {
+
+      avatar.src = state.seller.avatarUrl;
+      avatar.hidden = false;
+      avatarIcon.hidden = true;
+
+    } else {
+
+      avatar.hidden = true;
+      avatarIcon.hidden = false;
+
+    }
+
+    document.getElementById('store-name').textContent =
+      state.store.name;
+
+    document.getElementById('store-category').textContent =
+      state.store.category;
+
+    document.getElementById('store-market').textContent =
+      state.store.market + ', ' + state.store.address;
+
+    document.getElementById('store-desc').textContent =
+      state.store.description;
+
+    const storePhoto = document.getElementById('store-photo-img');
+    const storeIcon = document.getElementById('store-photo-icon');
+
+    if (state.store.photoUrl) {
+
+      storePhoto.src = state.store.photoUrl;
+      storePhoto.hidden = false;
+      storeIcon.hidden = true;
+
+    } else {
+
+      storePhoto.hidden = true;
+      storeIcon.hidden = false;
+
+    }
+
+    const badge = document.getElementById('store-status-badge');
+    const closedNotice = document.getElementById('store-closed-notice');
+
+    const openButton = document.getElementById('btn-store-open');
+    const closeButton = document.getElementById('btn-store-close');
+
+    if (state.store.isOpen) {
+
+      badge.textContent = 'Toko Buka';
+
+      badge.className =
+        'text-[10px] font-semibold px-3 py-1 rounded-full bg-light-green text-dark-green';
+
+      closedNotice.hidden = true;
+
+      openButton.className =
+        'rounded-full py-2 text-[11px] font-semibold bg-dark-green text-white';
+
+      closeButton.className =
+        'rounded-full py-2 text-[11px] font-semibold bg-cream-background text-main-text border border-light-green';
+
+    } else {
+
+      badge.textContent = 'Toko Tutup';
+
+      badge.className =
+        'text-[10px] font-semibold px-3 py-1 rounded-full bg-red-50 text-danger';
+
+      closedNotice.hidden = false;
+
+      openButton.className =
+        'rounded-full py-2 text-[11px] font-semibold bg-cream-background text-main-text border border-light-green';
+
+      closeButton.className =
+        'rounded-full py-2 text-[11px] font-semibold bg-danger text-white';
+
+    }
+
+  }
+
+  // ==========================================
+  // SINKRONISASI PRODUK
+  // ==========================================
+
+  function syncStoreToProducts() {
+
+    try {
+
+      const products = JSON.parse(
+        localStorage.getItem(PRODUCTS_KEY) || '[]'
+      );
+
+      if (!Array.isArray(products)) return;
+
+      const updatedProducts = products.map(function (product) {
+
+        return {
+          ...product,
+          storeName: state.store.name,
+          sellerName: state.seller.name,
+          marketLocation: state.store.market + ', ' + state.store.address
+        };
+
+      });
+
+      localStorage.setItem(
+        PRODUCTS_KEY,
+        JSON.stringify(updatedProducts)
+      );
+
+    } catch (error) {
+
+      console.error('Gagal sinkronisasi produk:', error);
+
+    }
+
+  }
+
+  // ==========================================
+  // EDIT PROFIL
+  // ==========================================
+
+  function editProfile() {
+
+    const seller = state.seller;
+
+    openModal(
+      'Edit Profil Penjual',
+
+      `
+      <form id="edit-profile-form" class="flex flex-col gap-3">
+
+        <div class="flex items-center gap-3">
+
+          <div class="w-16 h-16 rounded-full bg-light-green overflow-hidden flex items-center justify-center">
+
+            <img
+              id="profile-photo-preview"
+              src="${escapeHTML(seller.avatarUrl)}"
+              class="w-full h-full object-cover"
+              ${seller.avatarUrl ? '' : 'hidden'}
+              alt="Preview foto profil"
+            >
+
+            <span
+              id="profile-photo-placeholder"
+              class="material-symbols-outlined text-3xl text-dark-green"
+              ${seller.avatarUrl ? 'hidden' : ''}
+            >
+              person
+            </span>
+
+          </div>
+
+          <label class="flex-1">
+
+            <span class="block text-[11px] font-semibold mb-1">
+              Foto Profil
+            </span>
+
+            <input
+              id="profile-photo-input"
+              type="file"
+              accept="image/*"
+              class="text-[10px] w-full"
+            >
+
+          </label>
+
+        </div>
+
+        <label class="text-[11px] font-medium">
+
+          Nama Lengkap
+
+          <input
+            id="edit-seller-name"
+            class="modal-input mt-1"
+            type="text"
+            required
+            value="${escapeHTML(seller.name)}"
+          >
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Email
+
+          <input
+            id="edit-seller-email"
+            class="modal-input mt-1"
+            type="email"
+            required
+            value="${escapeHTML(seller.email)}"
+          >
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Nomor Telepon
+
+          <input
+            id="edit-seller-phone"
+            class="modal-input mt-1"
+            type="tel"
+            required
+            value="${escapeHTML(seller.phone)}"
+          >
+
+        </label>
+
+        <div class="grid grid-cols-2 gap-2 pt-2">
+
+          <button
+            type="button"
+            id="cancel-profile"
+            class="secondary-button"
+          >
+            Batal
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Simpan
+          </button>
+
+        </div>
+
+      </form>
+      `
+    );
+
+    let newAvatar = seller.avatarUrl;
+
+    handleImageUpload(
+      'profile-photo-input',
+      'profile-photo-preview',
+      'profile-photo-placeholder',
+      function (imageData) {
+        newAvatar = imageData;
+      }
+    );
+
+    document.getElementById('cancel-profile')
+      .addEventListener('click', closeModal);
+
+    document.getElementById('edit-profile-form')
+      .addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById('edit-seller-name').value.trim();
+        const email = document.getElementById('edit-seller-email').value.trim();
+        const phone = document.getElementById('edit-seller-phone').value.trim();
+
+        if (!name || !email || !phone) {
+          showToast('Lengkapi semua informasi profil.');
+          return;
+        }
+
+        state.seller.name = name;
+        state.seller.email = email;
+        state.seller.phone = phone;
+        state.seller.avatarUrl = newAvatar;
+
+        if (saveState()) {
+
+          syncStoreToProducts();
+          renderProfile();
+          closeModal();
+
+          showToast('Profil berhasil diperbarui.');
+
+        }
+
+      });
+
+  }
+
+  // ==========================================
+  // EDIT TOKO
+  // ==========================================
+
+  function editStore() {
+
+    const store = state.store;
+
+    openModal(
+      'Edit Informasi Toko',
+
+      `
+      <form id="edit-store-form" class="flex flex-col gap-3">
+
+        <div class="flex items-center gap-3">
+
+          <div class="w-16 h-16 rounded-xl bg-light-green overflow-hidden flex items-center justify-center">
+
+            <img
+              id="store-photo-preview"
+              src="${escapeHTML(store.photoUrl)}"
+              class="w-full h-full object-cover"
+              ${store.photoUrl ? '' : 'hidden'}
+              alt="Preview foto toko"
+            >
+
+            <span
+              id="store-photo-placeholder"
+              class="material-symbols-outlined text-3xl text-dark-green"
+              ${store.photoUrl ? 'hidden' : ''}
+            >
+              storefront
+            </span>
+
+          </div>
+
+          <label class="flex-1">
+
+            <span class="block text-[11px] font-semibold mb-1">
+              Foto Toko
+            </span>
+
+            <input
+              id="store-photo-input"
+              type="file"
+              accept="image/*"
+              class="text-[10px] w-full"
+            >
+
+          </label>
+
+        </div>
+
+        <label class="text-[11px] font-medium">
+
+          Nama Toko
+
+          <input
+            id="edit-store-name"
+            class="modal-input mt-1"
+            required
+            value="${escapeHTML(store.name)}"
+          >
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Kategori Toko
+
+          <input
+            id="edit-store-category"
+            class="modal-input mt-1"
+            required
+            value="${escapeHTML(store.category)}"
+          >
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Lokasi Pasar
+
+          <input
+            id="edit-store-market"
+            class="modal-input mt-1"
+            required
+            value="${escapeHTML(store.market)}"
+          >
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Nomor Lapak / Alamat
+
+          <input
+            id="edit-store-address"
+            class="modal-input mt-1"
+            required
+            value="${escapeHTML(store.address)}"
+          >
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Deskripsi Toko
+
+          <textarea
+            id="edit-store-desc"
+            rows="3"
+            class="modal-input mt-1"
+          >${escapeHTML(store.description)}</textarea>
+
+        </label>
+
+        <label class="text-[11px] font-medium">
+
+          Status Toko
+
+          <select id="edit-store-status" class="modal-input mt-1">
+
+            <option
+              value="open"
+              ${store.isOpen ? 'selected' : ''}
+            >
+              Buka
+            </option>
+
+            <option
+              value="closed"
+              ${!store.isOpen ? 'selected' : ''}
+            >
+              Tutup
+            </option>
+
+          </select>
+
+        </label>
+
+        <div class="grid grid-cols-2 gap-2 pt-2">
+
+          <button
+            type="button"
+            id="cancel-store"
+            class="secondary-button"
+          >
+            Batal
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Simpan
+          </button>
+
+        </div>
+
+      </form>
+      `
+    );
+
+    let newPhoto = store.photoUrl;
+
+    handleImageUpload(
+      'store-photo-input',
+      'store-photo-preview',
+      'store-photo-placeholder',
+      function (imageData) {
+        newPhoto = imageData;
+      }
+    );
+
+    document.getElementById('cancel-store')
+      .addEventListener('click', closeModal);
+
+    document.getElementById('edit-store-form')
+      .addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById('edit-store-name').value.trim();
+        const category = document.getElementById('edit-store-category').value.trim();
+        const market = document.getElementById('edit-store-market').value.trim();
+        const address = document.getElementById('edit-store-address').value.trim();
+        const description = document.getElementById('edit-store-desc').value.trim();
+        const status = document.getElementById('edit-store-status').value;
+
+        if (!name || !category || !market || !address) {
+          showToast('Lengkapi informasi toko.');
+          return;
+        }
+
+        state.store.name = name;
+        state.store.category = category;
+        state.store.market = market;
+        state.store.address = address;
+        state.store.description = description;
+        state.store.isOpen = status === 'open';
+        state.store.photoUrl = newPhoto;
+
+        if (saveState()) {
+
+          syncStoreToProducts();
+          renderProfile();
+          closeModal();
+
+          showToast('Informasi toko berhasil diperbarui.');
+
+        }
+
+      });
+
+  }
+
+  // ==========================================
+  // JAM OPERASIONAL
+  // ==========================================
+
+  function editHours() {
+
+    const rows = state.hours.map(function (item, index) {
+
+      return `
+
+        <div class="py-3 border-b border-light-green flex flex-col gap-2">
+
+          <label class="flex items-center gap-2 text-[12px] font-medium">
+
+            <input
+              type="checkbox"
+              class="hour-active rounded text-dark-green focus:ring-dark-green"
+              data-index="${index}"
+              ${item.active ? 'checked' : ''}
+            >
+
+            ${escapeHTML(item.day)}
+
+          </label>
+
+          <div class="grid grid-cols-[1fr_auto_1fr] gap-2 items-center">
+
+            <input
+              type="time"
+              class="modal-input hour-open"
+              data-index="${index}"
+              value="${escapeHTML(item.open)}"
+            >
+
+            <span class="text-[11px] text-secondary-text">
+              sampai
+            </span>
+
+            <input
+              type="time"
+              class="modal-input hour-close"
+              data-index="${index}"
+              value="${escapeHTML(item.close)}"
+            >
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join('');
+
+    openModal(
+      'Jam Operasional',
+
+      `
+      <form id="hours-form">
+
+        ${rows}
+
+        <button
+          type="submit"
+          class="primary-button w-full mt-4"
+        >
+          Simpan Jam Operasional
+        </button>
+
+      </form>
+      `
+    );
+
+    document.getElementById('hours-form')
+      .addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        const updatedHours = clone(state.hours);
+
+        document.querySelectorAll('.hour-active').forEach(function (input) {
+
+          updatedHours[Number(input.dataset.index)].active =
+            input.checked;
+
+        });
+
+        document.querySelectorAll('.hour-open').forEach(function (input) {
+
+          updatedHours[Number(input.dataset.index)].open =
+            input.value;
+
+        });
+
+        document.querySelectorAll('.hour-close').forEach(function (input) {
+
+          updatedHours[Number(input.dataset.index)].close =
+            input.value;
+
+        });
+
+        for (const item of updatedHours) {
+
+          if (item.active && item.open >= item.close) {
+            showToast('Jam tutup harus lebih akhir dari jam buka.');
+            return;
+          }
+
+        }
+
+        state.hours = updatedHours;
+
+        if (saveState()) {
+
+          closeModal();
+          showToast('Jam operasional berhasil disimpan.');
+
+        }
+
+      });
+
+  }
+
+  // ==========================================
+  // NOTIFIKASI
+  // ==========================================
+
+  function editNotifications() {
+
+    let settings;
+
+    try {
+
+      settings = JSON.parse(
+        localStorage.getItem(NOTIFICATION_KEY)
+      );
+
+    } catch (error) {
+
+      settings = null;
+
+    }
+
+    if (!settings) {
+
+      settings = {
+        newOrders: true,
+        pickupStatus: true,
+        promotions: false
+      };
+
+    }
+
+    openModal(
+      'Pengaturan Notifikasi',
+
+      `
+      <div class="flex flex-col gap-3">
+
+        <label class="flex items-center justify-between gap-3 bg-cream-background p-3 rounded-xl">
+
+          <span class="text-[12px]">
+            Pesanan Baru Masuk
+          </span>
+
+          <input
+            id="notif-orders"
+            type="checkbox"
+            class="rounded text-dark-green focus:ring-dark-green"
+            ${settings.newOrders ? 'checked' : ''}
+          >
+
+        </label>
+
+        <label class="flex items-center justify-between gap-3 bg-cream-background p-3 rounded-xl">
+
+          <span class="text-[12px]">
+            Status Penjemputan Kurir
+          </span>
+
+          <input
+            id="notif-pickup"
+            type="checkbox"
+            class="rounded text-dark-green focus:ring-dark-green"
+            ${settings.pickupStatus ? 'checked' : ''}
+          >
+
+        </label>
+
+        <label class="flex items-center justify-between gap-3 bg-cream-background p-3 rounded-xl">
+
+          <span class="text-[12px]">
+            Informasi dan Promo
+          </span>
+
+          <input
+            id="notif-promo"
+            type="checkbox"
+            class="rounded text-dark-green focus:ring-dark-green"
+            ${settings.promotions ? 'checked' : ''}
+          >
+
+        </label>
+
+        <button
+          id="save-notifications"
+          type="button"
+          class="primary-button w-full mt-2"
+        >
+          Simpan Pengaturan
+        </button>
+
+      </div>
+      `
+    );
+
+    document.getElementById('save-notifications')
+      .addEventListener('click', function () {
+
+        const updated = {
+          newOrders: document.getElementById('notif-orders').checked,
+          pickupStatus: document.getElementById('notif-pickup').checked,
+          promotions: document.getElementById('notif-promo').checked
+        };
+
+        try {
+
+          localStorage.setItem(
+            NOTIFICATION_KEY,
+            JSON.stringify(updated)
+          );
+
+          closeModal();
+          showToast('Pengaturan notifikasi disimpan.');
+
+        } catch (error) {
+
+          showToast('Gagal menyimpan pengaturan.');
+
+        }
+
+      });
+
+  }
+
+  // ==========================================
+  // METODE PEMBAYARAN
+  // ==========================================
+
+  function editPayment() {
+
+    let payment;
+
+    try {
+
+      payment = JSON.parse(
+        localStorage.getItem(PAYMENT_KEY)
+      );
+
+    } catch (error) {
+
+      payment = null;
+
+    }
+
+    if (!payment) {
+
+      payment = {
+        qris: true,
+        cod: true
+      };
+
+    }
+
+    openModal(
+      'Metode Pembayaran',
+
+      `
+      <p class="text-[11px] text-secondary-text">
+        Pilih metode pembayaran yang tersedia untuk toko Anda.
+      </p>
+
+      <div class="flex flex-col gap-3">
+
+        <label class="flex items-center justify-between gap-3 bg-cream-background p-3 rounded-xl">
+
+          <span class="flex items-center gap-2 text-[12px]">
+
+            <span class="material-symbols-outlined text-dark-green">
+              qr_code_2
+            </span>
+
+            QRIS
+
+          </span>
+
+          <input
+            id="payment-qris"
+            type="checkbox"
+            class="rounded text-dark-green focus:ring-dark-green"
+            ${payment.qris ? 'checked' : ''}
+          >
+
+        </label>
+
+        <label class="flex items-center justify-between gap-3 bg-cream-background p-3 rounded-xl">
+
+          <span class="flex items-center gap-2 text-[12px]">
+
+            <span class="material-symbols-outlined text-dark-green">
+              payments
+            </span>
+
+            Bayar di Tempat (COD)
+
+          </span>
+
+          <input
+            id="payment-cod"
+            type="checkbox"
+            class="rounded text-dark-green focus:ring-dark-green"
+            ${payment.cod ? 'checked' : ''}
+          >
+
+        </label>
+
+        <button
+          id="save-payment"
+          type="button"
+          class="primary-button w-full mt-2"
+        >
+          Simpan Metode Pembayaran
+        </button>
+
+      </div>
+      `
+    );
+
+    document.getElementById('save-payment')
+      .addEventListener('click', function () {
+
+        const updated = {
+          qris: document.getElementById('payment-qris').checked,
+          cod: document.getElementById('payment-cod').checked
+        };
+
+        if (!updated.qris && !updated.cod) {
+
+          showToast('Pilih minimal satu metode pembayaran.');
+          return;
+
+        }
+
+        try {
+
+          localStorage.setItem(
+            PAYMENT_KEY,
+            JSON.stringify(updated)
+          );
+
+          closeModal();
+          showToast('Metode pembayaran disimpan.');
+
+        } catch (error) {
+
+          showToast('Gagal menyimpan metode pembayaran.');
+
+        }
+
+      });
+
+  }
+
+  // ==========================================
+  // INFORMASI
+  // ==========================================
+
+  function showInformation(title, content) {
+
+    openModal(
+      title,
+
+      `
+      <div class="text-[12px] text-secondary-text leading-relaxed">
+        ${content}
+      </div>
+
+      <button
+        id="information-close"
+        type="button"
+        class="primary-button w-full mt-2"
+      >
+        Mengerti
+      </button>
+      `
+    );
+
+    document.getElementById('information-close')
+      .addEventListener('click', closeModal);
+
+  }
+
+  // ==========================================
+  // NAVBAR SELLER
+  // ==========================================
+
+  async function loadNavbar() {
+
+    const container = document.getElementById('seller-navbar');
+
+    try {
+
+      const response = await fetch('./navbar.html');
+
+      if (!response.ok) {
+        throw new Error('Navbar tidak ditemukan.');
+      }
+
+      container.innerHTML = await response.text();
+
+      container.querySelectorAll('a').forEach(function (link) {
+
+        const href = link.getAttribute('href') || '';
+
+        if (href.includes('profil.html')) {
+
+          link.setAttribute('aria-current', 'page');
+
+          link.classList.add('text-dark-green');
+
+          link.classList.remove('text-secondary-text');
+
+          link.querySelectorAll('span').forEach(function (span) {
+
+            if (span.classList.contains('nav-icon')) {
+              span.classList.add('bg-dark-green', 'text-white');
+            }
+
+          });
+
+        }
+
+      });
+
+    } catch (error) {
+
+      console.error('Navbar gagal dimuat:', error);
+
+      container.innerHTML = `
+
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-full max-w-[430px] px-4">
+
+          <nav class="bg-white rounded-full border border-light-green shadow-lg grid grid-cols-4 px-2 py-2">
+
+            <a
+              href="./dashboard.html"
+              class="flex flex-col items-center gap-1 py-1 text-secondary-text"
+            >
+              <span class="material-symbols-outlined">home</span>
+              <span class="text-[10px]">Beranda</span>
+            </a>
+
+            <a
+              href="./pesanan.html"
+              class="flex flex-col items-center gap-1 py-1 text-secondary-text"
+            >
+              <span class="material-symbols-outlined">assignment</span>
+              <span class="text-[10px]">Pesanan</span>
+            </a>
+
+            <a
+              href="./produk.html"
+              class="flex flex-col items-center gap-1 py-1 text-secondary-text"
+            >
+              <span class="material-symbols-outlined">inventory_2</span>
+              <span class="text-[10px]">Produk</span>
+            </a>
+
+            <a
+              href="./profil.html"
+              aria-current="page"
+              class="flex flex-col items-center gap-1 py-1 text-dark-green"
+            >
+              <span class="material-symbols-outlined">person</span>
+              <span class="text-[10px] font-semibold">Profil</span>
+            </a>
+
+          </nav>
+
+        </div>
+
+      `;
+
+    }
+
+  }
+
+  // ==========================================
+  // EVENT LISTENERS MODAL
+  // ==========================================
+
+  document.getElementById('btn-close-modal')
+    .addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function (event) {
+
+    if (event.target === modal) {
+      closeModal();
+    }
+
+  });
+
+  document.addEventListener('keydown', function (event) {
+
+    if (event.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+
+  });
+
+  // ==========================================
+  // EDIT BUTTON
+  // ==========================================
+
+  document.getElementById('btn-edit-profile')
+    .addEventListener('click', editProfile);
+
+  document.getElementById('btn-edit-store')
+    .addEventListener('click', editStore);
+
+  // ==========================================
+  // HEADER SETTINGS
+  // ==========================================
+
+  document.getElementById('btn-header-settings')
+    .addEventListener('click', function () {
+
+      document.querySelector('[data-action="hours"]')
+        .scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+
+    });
+
+  // ==========================================
+  // STATUS TOKO
+  // ==========================================
+
+  document.getElementById('btn-store-open')
+    .addEventListener('click', function () {
+
+      if (state.store.isOpen) {
+        showToast('Toko sudah dalam status Buka.');
+        return;
+      }
+
+      state.store.isOpen = true;
+
+      if (saveState()) {
+
+        renderProfile();
+        showToast('Status toko sekarang Buka.');
+
+      }
+
+    });
+
+  document.getElementById('btn-store-close')
+    .addEventListener('click', function () {
+
+      if (!state.store.isOpen) {
+        showToast('Toko sudah dalam status Tutup.');
+        return;
+      }
+
+      state.store.isOpen = false;
+
+      if (saveState()) {
+
+        renderProfile();
+        showToast('Toko berhasil ditutup sementara.');
+
+      }
+
+    });
+
+  // ==========================================
+  // MENU PENGATURAN
+  // ==========================================
+
+  document.querySelectorAll('[data-action]')
+    .forEach(function (button) {
+
+      button.addEventListener('click', function () {
+
+        const action = button.dataset.action;
+
+        if (action === 'hours') {
+          editHours();
+        }
+
+        if (action === 'notifications') {
+          editNotifications();
+        }
+
+        if (action === 'payment') {
+          editPayment();
+        }
+
+        if (action === 'help') {
+
+          showInformation(
+            'Bantuan dan Pusat Informasi',
+
+            `
+            <p class="font-semibold text-main-text mb-2">
+              Butuh bantuan?
+            </p>
+
+            <p>
+              Gunakan menu Profil untuk mengubah data akun, informasi toko, jam operasional, dan metode pembayaran.
+            </p>
+
+            <p class="mt-2">
+              Untuk mengelola produk, buka menu Produk. Untuk memeriksa pesanan pembeli, buka menu Pesanan.
+            </p>
+            `
+          );
+
+        }
+
+        if (action === 'terms') {
+
+          showInformation(
+            'Syarat dan Ketentuan',
+
+            `
+            <p class="font-semibold text-main-text mb-2">
+              Ketentuan Seller HyperLocal Market
+            </p>
+
+            <p>
+              Penjual bertanggung jawab atas keakuratan informasi produk, harga, stok, lokasi toko, dan kondisi produk yang dijual.
+            </p>
+
+            <p class="mt-2">
+              Penjual perlu memperbarui stok dan status toko agar informasi yang diterima pembeli tetap sesuai.
+            </p>
+            `
+          );
+
+        }
+
+        if (action === 'privacy') {
+
+          showInformation(
+            'Kebijakan Privasi',
+
+            `
+            <p class="font-semibold text-main-text mb-2">
+              Privasi akun
+            </p>
+
+            <p>
+              Informasi profil dan toko pada prototipe ini disimpan di penyimpanan lokal browser melalui localStorage.
+            </p>
+
+            <p class="mt-2">
+              Data lokal tidak otomatis tersinkron ke perangkat lain atau server.
+            </p>
+            `
+          );
+
+        }
+
+      });
+
+    });
+
+  // ==========================================
+  // LOGOUT
+  // ==========================================
+
+  document.getElementById('btn-logout')
+    .addEventListener('click', function () {
+
+      openModal(
+        'Keluar Akun',
+
+        `
+        <div class="text-center py-2">
+
+          <div class="w-14 h-14 mx-auto rounded-full bg-red-50 text-danger flex items-center justify-center mb-3">
+
+            <span class="material-symbols-outlined text-3xl">
+              logout
+            </span>
+
+          </div>
+
+          <p class="text-[12px] text-secondary-text">
+            Apakah Anda yakin ingin keluar dari akun penjual?
+          </p>
+
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mt-3">
+
+          <button
+            id="cancel-logout"
+            type="button"
+            class="secondary-button"
+          >
+            Batal
+          </button>
+
+          <button
+            id="confirm-logout"
+            type="button"
+            class="bg-danger text-white rounded-full py-3 text-[12px] font-semibold"
+          >
+            Ya, Keluar
+          </button>
+
+        </div>
+        `
+      );
+
+      document.getElementById('cancel-logout')
+        .addEventListener('click', closeModal);
+
+      document.getElementById('confirm-logout')
+        .addEventListener('click', function () {
+
+          localStorage.removeItem('hyperlocal_current_user');
+          localStorage.removeItem('hyperlocal_user_session');
+
+          window.location.href = '../login.html';
+
+        });
+
+    });
+
+  // ==========================================
+  // INITIAL RENDER
+  // ==========================================
+
+  renderProfile();
+  loadNavbar();
+
+})();
+</script>
+
+</body>
+</html>

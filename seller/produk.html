@@ -1,0 +1,992 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produk Seller | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'dark-green-active': '#3B7043',
+            'light-green': '#E7EDE4',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'danger': '#C53030'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: #E7EDE4;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #292929;
+      overflow-x: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+    }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      font-feature-settings: 'liga';
+    }
+
+    #seller-navbar a {
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #seller-navbar a.active .nav-icon-container {
+      background-color: #254F2C;
+      color: #FFFFFF;
+    }
+
+    #seller-navbar a.active .nav-label {
+      color: #254F2C;
+      font-weight: 600;
+    }
+
+    #seller-navbar a:not(.active) .nav-icon-container {
+      background-color: transparent;
+      color: #757575;
+    }
+
+    #seller-navbar a:not(.active) .nav-label {
+      color: #757575;
+    }
+
+    .product-image {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      background: #FAF8F2;
+      padding-bottom: 112px;
+      overflow-x: hidden;
+    }
+
+    .soft-shadow {
+      box-shadow: 0 2px 10px rgba(37, 79, 44, 0.06);
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .product-card img {
+      background: #FAF8F2;
+    }
+  </style>
+</head>
+
+<body class="text-main-text antialiased">
+
+<div class="page-wrapper">
+
+  <!-- HEADER PRODUK SELLER -->
+  <header class="bg-dark-green text-white px-4 pt-5 pb-6 rounded-b-2xl shadow-sm">
+    <div class="flex items-start justify-between">
+      <div>
+        <h1 class="text-[22px] font-bold">Produk</h1>
+        <p class="text-[11px] opacity-90 mt-1">Kelola produk yang kamu jual</p>
+      </div>
+
+      <button id="btn-notif" type="button"
+        class="relative w-10 h-10 rounded-full bg-dark-green-active flex items-center justify-center"
+        aria-label="Notifikasi">
+        <span class="material-symbols-outlined">notifications</span>
+        <span id="notif-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-yellow-accent"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- DAFTAR PRODUK -->
+  <section id="view-products-list" class="space-y-4 px-4 pt-4">
+
+    <!-- INFORMASI PRODUK -->
+    <section class="overflow-hidden rounded-xl border border-light-green bg-white soft-shadow">
+      <button id="btn-toggle-summary" type="button"
+        aria-expanded="false"
+        class="flex w-full items-center justify-between px-4 py-3 text-left">
+        <div>
+          <p class="text-xs font-semibold text-main-text">Informasi Produk</p>
+          <p class="mt-0.5 text-[10px] text-secondary-text">Ringkasan katalog tokomu</p>
+        </div>
+
+        <span id="summary-chevron"
+          class="material-symbols-outlined text-xl text-secondary-text transition-transform">
+          expand_more
+        </span>
+      </button>
+
+      <div id="summary-dropdown-body" hidden class="space-y-2 border-t border-light-green px-3 py-3">
+        <div class="flex items-center justify-between rounded-lg bg-cream-background px-3 py-2.5">
+          <span class="text-[11px] font-semibold">Total Produk</span>
+          <span id="summary-total" class="text-sm font-semibold text-dark-green">0</span>
+        </div>
+
+        <div class="flex items-center justify-between rounded-lg bg-cream-background px-3 py-2.5">
+          <span class="text-[11px] font-semibold">Produk Tersedia</span>
+          <span id="summary-tersedia" class="text-sm font-semibold text-dark-green">0</span>
+        </div>
+
+        <div class="flex items-center justify-between rounded-lg bg-cream-background px-3 py-2.5">
+          <span class="text-[11px] font-semibold">Produk Habis</span>
+          <span id="summary-habis" class="text-sm font-semibold text-danger">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAMBAH PRODUK -->
+    <a href="./tambahkan-produk.html"
+      class="flex w-full items-center justify-center gap-2 rounded-full bg-dark-green py-3 text-xs font-semibold text-white shadow-sm transition active:scale-[0.98]">
+      <span class="material-symbols-outlined text-lg">add</span>
+      Tambah Produk
+    </a>
+
+    <!-- SEARCH -->
+    <div class="flex items-center gap-2 rounded-full border border-light-green bg-white px-4 py-3 soft-shadow">
+      <span class="material-symbols-outlined text-lg text-secondary-text">search</span>
+      <input id="product-search-input" type="search"
+        placeholder="Cari nama produk atau kategori..."
+        class="w-full border-0 bg-transparent p-0 text-xs focus:ring-0">
+      <button id="btn-clear-search" type="button" hidden aria-label="Hapus pencarian">
+        <span class="material-symbols-outlined text-lg text-secondary-text">close</span>
+      </button>
+    </div>
+
+    <!-- FILTER KATEGORI -->
+    <div>
+      <p class="mb-2 text-[11px] font-semibold text-secondary-text">Kategori</p>
+      <div id="category-tabs" class="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+        <button data-category="all" class="cat-tab shrink-0 rounded-full bg-dark-green px-4 py-2 text-[10px] font-medium text-white">Semua</button>
+        <button data-category="Sayuran" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Sayuran</button>
+        <button data-category="Buah" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Buah</button>
+        <button data-category="Bumbu" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Bumbu</button>
+        <button data-category="Daging" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Daging</button>
+        <button data-category="Ikan" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Ikan</button>
+        <button data-category="Bahan Pokok" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Bahan Pokok</button>
+        <button data-category="Telur & Susu" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Telur & Susu</button>
+        <button data-category="Tahu & Tempe" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Tahu & Tempe</button>
+        <button data-category="Olahan" class="cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px]">Olahan</button>
+      </div>
+    </div>
+
+    <!-- FILTER STOK -->
+    <div class="flex gap-2">
+      <button data-avail="all" class="avail-tab rounded-full bg-dark-green-active px-3 py-2 text-[10px] text-white">Semua Status</button>
+      <button data-avail="Tersedia" class="avail-tab rounded-full bg-white px-3 py-2 text-[10px] text-secondary-text">Tersedia</button>
+      <button data-avail="Habis" class="avail-tab rounded-full bg-white px-3 py-2 text-[10px] text-secondary-text">Habis</button>
+    </div>
+
+    <!-- DAFTAR PRODUK -->
+    <div class="flex items-center justify-between">
+      <h2 class="text-xs font-semibold">Daftar Produk</h2>
+      <span id="product-count" class="text-[10px] text-secondary-text">0 produk</span>
+    </div>
+
+    <div id="products-grid" class="grid grid-cols-2 items-stretch gap-3"></div>
+
+    <!-- EMPTY STATE -->
+    <div id="products-empty" hidden class="rounded-2xl bg-white px-5 py-10 text-center soft-shadow">
+      <span class="material-symbols-outlined text-5xl text-secondary-text">inventory_2</span>
+      <h3 class="mt-3 text-xs font-semibold">Produk tidak ditemukan</h3>
+      <p class="mt-1 text-[10px] text-secondary-text">Coba ubah kata kunci atau filter produk.</p>
+      <button id="btn-reset-filter" class="mt-4 rounded-full bg-light-green px-5 py-2 text-[10px] font-semibold text-dark-green">
+        Reset Filter
+      </button>
+    </div>
+  </section>
+
+  <!-- DETAIL PRODUK -->
+  <section id="view-product-detail" hidden>
+    <header class="bg-dark-green text-white px-4 pt-5 pb-6 rounded-b-2xl shadow-sm">
+      <div class="flex items-center gap-3">
+        <button id="btn-back-detail" aria-label="Kembali"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-dark-green-active text-white">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+
+        <div class="min-w-0 flex-1">
+          <h1 class="text-xl font-bold">Detail Produk</h1>
+          <p class="text-[11px] opacity-90">Informasi produk tokomu</p>
+        </div>
+
+        <span id="detail-status-badge" class="rounded-full bg-yellow-accent px-3 py-1 text-[10px] font-semibold text-dark-green">Tersedia</span>
+      </div>
+    </header>
+
+    <div class="space-y-4 px-4 pt-4">
+      <section class="overflow-hidden rounded-2xl bg-white soft-shadow">
+        <img id="detail-img" alt="Foto produk" class="h-60 w-full bg-cream-background object-cover">
+
+        <div class="space-y-3 p-4">
+          <div class="flex items-center justify-between">
+            <span id="detail-category" class="rounded-full bg-light-green px-3 py-1 text-[10px] font-medium text-dark-green">Sayuran</span>
+            <span id="detail-stock" class="text-[10px] text-secondary-text">Stok: 0 Kg</span>
+          </div>
+
+          <h2 id="detail-name" class="text-base font-bold">Nama Produk</h2>
+          <p id="detail-price" class="text-base font-bold text-dark-green">Rp0/Kg</p>
+
+          <div class="border-t border-light-green pt-3">
+            <p class="mb-1 text-[11px] font-semibold">Deskripsi Produk</p>
+            <p id="detail-desc" class="text-[10px] leading-6 text-secondary-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-4 soft-shadow">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-light-green text-dark-green">
+            <span class="material-symbols-outlined">storefront</span>
+          </div>
+          <div>
+            <p id="detail-store-name" class="text-xs font-semibold">Toko Sayur Pak Budi</p>
+            <p id="detail-store-location" class="text-[10px] text-secondary-text">Pasar Mencos</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-detail-delete" class="flex items-center justify-center gap-2 rounded-full border border-danger bg-white py-3 text-[11px] font-semibold text-danger">
+          <span class="material-symbols-outlined text-base">delete</span>
+          Hapus
+        </button>
+
+        <button id="btn-detail-edit" class="flex items-center justify-center gap-2 rounded-full bg-dark-green py-3 text-[11px] font-semibold text-white">
+          <span class="material-symbols-outlined text-base">edit</span>
+          Edit Produk
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL HAPUS -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-5">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+      <div class="flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-danger">
+        <span class="material-symbols-outlined text-2xl">delete</span>
+      </div>
+
+      <h2 class="mt-3 text-sm font-bold">Hapus Produk?</h2>
+      <p id="delete-modal-text" class="mt-2 text-[11px] leading-5 text-secondary-text">
+        Produk akan dihapus dari katalog tokomu.
+      </p>
+
+      <div class="mt-5 grid grid-cols-2 gap-3">
+        <button id="btn-cancel-delete" class="rounded-full bg-light-green py-3 text-[11px] font-semibold text-dark-green">Batal</button>
+        <button id="btn-confirm-delete" class="rounded-full bg-danger py-3 text-[11px] font-semibold text-white">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-banner" hidden role="status" aria-live="polite"
+    class="fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-main-text px-5 py-3 text-center text-[11px] text-white shadow-lg">
+  </div>
+
+  <!-- NAVBAR SELLER -->
+  <div id="seller-navbar"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 z-40">
+
+    <nav class="w-full bg-white rounded-full px-3 py-2 shadow-[0_8px_24px_rgba(37,79,44,0.14)] border border-light-green grid grid-cols-4 items-center">
+
+      <a href="./dashboard.html" data-navbar="dashboard"
+        class="flex flex-col items-center justify-center gap-0.5 py-0.5">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">home</span>
+        </span>
+        <span class="nav-label text-[11px]">Beranda</span>
+      </a>
+
+      <a href="./pesanan.html" data-navbar="pesanan"
+        class="flex flex-col items-center justify-center gap-0.5 py-0.5">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">assignment</span>
+        </span>
+        <span class="nav-label text-[11px]">Pesanan</span>
+      </a>
+
+      <a href="./produk.html" data-navbar="produk"
+        class="active flex flex-col items-center justify-center gap-0.5 py-0.5"
+        aria-current="page">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings:'FILL' 1">inventory_2</span>
+        </span>
+        <span class="nav-label text-[11px]">Produk</span>
+      </a>
+
+      <a href="./profil.html" data-navbar="profil"
+        class="flex flex-col items-center justify-center gap-0.5 py-0.5">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">person</span>
+        </span>
+        <span class="nav-label text-[11px]">Profil</span>
+      </a>
+
+    </nav>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'hyperlocal_products_v1';
+  const SELLER_KEY = 'hyperlocal_seller_profile_v1';
+
+  const PRODUCT_IMAGES = {
+    tomat: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500&auto=format&fit=crop&q=80',
+    bayam: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&auto=format&fit=crop&q=80',
+    wortel: 'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500&auto=format&fit=crop&q=80',
+    cabai: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500&auto=format&fit=crop&q=80',
+    kentang: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&auto=format&fit=crop&q=80',
+    bawang: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=500&auto=format&fit=crop&q=80',
+    pisang: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&auto=format&fit=crop&q=80',
+    jeruk: 'https://images.unsplash.com/photo-1547514701-42782101795e?w=500&auto=format&fit=crop&q=80',
+    defaultSayur: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=80'
+  };
+
+  const DEFAULT_PRODUCTS = [
+    {
+      id: 'PRD001',
+      name: 'Tomat Merah',
+      category: 'Sayuran',
+      description: 'Tomat merah segar panen pagi hari, cocok untuk sambal dan masakan harian.',
+      price: 10000,
+      stock: 15,
+      unit: 'Kg',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.tomat
+    },
+    {
+      id: 'PRD002',
+      name: 'Bayam Segar',
+      category: 'Sayuran',
+      description: 'Bayam hijau segar yang dipetik pada pagi hari.',
+      price: 5000,
+      stock: 20,
+      unit: 'Ikat',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.bayam
+    },
+    {
+      id: 'PRD003',
+      name: 'Wortel',
+      category: 'Sayuran',
+      description: 'Wortel segar dan renyah untuk sup maupun tumisan.',
+      price: 12000,
+      stock: 10,
+      unit: 'Kg',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.wortel
+    },
+    {
+      id: 'PRD004',
+      name: 'Cabai Merah',
+      category: 'Bumbu',
+      description: 'Cabai merah keriting pilihan dengan rasa pedas.',
+      price: 35000,
+      stock: 8,
+      unit: 'Kg',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.cabai
+    },
+    {
+      id: 'PRD005',
+      name: 'Kentang',
+      category: 'Sayuran',
+      description: 'Kentang kuning dengan tekstur pulen.',
+      price: 16000,
+      stock: 12,
+      unit: 'Kg',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.kentang
+    },
+    {
+      id: 'PRD006',
+      name: 'Bawang Merah',
+      category: 'Bumbu',
+      description: 'Bawang merah kering pilihan untuk bumbu masakan.',
+      price: 28000,
+      stock: 5,
+      unit: 'Kg',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.bawang
+    },
+    {
+      id: 'PRD007',
+      name: 'Pisang Cavendish',
+      category: 'Buah',
+      description: 'Pisang manis dengan tekstur lembut.',
+      price: 22000,
+      stock: 9,
+      unit: 'Sisir',
+      status: 'Tersedia',
+      image: PRODUCT_IMAGES.pisang
+    },
+    {
+      id: 'PRD008',
+      name: 'Jeruk Lokal',
+      category: 'Buah',
+      description: 'Jeruk lokal segar dengan rasa manis sedikit asam.',
+      price: 18000,
+      stock: 0,
+      unit: 'Kg',
+      status: 'Habis',
+      image: PRODUCT_IMAGES.jeruk
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  let products = loadProducts();
+  let activeCategory = 'all';
+  let activeAvailability = 'all';
+  let searchQuery = '';
+  let detailProductId = null;
+  let pendingDeleteId = null;
+  let toastTimer;
+
+  function loadProducts() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+
+        if (Array.isArray(parsed)) {
+          return parsed.map(product => {
+            const name = String(product.name || '').toLowerCase();
+
+            let matchingImage = '';
+
+            if (name.includes('tomat')) matchingImage = PRODUCT_IMAGES.tomat;
+            else if (name.includes('bayam')) matchingImage = PRODUCT_IMAGES.bayam;
+            else if (name.includes('wortel')) matchingImage = PRODUCT_IMAGES.wortel;
+            else if (name.includes('cabai')) matchingImage = PRODUCT_IMAGES.cabai;
+            else if (name.includes('kentang')) matchingImage = PRODUCT_IMAGES.kentang;
+            else if (name.includes('bawang')) matchingImage = PRODUCT_IMAGES.bawang;
+            else if (name.includes('pisang')) matchingImage = PRODUCT_IMAGES.pisang;
+            else if (name.includes('jeruk')) matchingImage = PRODUCT_IMAGES.jeruk;
+
+            const savedImage =
+              product.photo ||
+              product.image ||
+              product.imageUrl ||
+              product.image_url ||
+              product.photoUrl ||
+              product.preview ||
+              '';
+
+            const finalImage = savedImage.startsWith('data:image/')
+              ? savedImage
+              : matchingImage || savedImage || PRODUCT_IMAGES.defaultSayur;
+
+            return {
+              ...product,
+              image: finalImage,
+              photo: finalImage
+            };
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Gagal membaca produk:', error);
+    }
+
+    const defaults = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+    return defaults;
+  }
+
+  function saveProducts() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+  }
+
+  function formatRupiah(value) {
+    return 'Rp' + Number(value || 0).toLocaleString('id-ID');
+  }
+
+  function getSellerProfile() {
+    try {
+      return JSON.parse(localStorage.getItem(SELLER_KEY)) || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function showToast(message) {
+    $('toast-banner').textContent = message;
+    $('toast-banner').hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      $('toast-banner').hidden = true;
+    }, 2300);
+  }
+
+  function showView(viewName) {
+    $('view-products-list').hidden = viewName !== 'list';
+    $('view-product-detail').hidden = viewName !== 'detail';
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  function updateSummary() {
+    const total = products.length;
+    const available = products.filter(p => p.status === 'Tersedia').length;
+    const soldOut = total - available;
+
+    $('summary-total').textContent = total;
+    $('summary-tersedia').textContent = available;
+    $('summary-habis').textContent = soldOut;
+    $('notif-dot').hidden = soldOut === 0;
+  }
+
+  function renderProducts() {
+    updateSummary();
+
+    const filtered = products.filter(product => {
+      const categoryMatch =
+        activeCategory === 'all' || product.category === activeCategory;
+
+      const availabilityMatch =
+        activeAvailability === 'all' || product.status === activeAvailability;
+
+      const query = searchQuery.toLowerCase().trim();
+
+      const searchMatch =
+        !query ||
+        String(product.name || '').toLowerCase().includes(query) ||
+        String(product.category || '').toLowerCase().includes(query);
+
+      return categoryMatch && availabilityMatch && searchMatch;
+    });
+
+    $('product-count').textContent = filtered.length + ' produk';
+
+    if (filtered.length === 0) {
+      $('products-grid').innerHTML = '';
+      $('products-empty').hidden = false;
+      return;
+    }
+
+    $('products-empty').hidden = true;
+
+    $('products-grid').innerHTML = filtered.map(product => {
+      const available = product.status === 'Tersedia';
+
+      const statusClass = available
+        ? 'bg-light-green text-dark-green'
+        : 'bg-red-50 text-danger';
+
+      const image = product.image || PRODUCT_IMAGES.defaultSayur;
+
+      return `
+        <article
+          data-product-card="${escapeHTML(product.id)}"
+          class="product-card cursor-pointer overflow-hidden rounded-2xl border border-light-green bg-white p-2 soft-shadow transition active:scale-[0.98]">
+
+          <div class="relative h-32 overflow-hidden rounded-xl bg-cream-background">
+            <img
+              src="${escapeHTML(image)}"
+              alt="${escapeHTML(product.name)}"
+              class="product-image"
+              onerror="this.onerror=null;this.src='${PRODUCT_IMAGES.defaultSayur}'">
+
+            <span class="absolute left-2 top-2 rounded-full px-2 py-1 text-[9px] font-semibold ${statusClass}">
+              ${escapeHTML(product.status)}
+            </span>
+          </div>
+
+          <div class="px-1 pb-1 pt-3">
+            <span class="text-[10px] font-medium text-dark-green">
+              ${escapeHTML(product.category)}
+            </span>
+
+            <h3 class="mt-1 truncate text-xs font-semibold">
+              ${escapeHTML(product.name)}
+            </h3>
+
+            <p class="mt-1 text-xs font-bold text-dark-green">
+              ${formatRupiah(product.price)}
+              <span class="font-normal text-secondary-text">/${escapeHTML(product.unit)}</span>
+            </p>
+
+            <p class="mt-1 text-[10px] text-secondary-text">
+              Stok: ${escapeHTML(product.stock)} ${escapeHTML(product.unit)}
+            </p>
+          </div>
+
+          <div class="mt-2 grid grid-cols-2 gap-1.5 border-t border-light-green pt-2">
+
+            <a
+              href="./tambahkan-produk-manual.html?edit=${encodeURIComponent(product.id)}"
+              data-edit-product="${escapeHTML(product.id)}"
+              class="rounded-full bg-light-green py-2 text-center text-[10px] font-semibold text-dark-green">
+              Edit
+            </a>
+
+            <button
+              type="button"
+              data-action="delete"
+              data-id="${escapeHTML(product.id)}"
+              class="rounded-full bg-red-50 py-2 text-[10px] font-semibold text-danger">
+              Hapus
+            </button>
+
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // EVENT KARTU PRODUK
+  // Klik area kartu membuka detail.
+  // Klik Edit membuka form edit.
+  // Klik Hapus membuka konfirmasi hapus.
+  $('products-grid').addEventListener('click', event => {
+    const deleteButton = event.target.closest('[data-action="delete"]');
+
+    if (deleteButton) {
+      event.preventDefault();
+      event.stopPropagation();
+      promptDelete(deleteButton.dataset.id);
+      return;
+    }
+
+    const editLink = event.target.closest('[data-edit-product]');
+
+    if (editLink) {
+      event.stopPropagation();
+
+      const productId = editLink.dataset.editProduct;
+
+      window.location.href =
+        './tambahkan-produk-manual.html?edit=' +
+        encodeURIComponent(productId);
+
+      return;
+    }
+
+    const card = event.target.closest('[data-product-card]');
+
+    if (card) {
+      openDetail(card.dataset.productCard);
+    }
+  });
+
+  // MEMBUKA DETAIL PRODUK
+  function openDetail(id) {
+    const product = products.find(p => String(p.id) === String(id));
+
+    if (!product) {
+      showToast('Produk tidak ditemukan.');
+      return;
+    }
+
+    detailProductId = product.id;
+
+    $('detail-img').src = product.image || PRODUCT_IMAGES.defaultSayur;
+
+    $('detail-img').onerror = function () {
+      this.onerror = null;
+      this.src = PRODUCT_IMAGES.defaultSayur;
+    };
+
+    $('detail-img').alt = product.name || 'Foto produk';
+    $('detail-name').textContent = product.name || '-';
+    $('detail-category').textContent = product.category || '-';
+    $('detail-stock').textContent =
+      'Stok: ' + (product.stock ?? 0) + ' ' + (product.unit || '');
+
+    $('detail-price').textContent =
+      formatRupiah(product.price) + '/' + (product.unit || '');
+
+    $('detail-desc').textContent =
+      product.description || 'Belum ada deskripsi produk.';
+
+    const badge = $('detail-status-badge');
+
+    badge.textContent = product.status || 'Tersedia';
+
+    badge.className = product.status === 'Tersedia'
+      ? 'rounded-full bg-yellow-accent px-3 py-1 text-[10px] font-semibold text-dark-green'
+      : 'rounded-full bg-red-50 px-3 py-1 text-[10px] font-semibold text-danger';
+
+    const seller = getSellerProfile();
+
+    $('detail-store-name').textContent =
+      seller.storeName || 'Toko Sayur Pak Budi';
+
+    $('detail-store-location').textContent =
+      seller.marketLocation || 'Pasar Mencos';
+
+    showView('detail');
+  }
+
+  // HAPUS PRODUK
+  function promptDelete(id) {
+    const product = products.find(p => String(p.id) === String(id));
+
+    if (!product) return;
+
+    pendingDeleteId = product.id;
+
+    $('delete-modal-text').textContent =
+      'Yakin ingin menghapus "' + product.name + '" dari katalog tokomu?';
+
+    $('delete-modal').hidden = false;
+  }
+
+  // DROPDOWN INFORMASI PRODUK
+  $('btn-toggle-summary').addEventListener('click', () => {
+    const body = $('summary-dropdown-body');
+    const isOpening = body.hidden;
+
+    body.hidden = !isOpening;
+
+    $('btn-toggle-summary').setAttribute(
+      'aria-expanded',
+      String(isOpening)
+    );
+
+    $('summary-chevron').style.transform =
+      isOpening ? 'rotate(180deg)' : 'rotate(0deg)';
+  });
+
+  // SEARCH
+  $('product-search-input').addEventListener('input', event => {
+    searchQuery = event.target.value;
+    $('btn-clear-search').hidden = !searchQuery;
+    renderProducts();
+  });
+
+  $('btn-clear-search').addEventListener('click', () => {
+    $('product-search-input').value = '';
+    searchQuery = '';
+    $('btn-clear-search').hidden = true;
+    renderProducts();
+  });
+
+  // FILTER KATEGORI
+  document.querySelectorAll('.cat-tab').forEach(button => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.category;
+
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        const active = tab === button;
+
+        tab.className = active
+          ? 'cat-tab shrink-0 rounded-full bg-dark-green px-4 py-2 text-[10px] font-medium text-white'
+          : 'cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px] text-main-text';
+      });
+
+      renderProducts();
+    });
+  });
+
+  // FILTER STOK
+  document.querySelectorAll('.avail-tab').forEach(button => {
+    button.addEventListener('click', () => {
+      activeAvailability = button.dataset.avail;
+
+      document.querySelectorAll('.avail-tab').forEach(tab => {
+        const active = tab === button;
+
+        tab.className = active
+          ? 'avail-tab rounded-full bg-dark-green-active px-3 py-2 text-[10px] text-white'
+          : 'avail-tab rounded-full bg-white px-3 py-2 text-[10px] text-secondary-text';
+      });
+
+      renderProducts();
+    });
+  });
+
+  // RESET FILTER
+  $('btn-reset-filter').addEventListener('click', () => {
+    activeCategory = 'all';
+    activeAvailability = 'all';
+    searchQuery = '';
+
+    $('product-search-input').value = '';
+    $('btn-clear-search').hidden = true;
+
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      const active = tab.dataset.category === 'all';
+
+      tab.className = active
+        ? 'cat-tab shrink-0 rounded-full bg-dark-green px-4 py-2 text-[10px] font-medium text-white'
+        : 'cat-tab shrink-0 rounded-full bg-white px-4 py-2 text-[10px] text-main-text';
+    });
+
+    document.querySelectorAll('.avail-tab').forEach(tab => {
+      const active = tab.dataset.avail === 'all';
+
+      tab.className = active
+        ? 'avail-tab rounded-full bg-dark-green-active px-3 py-2 text-[10px] text-white'
+        : 'avail-tab rounded-full bg-white px-3 py-2 text-[10px] text-secondary-text';
+    });
+
+    renderProducts();
+  });
+
+  // KEMBALI DARI DETAIL
+  $('btn-back-detail').addEventListener('click', () => {
+    detailProductId = null;
+    showView('list');
+  });
+
+  // EDIT DARI DETAIL PRODUK
+  $('btn-detail-edit').addEventListener('click', () => {
+    if (!detailProductId) {
+      showToast('Pilih produk terlebih dahulu.');
+      return;
+    }
+
+    window.location.href =
+      './tambahkan-produk-manual.html?edit=' +
+      encodeURIComponent(detailProductId);
+  });
+
+  // HAPUS DARI DETAIL PRODUK
+  $('btn-detail-delete').addEventListener('click', () => {
+    if (detailProductId) {
+      promptDelete(detailProductId);
+    }
+  });
+
+  // BATAL HAPUS
+  $('btn-cancel-delete').addEventListener('click', () => {
+    pendingDeleteId = null;
+    $('delete-modal').hidden = true;
+  });
+
+  // KONFIRMASI HAPUS
+  $('btn-confirm-delete').addEventListener('click', () => {
+    if (pendingDeleteId === null) return;
+
+    products = products.filter(product =>
+      String(product.id) !== String(pendingDeleteId)
+    );
+
+    saveProducts();
+    renderProducts();
+
+    $('delete-modal').hidden = true;
+    pendingDeleteId = null;
+    detailProductId = null;
+
+    showToast('Produk berhasil dihapus.');
+    showView('list');
+  });
+
+  // TUTUP MODAL DENGAN KLIK AREA LUAR
+  $('delete-modal').addEventListener('click', event => {
+    if (event.target === $('delete-modal')) {
+      $('delete-modal').hidden = true;
+      pendingDeleteId = null;
+    }
+  });
+
+  // NOTIFIKASI
+  $('btn-notif').addEventListener('click', () => {
+    const soldOut = products.filter(product => product.status === 'Habis');
+
+    if (soldOut.length > 0) {
+      showToast(soldOut.length + ' produk memiliki stok habis.');
+    } else {
+      showToast('Semua produk tersedia.');
+    }
+  });
+
+  // NAVBAR AKTIF
+  document.querySelectorAll('#seller-navbar [data-navbar]').forEach(link => {
+    link.classList.remove('active');
+    link.removeAttribute('aria-current');
+  });
+
+  const activeLink = document.querySelector(
+    '#seller-navbar [data-navbar="produk"]'
+  );
+
+  if (activeLink) {
+    activeLink.classList.add('active');
+    activeLink.setAttribute('aria-current', 'page');
+  }
+
+  // TAMPILKAN DAFTAR PRODUK
+  renderProducts();
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambahkan Produk — HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'on-dark-green': '#FFFFFF',
+            'dark-green-active': '#3B7043',
+            'cream-background': '#FAF8F2',
+            'on-cream-background': '#292929',
+            'yellow-accent': '#F2A93B',
+            'on-yellow-accent': '#254F2C',
+            'surface': '#FFFFFF',
+            'on-surface': '#292929',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'light-green': '#E7EDE4',
+            'on-light-green': '#254F2C',
+            'danger': '#C53030',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '14px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '20px',
+            'section': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'heading': ['"Poppins"', 'sans-serif'],
+            'title': ['"Poppins"', 'sans-serif'],
+            'price': ['"Poppins"', 'sans-serif'],
+            'product': ['"Poppins"', 'sans-serif'],
+            'body': ['"Poppins"', 'sans-serif'],
+            'label': ['"Poppins"', 'sans-serif'],
+            'badge': ['"Poppins"', 'sans-serif'],
+          },
+          fontSize: {
+            'heading-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'section-title': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'price': ['14px', { lineHeight: '20px', fontWeight: '700' }],
+            'product-name': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+            'body-sm': ['11px', { lineHeight: '16px', fontWeight: '400' }],
+            'nav-label': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+            'badge-sm': ['10px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '220ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    input, select, textarea, button {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-cream-background text-main-text font-body antialiased">
+
+<div class="min-h-screen w-full max-w-[390px] mx-auto bg-cream-background relative overflow-x-hidden">
+
+  <!-- VIEW 1: PILIH METODE TAMBAH PRODUK -->
+  <div id="view-method-select" class="min-h-screen flex flex-col pb-10">
+
+    <header class="bg-dark-green text-on-dark-green rounded-b-xl px-gutter-lg pt-4 pb-7 shadow-[0_4px_16px_rgba(37,79,44,0.12)]">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <button id="btn-back-main" type="button" aria-label="Kembali" class="w-10 h-10 rounded-full bg-dark-green-active text-on-dark-green flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">chevron_left</span>
+        </button>
+
+        <span class="font-badge text-badge-sm bg-dark-green-active text-on-dark-green px-3 py-1 rounded-full">
+          Toko Sayur Pak Budi
+        </span>
+      </div>
+
+      <h1 class="font-heading text-heading-lg text-on-dark-green">
+        Tambah Produk
+      </h1>
+
+      <p class="font-body text-body-md text-light-green mt-1">
+        Tambahkan produk daganganmu dengan mudah
+      </p>
+    </header>
+
+    <main class="px-gutter-lg pt-5 flex flex-col gap-4">
+
+      <h2 class="font-title text-section-title text-main-text">
+        Pilih Metode Tambah Produk
+      </h2>
+
+      <!-- FOTO MANUAL -->
+      <article class="bg-surface rounded-lg p-4 shadow-[0_2px_10px_rgba(37,79,44,0.06)] border border-light-green flex flex-col gap-3.5">
+
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-green text-dark-green flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">photo_camera</span>
+          </div>
+
+          <div class="flex flex-col gap-1 min-w-0">
+            <h3 class="font-title text-section-title text-main-text">
+              Foto Manual
+            </h3>
+
+            <p class="font-body text-body-sm text-secondary-text">
+              Ambil foto dan tambahkan informasi produk satu per satu
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-choose-manual" type="button" class="w-full bg-dark-green text-on-dark-green rounded-full py-2.5 px-4 font-title text-product-name flex items-center justify-center gap-2 active:scale-95">
+          <span class="material-symbols-outlined text-lg">photo_camera</span>
+          <span>Pilih Foto Manual</span>
+        </button>
+      </article>
+
+      <!-- AI CLUSTERING -->
+      <article class="bg-surface rounded-lg p-4 shadow-[0_2px_10px_rgba(37,79,44,0.06)] border-2 border-dark-green flex flex-col gap-3.5">
+
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-full bg-yellow-accent text-on-yellow-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">document_scanner</span>
+          </div>
+
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-title text-section-title text-main-text">
+                AI Clustering
+              </h3>
+
+              <span class="bg-yellow-accent text-on-yellow-accent font-badge text-badge-sm px-2.5 py-0.5 rounded-full">
+                Lebih Praktis
+              </span>
+            </div>
+
+            <p class="font-body text-body-sm text-secondary-text">
+              Foto banyak barang sekaligus dan biarkan AI membantu mengelompokkannya
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-choose-ai" type="button" class="w-full bg-yellow-accent text-on-yellow-accent rounded-full py-2.5 px-4 font-title text-product-name flex items-center justify-center gap-2 active:scale-95">
+          <span class="material-symbols-outlined text-lg">document_scanner</span>
+          <span>Gunakan AI Clustering</span>
+        </button>
+      </article>
+
+      <div class="bg-light-green rounded-lg p-3.5 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-lg text-dark-green mt-0.5">verified_user</span>
+
+        <p class="font-body text-body-sm text-main-text">
+          Semua foto produk diambil langsung melalui kamera perangkat agar pembeli melihat kondisi segar dagangan secara nyata.
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- VIEW 2: FOTO MANUAL -->
+  <div id="view-manual" hidden class="min-h-screen pb-28">
+
+    <header class="relative w-full h-80 bg-light-green flex flex-col justify-between overflow-hidden">
+
+      <div class="relative z-20 px-gutter-lg pt-4 flex items-center justify-between gap-2">
+        <button id="btn-back-manual" type="button" aria-label="Kembali" class="w-10 h-10 rounded-full bg-surface text-main-text shadow-sm flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">chevron_left</span>
+        </button>
+
+        <div class="text-center bg-surface/90 px-3 py-1 rounded-lg shadow-sm">
+          <h1 class="font-title text-section-title text-main-text">Foto Manual</h1>
+          <p class="font-body text-badge-sm text-dark-green">Tambah satu produk secara langsung</p>
+        </div>
+
+        <div class="w-10"></div>
+      </div>
+
+      <div class="absolute inset-0 z-10 flex items-center justify-center">
+        <video id="manual-camera-preview" autoplay playsinline muted hidden class="w-full h-full object-cover"></video>
+
+        <img id="manual-photo-result" alt="Hasil foto produk" hidden class="w-full h-full object-cover">
+
+        <canvas id="manual-capture-canvas" hidden></canvas>
+
+        <div id="manual-camera-fallback" class="flex flex-col items-center justify-center text-center px-6 pt-8 gap-2">
+          <div class="w-14 h-14 rounded-full bg-surface text-dark-green flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-2xl">photo_camera</span>
+          </div>
+
+          <p id="manual-camera-status" class="font-product text-body-sm text-dark-green max-w-xs">
+            Aktifkan kamera belakang untuk memotret kondisi segar produk secara langsung.
+          </p>
+
+          <button id="btn-manual-enable-cam" type="button" class="bg-dark-green text-on-dark-green font-label text-badge-sm px-4 py-1.5 rounded-full shadow-sm">
+            Aktifkan Kamera
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-20 pb-8 px-gutter-lg flex items-center justify-center">
+        <button id="btn-manual-take" type="button" class="bg-yellow-accent text-on-yellow-accent font-title text-product-name px-5 py-2 rounded-full shadow-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">photo_camera</span>
+          <span>Ambil Foto</span>
+        </button>
+
+        <button id="btn-manual-retake" type="button" hidden class="bg-surface text-main-text font-title text-product-name px-5 py-2 rounded-full shadow-md flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg text-dark-green">refresh</span>
+          <span>Ambil Ulang</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-20 -mt-5 rounded-t-xl bg-cream-background px-gutter-lg pt-5 flex flex-col gap-5">
+
+      <form id="manual-product-form" novalidate class="flex flex-col gap-5">
+
+        <section class="bg-surface rounded-lg p-4 shadow-sm flex flex-col gap-3.5">
+          <h2 class="font-title text-section-title text-main-text">
+            Informasi Produk
+          </h2>
+
+          <div class="flex flex-col gap-1">
+            <label for="manual-name" class="font-product text-body-sm">Nama Produk *</label>
+            <input id="manual-name" type="text" required placeholder="Contoh: Tomat Merah Segar" class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="manual-category" class="font-product text-body-sm">Kategori Produk *</label>
+            <select id="manual-category" required class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+              <option value="">Pilih kategori produk</option>
+              <option value="Sayuran">Sayuran</option>
+              <option value="Buah">Buah</option>
+              <option value="Daging">Daging</option>
+              <option value="Ikan">Ikan</option>
+              <option value="Bumbu">Bumbu</option>
+              <option value="Sembako">Sembako</option>
+              <option value="Telur">Telur</option>
+              <option value="Tahu & Tempe">Tahu & Tempe</option>
+              <option value="Susu">Susu</option>
+              <option value="Makanan Olahan">Makanan Olahan</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="manual-desc" class="font-product text-body-sm">Deskripsi Produk</label>
+            <textarea id="manual-desc" rows="3" placeholder="Contoh: Dipetik pagi hari, kulit kencang, cocok untuk sayur dan sambal." class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md"></textarea>
+          </div>
+        </section>
+
+        <section class="bg-surface rounded-lg p-4 shadow-sm flex flex-col gap-3.5">
+          <h2 class="font-title text-section-title text-main-text">Harga dan Stok</h2>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="manual-price" class="font-product text-body-sm">Harga Produk (Rp) *</label>
+              <input id="manual-price" type="number" min="100" required placeholder="12000" class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="manual-normal-price" class="font-product text-body-sm">Harga Normal</label>
+              <input id="manual-normal-price" type="number" min="100" placeholder="15000" class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="manual-stock" class="font-product text-body-sm">Jumlah Stok *</label>
+              <input id="manual-stock" type="number" min="0" required placeholder="15" class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="manual-unit" class="font-product text-body-sm">Satuan Produk *</label>
+              <select id="manual-unit" required class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+                <option value="">Pilih satuan</option>
+                <option value="Kg">Kg</option>
+                <option value="Gram">Gram</option>
+                <option value="Ikat">Ikat</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Sisir">Sisir</option>
+                <option value="Liter">Liter</option>
+                <option value="Bungkus">Bungkus</option>
+                <option value="Pack">Pack</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="manual-status" class="font-product text-body-sm">Status Ketersediaan</label>
+            <select id="manual-status" class="w-full rounded border-light-green bg-cream-background px-3 py-2 font-body text-body-md">
+              <option value="Tersedia">Tersedia</option>
+              <option value="Habis">Habis</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="bg-surface rounded-lg p-4 shadow-sm border border-light-green flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-section-title text-main-text">Informasi Kesegaran</h2>
+            <span class="bg-light-green text-dark-green font-badge text-badge-sm px-2.5 py-0.5 rounded-full">
+              Otomatis Kamera
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 bg-cream-background rounded-lg p-3">
+            <div class="w-14 h-14 rounded bg-light-green flex items-center justify-center overflow-hidden shrink-0">
+              <img id="manual-freshness-thumb" alt="Foto produk" hidden class="w-full h-full object-cover">
+              <span id="manual-freshness-icon" class="material-symbols-outlined text-dark-green text-2xl opacity-50">photo_camera</span>
+            </div>
+
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-body text-badge-sm text-main-text">Waktu Foto Terakhir Diambil</span>
+              <span id="manual-photo-timestamp" class="font-product text-body-sm text-dark-green">
+                Belum ada foto diambil
+              </span>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-secondary-text">
+            Foto merupakan gambaran kondisi visual produk saat diambil langsung melalui kamera.
+          </p>
+        </section>
+
+      </form>
+    </main>
+
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-light-green px-gutter-lg py-3 shadow-[0_-4px_16px_rgba(37,79,44,0.08)] z-40 grid grid-cols-3 gap-2.5">
+      <button id="btn-manual-cancel" type="button" class="col-span-1 bg-cream-background text-main-text border border-light-green rounded-full py-2.5 px-3 font-title text-product-name">
+        Batal
+      </button>
+
+      <button id="btn-manual-save" type="button" class="col-span-2 bg-dark-green text-on-dark-green rounded-full py-2.5 px-4 font-title text-product-name flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-lg">check_circle</span>
+        <span>Simpan Produk</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- VIEW 3: AI CLUSTERING -->
+  <div id="view-ai" hidden class="min-h-screen pb-28">
+
+    <header class="bg-dark-green text-on-dark-green rounded-b-xl px-gutter-lg pt-4 pb-5 shadow-[0_4px_16px_rgba(37,79,44,0.12)]">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <button id="btn-back-ai" type="button" aria-label="Kembali" class="w-10 h-10 rounded-full bg-dark-green-active text-on-dark-green flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">chevron_left</span>
+        </button>
+
+        <span class="bg-yellow-accent text-on-yellow-accent font-badge text-badge-sm px-2.5 py-0.5 rounded-full">
+          Mode AI Clustering
+        </span>
+      </div>
+
+      <h1 class="font-heading text-heading-lg text-on-dark-green">AI Clustering</h1>
+      <p class="font-body text-body-sm text-light-green mt-0.5">
+        Foto semua barang daganganmu sekaligus
+      </p>
+    </header>
+
+    <main id="ai-camera-stage" class="px-gutter-lg pt-4 flex flex-col gap-4">
+
+      <section class="bg-surface rounded-lg overflow-hidden shadow-sm border border-light-green">
+        <div class="relative w-full h-72 bg-light-green flex items-center justify-center overflow-hidden">
+
+          <video id="ai-camera-preview" autoplay playsinline muted hidden class="w-full h-full object-cover"></video>
+
+          <img id="ai-photo-result" alt="Foto barang dagangan" hidden class="w-full h-full object-cover">
+
+          <canvas id="ai-capture-canvas" hidden></canvas>
+
+          <div id="ai-camera-fallback" class="flex flex-col items-center justify-center text-center px-6 gap-2">
+            <div class="w-14 h-14 rounded-full bg-surface text-dark-green flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-2xl">document_scanner</span>
+            </div>
+
+            <p id="ai-camera-status" class="font-product text-body-sm text-dark-green max-w-xs">
+              Arahkan kamera belakang ke seluruh barang daganganmu sekaligus.
+            </p>
+
+            <button id="btn-ai-enable-cam" type="button" class="bg-dark-green text-on-dark-green font-label text-badge-sm px-4 py-1.5 rounded-full">
+              Aktifkan Kamera
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 flex items-center justify-center gap-2.5">
+          <button id="btn-ai-take" type="button" class="flex-1 bg-yellow-accent text-on-yellow-accent font-title text-product-name py-2.5 px-4 rounded-full flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">photo_camera</span>
+            <span>Ambil Foto</span>
+          </button>
+
+          <button id="btn-ai-retake" type="button" hidden class="flex-1 bg-cream-background text-main-text border border-light-green font-title text-product-name py-2.5 px-4 rounded-full flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg text-dark-green">refresh</span>
+            <span>Ambil Ulang</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="ai-start-panel" hidden class="bg-surface rounded-lg p-4 shadow-sm border border-light-green flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-xl text-dark-green">auto_awesome</span>
+          <p class="font-body text-body-sm text-main-text">
+            Foto siap dianalisis. Tekan tombol di bawah agar AI mengelompokkan produk berdasarkan jenisnya.
+          </p>
+        </div>
+
+        <button id="btn-start-clustering" type="button" class="w-full bg-dark-green text-on-dark-green font-title text-product-name py-3 px-4 rounded-full flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-lg">document_scanner</span>
+          <span>Mulai AI Clustering</span>
+        </button>
+      </section>
+
+      <section id="ai-loading-panel" hidden class="bg-surface rounded-lg p-6 shadow-sm border border-light-green flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full border-4 border-light-green border-t-dark-green animate-spin"></div>
+
+        <div class="flex flex-col gap-1">
+          <p class="font-title text-section-title text-dark-green">AI sedang mengenali produk...</p>
+          <p class="font-body text-body-sm text-secondary-text">Mengelompokkan produk berdasarkan jenis...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- HASIL CLUSTERING -->
+    <main id="ai-results-stage" hidden class="px-gutter-lg pt-4 flex flex-col gap-4">
+
+      <section class="bg-surface rounded-lg p-3.5 shadow-sm border border-light-green flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="ai-summary-photo" alt="Foto sumber clustering" class="w-12 h-12 rounded object-cover bg-light-green shrink-0">
+
+          <div class="min-w-0">
+            <h2 class="font-title text-section-title text-main-text">Hasil Clustering</h2>
+            <p id="ai-cluster-count" class="font-body text-body-sm text-dark-green">
+              4 kelompok produk terdeteksi
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-add-cluster" type="button" class="bg-light-green text-dark-green font-label text-badge-sm px-3 py-1.5 rounded-full flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-sm">add</span>
+          <span>Tambah Cluster</span>
+        </button>
+      </section>
+
+      <div id="ai-clusters-container" class="flex flex-col gap-4"></div>
+    </main>
+
+    <footer id="ai-results-footer" hidden class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface border-t border-light-green px-gutter-lg py-3 shadow-[0_-4px_16px_rgba(37,79,44,0.08)] z-40 grid grid-cols-3 gap-2.5">
+
+      <button id="btn-ai-rescan" type="button" class="col-span-1 bg-cream-background text-main-text border border-light-green rounded-full py-2.5 px-3 font-title text-product-name">
+        Foto Ulang
+      </button>
+
+      <button id="btn-ai-save-all" type="button" class="col-span-2 bg-dark-green text-on-dark-green rounded-full py-2.5 px-4 font-title text-product-name flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-lg">done_all</span>
+        <span>Simpan Semua Produk</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-banner" hidden role="status" aria-live="polite" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-main-text text-surface font-body text-body-sm px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap"></div>
+
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'hyperlocal_products_v1';
+
+  var STORE_INFO = {
+    storeName: 'Toko Sayur Pak Budi',
+    marketLocation: 'Blok A No. 8, Pasar Baru'
+  };
+
+  var CATEGORIES = [
+    'Sayuran', 'Buah', 'Daging', 'Ikan', 'Bumbu',
+    'Sembako', 'Telur', 'Tahu & Tempe', 'Susu', 'Makanan Olahan'
+  ];
+
+  var UNITS = [
+    'Kg', 'Gram', 'Ikat', 'Pcs', 'Sisir', 'Liter', 'Bungkus', 'Pack'
+  ];
+
+  var viewMethod = document.getElementById('view-method-select');
+  var viewManual = document.getElementById('view-manual');
+  var viewAi = document.getElementById('view-ai');
+  var toastBanner = document.getElementById('toast-banner');
+
+  var activeStream = null;
+  var activeVideoEl = null;
+  var toastTimer = null;
+
+  var manualPhotoDataUrl = '';
+  var manualTimestampIso = '';
+
+  var aiSourcePhotoDataUrl = '';
+  var aiSourceTimestampIso = '';
+  var aiClusters = [];
+
+  function showToast(msg) {
+    toastBanner.textContent = msg;
+    toastBanner.hidden = false;
+
+    if (toastTimer) clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function () {
+      toastBanner.hidden = true;
+    }, 2500);
+  }
+
+  function stopCamera() {
+    if (activeStream) {
+      activeStream.getTracks().forEach(function (track) {
+        track.stop();
+      });
+
+      activeStream = null;
+    }
+
+    if (activeVideoEl) {
+      activeVideoEl.srcObject = null;
+      activeVideoEl = null;
+    }
+  }
+
+  function switchView(target) {
+    stopCamera();
+
+    viewMethod.hidden = target !== 'method';
+    viewManual.hidden = target !== 'manual';
+    viewAi.hidden = target !== 'ai';
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'instant'
+    });
+  }
+
+  function formatIndonesianTimestamp(date) {
+    return date.toLocaleDateString('id-ID', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    }) + ', ' + date.toLocaleTimeString('id-ID', {
+      hour: '2-digit',
+      minute: '2-digit'
+    }) + ' WIB';
+  }
+
+  function startCameraFor(videoEl, fallbackEl, statusEl, resultEl, takeBtn, retakeBtn) {
+    stopCamera();
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      statusEl.textContent = 'Kamera tidak tersedia. Buka halaman melalui localhost atau HTTPS dan berikan izin kamera.';
+      return;
+    }
+
+    navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: {
+          ideal: 'environment'
+        }
+      },
+      audio: false
+    }).then(function (stream) {
+      activeStream = stream;
+      activeVideoEl = videoEl;
+
+      videoEl.srcObject = stream;
+      videoEl.hidden = false;
+      resultEl.hidden = true;
+      fallbackEl.hidden = true;
+
+      takeBtn.hidden = false;
+      retakeBtn.hidden = true;
+
+    }).catch(function () {
+      videoEl.hidden = true;
+      fallbackEl.hidden = false;
+
+      statusEl.textContent = 'Izin kamera ditolak. Aktifkan izin kamera melalui pengaturan browser untuk melanjutkan.';
+    });
+  }
+
+  function buildProductRecord(fields, sourceMethod) {
+    return {
+      id: 'PRD-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      name: fields.name,
+      category: fields.category,
+      photo: fields.photo,
+      storeName: STORE_INFO.storeName,
+      marketLocation: STORE_INFO.marketLocation,
+      price: Number(fields.price),
+      normalPrice: fields.normalPrice ? Number(fields.normalPrice) : null,
+      stock: Number(fields.stock),
+      unit: fields.unit,
+      status: Number(fields.stock) === 0 ? 'Habis' : fields.status,
+      description: fields.description || '',
+      photoTimestamp: fields.photoTimestamp,
+      sourceMethod: sourceMethod
+    };
+  }
+
+  function saveProductsToStorage(records) {
+    try {
+      var existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      if (!Array.isArray(existing)) {
+        existing = [];
+      }
+
+      for (var i = records.length - 1; i >= 0; i--) {
+        existing.unshift(records[i]);
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      return true;
+
+    } catch (error) {
+      showToast('Gagal menyimpan produk. Periksa penyimpanan browser.');
+      return false;
+    }
+  }
+
+  // NAVIGASI ANTAR HALAMAN
+
+  document.getElementById('btn-back-main').addEventListener('click', function () {
+    stopCamera();
+    window.history.back();
+  });
+
+  document.getElementById('btn-choose-manual').addEventListener('click', function () {
+    switchView('manual');
+  });
+
+  document.getElementById('btn-choose-ai').addEventListener('click', function () {
+    switchView('ai');
+
+    document.getElementById('ai-camera-stage').hidden = false;
+    document.getElementById('ai-results-stage').hidden = true;
+    document.getElementById('ai-results-footer').hidden = true;
+  });
+
+  // FOTO MANUAL
+
+  var manualVideo = document.getElementById('manual-camera-preview');
+  var manualResult = document.getElementById('manual-photo-result');
+  var manualCanvas = document.getElementById('manual-capture-canvas');
+  var manualFallback = document.getElementById('manual-camera-fallback');
+  var manualStatus = document.getElementById('manual-camera-status');
+
+  var btnManualEnable = document.getElementById('btn-manual-enable-cam');
+  var btnManualTake = document.getElementById('btn-manual-take');
+  var btnManualRetake = document.getElementById('btn-manual-retake');
+
+  var manualFreshThumb = document.getElementById('manual-freshness-thumb');
+  var manualFreshIcon = document.getElementById('manual-freshness-icon');
+  var manualTimestampEl = document.getElementById('manual-photo-timestamp');
+
+  btnManualEnable.addEventListener('click', function () {
+    startCameraFor(
+      manualVideo,
+      manualFallback,
+      manualStatus,
+      manualResult,
+      btnManualTake,
+      btnManualRetake
+    );
+  });
+
+  btnManualTake.addEventListener('click', function () {
+    if (!activeStream || manualVideo.readyState < 2) {
+      showToast('Aktifkan kamera terlebih dahulu untuk mengambil foto');
+      return;
+    }
+
+    manualCanvas.width = manualVideo.videoWidth || 640;
+    manualCanvas.height = manualVideo.videoHeight || 640;
+
+    var ctx = manualCanvas.getContext('2d');
+
+    ctx.drawImage(
+      manualVideo,
+      0,
+      0,
+      manualCanvas.width,
+      manualCanvas.height
+    );
+
+    manualPhotoDataUrl = manualCanvas.toDataURL('image/jpeg', 0.85);
+
+    var now = new Date();
+
+    manualTimestampIso = now.toISOString();
+    manualTimestampEl.textContent = formatIndonesianTimestamp(now);
+
+    manualResult.src = manualPhotoDataUrl;
+    manualResult.hidden = false;
+    manualVideo.hidden = true;
+
+    manualFreshThumb.src = manualPhotoDataUrl;
+    manualFreshThumb.hidden = false;
+    manualFreshIcon.hidden = true;
+
+    btnManualTake.hidden = true;
+    btnManualRetake.hidden = false;
+
+    stopCamera();
+  });
+
+  btnManualRetake.addEventListener('click', function () {
+    manualPhotoDataUrl = '';
+    manualResult.hidden = true;
+
+    startCameraFor(
+      manualVideo,
+      manualFallback,
+      manualStatus,
+      manualResult,
+      btnManualTake,
+      btnManualRetake
+    );
+  });
+
+  document.getElementById('btn-manual-save').addEventListener('click', function () {
+    var name = document.getElementById('manual-name').value.trim();
+    var category = document.getElementById('manual-category').value;
+    var desc = document.getElementById('manual-desc').value.trim();
+    var price = document.getElementById('manual-price').value.trim();
+    var normalPrice = document.getElementById('manual-normal-price').value.trim();
+    var stock = document.getElementById('manual-stock').value.trim();
+    var unit = document.getElementById('manual-unit').value;
+    var status = document.getElementById('manual-status').value;
+
+    if (!manualPhotoDataUrl) {
+      showToast('Foto produk wajib diambil melalui kamera');
+      return;
+    }
+
+    if (!name) {
+      showToast('Nama produk wajib diisi');
+      return;
+    }
+
+    if (!category) {
+      showToast('Kategori produk wajib dipilih');
+      return;
+    }
+
+    if (!price || Number(price) <= 0) {
+      showToast('Harga produk wajib diisi');
+      return;
+    }
+
+    if (stock === '' || Number(stock) < 0) {
+      showToast('Jumlah stok wajib diisi');
+      return;
+    }
+
+    if (!unit) {
+      showToast('Satuan produk wajib dipilih');
+      return;
+    }
+
+    var record = buildProductRecord({
+      name: name,
+      category: category,
+      photo: manualPhotoDataUrl,
+      price: price,
+      normalPrice: normalPrice,
+      stock: stock,
+      unit: unit,
+      status: status,
+      description: desc,
+      photoTimestamp: manualTimestampIso
+    }, 'manual');
+
+    if (saveProductsToStorage([record])) {
+      showToast('Produk berhasil ditambahkan');
+    }
+  });
+
+  function backToMethod() {
+    switchView('method');
+  }
+
+  document.getElementById('btn-back-manual').addEventListener('click', backToMethod);
+  document.getElementById('btn-manual-cancel').addEventListener('click', backToMethod);
+
+  // AI CLUSTERING
+
+  var AIClusteringService = {
+    cropRegion: function (sourceCanvas, rx, ry, rw, rh) {
+      var cropCanvas = document.createElement('canvas');
+
+      cropCanvas.width = 240;
+      cropCanvas.height = 240;
+
+      var cctx = cropCanvas.getContext('2d');
+
+      var sx = Math.floor(sourceCanvas.width * rx);
+      var sy = Math.floor(sourceCanvas.height * ry);
+      var sw = Math.max(1, Math.floor(sourceCanvas.width * rw));
+      var sh = Math.max(1, Math.floor(sourceCanvas.height * rh));
+
+      cctx.drawImage(
+        sourceCanvas,
+        sx,
+        sy,
+        sw,
+        sh,
+        0,
+        0,
+        240,
+        240
+      );
+
+      return cropCanvas.toDataURL('image/jpeg', 0.85);
+    },
+
+    detectAndCluster: function (sourceCanvas, fallbackPhotoUrl) {
+      var self = this;
+
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          var crops = [
+            {
+              name: 'Tomat Merah',
+              category: 'Sayuran',
+              detectedCount: 6,
+              unit: 'Kg',
+              price: '12000',
+              stock: '15',
+              rx: 0,
+              ry: 0,
+              rw: 0.5,
+              rh: 0.5
+            },
+            {
+              name: 'Bayam',
+              category: 'Sayuran',
+              detectedCount: 4,
+              unit: 'Ikat',
+              price: '4000',
+              stock: '20',
+              rx: 0.5,
+              ry: 0,
+              rw: 0.5,
+              rh: 0.5
+            },
+            {
+              name: 'Wortel',
+              category: 'Sayuran',
+              detectedCount: 5,
+              unit: 'Kg',
+              price: '14000',
+              stock: '10',
+              rx: 0,
+              ry: 0.5,
+              rw: 0.5,
+              rh: 0.5
+            },
+            {
+              name: 'Cabai Merah',
+              category: 'Bumbu',
+              detectedCount: 12,
+              unit: 'Kg',
+              price: '45000',
+              stock: '5',
+              rx: 0.5,
+              ry: 0.5,
+              rw: 0.5,
+              rh: 0.5
+            }
+          ];
+
+          var results = crops.map(function (item, idx) {
+            var cropImg = fallbackPhotoUrl;
+
+            try {
+              if (sourceCanvas.width > 0 && sourceCanvas.height > 0) {
+                cropImg = self.cropRegion(
+                  sourceCanvas,
+                  item.rx,
+                  item.ry,
+                  item.rw,
+                  item.rh
+                );
+              }
+            } catch (error) {}
+
+            return {
+              clusterId: 'CL-' + (idx + 1) + '-' + Date.now(),
+              name: item.name,
+              category: item.category,
+              detectedCount: item.detectedCount,
+              photo: cropImg,
+              description: '',
+              price: item.price,
+              normalPrice: '',
+              stock: item.stock,
+              unit: item.unit,
+              status: 'Tersedia',
+              isEditingMeta: false
+            };
+          });
+
+          resolve(results);
+        }, 1600);
+      });
+    }
+  };
+
+  var aiVideo = document.getElementById('ai-camera-preview');
+  var aiResult = document.getElementById('ai-photo-result');
+  var aiCanvas = document.getElementById('ai-capture-canvas');
+  var aiFallback = document.getElementById('ai-camera-fallback');
+  var aiStatus = document.getElementById('ai-camera-status');
+
+  var btnAiEnable = document.getElementById('btn-ai-enable-cam');
+  var btnAiTake = document.getElementById('btn-ai-take');
+  var btnAiRetake = document.getElementById('btn-ai-retake');
+
+  var aiStartPanel = document.getElementById('ai-start-panel');
+  var aiLoadingPanel = document.getElementById('ai-loading-panel');
+
+  var aiCameraStage = document.getElementById('ai-camera-stage');
+  var aiResultsStage = document.getElementById('ai-results-stage');
+  var aiResultsFooter = document.getElementById('ai-results-footer');
+
+  var aiClustersContainer = document.getElementById('ai-clusters-container');
+  var aiClusterCountEl = document.getElementById('ai-cluster-count');
+  var aiSummaryPhotoEl = document.getElementById('ai-summary-photo');
+
+  document.getElementById('btn-back-ai').addEventListener('click', backToMethod);
+
+  btnAiEnable.addEventListener('click', function () {
+    startCameraFor(
+      aiVideo,
+      aiFallback,
+      aiStatus,
+      aiResult,
+      btnAiTake,
+      btnAiRetake
+    );
+  });
+
+  btnAiTake.addEventListener('click', function () {
+    if (!activeStream || aiVideo.readyState < 2) {
+      showToast('Aktifkan kamera terlebih dahulu untuk mengambil foto');
+      return;
+    }
+
+    aiCanvas.width = aiVideo.videoWidth || 640;
+    aiCanvas.height = aiVideo.videoHeight || 640;
+
+    var ctx = aiCanvas.getContext('2d');
+
+    ctx.drawImage(
+      aiVideo,
+      0,
+      0,
+      aiCanvas.width,
+      aiCanvas.height
+    );
+
+    aiSourcePhotoDataUrl = aiCanvas.toDataURL('image/jpeg', 0.85);
+    aiSourceTimestampIso = new Date().toISOString();
+
+    aiResult.src = aiSourcePhotoDataUrl;
+    aiResult.hidden = false;
+    aiVideo.hidden = true;
+
+    btnAiTake.hidden = true;
+    btnAiRetake.hidden = false;
+
+    aiStartPanel.hidden = false;
+
+    stopCamera();
+  });
+
+  btnAiRetake.addEventListener('click', function () {
+    aiSourcePhotoDataUrl = '';
+
+    aiResult.hidden = true;
+    aiStartPanel.hidden = true;
+    aiLoadingPanel.hidden = true;
+
+    startCameraFor(
+      aiVideo,
+      aiFallback,
+      aiStatus,
+      aiResult,
+      btnAiTake,
+      btnAiRetake
+    );
+  });
+
+  document.getElementById('btn-start-clustering').addEventListener('click', function () {
+    if (!aiSourcePhotoDataUrl) {
+      showToast('Ambil foto barang dagangan terlebih dahulu');
+      return;
+    }
+
+    aiStartPanel.hidden = true;
+    aiLoadingPanel.hidden = false;
+
+    AIClusteringService.detectAndCluster(
+      aiCanvas,
+      aiSourcePhotoDataUrl
+    ).then(function (clusters) {
+      aiClusters = clusters;
+
+      aiLoadingPanel.hidden = true;
+      aiCameraStage.hidden = true;
+      aiResultsStage.hidden = false;
+      aiResultsFooter.hidden = false;
+
+      aiSummaryPhotoEl.src = aiSourcePhotoDataUrl;
+
+      renderClusters();
+    });
+  });
+
+  document.getElementById('btn-ai-rescan').addEventListener('click', function () {
+    aiResultsStage.hidden = true;
+    aiResultsFooter.hidden = true;
+    aiCameraStage.hidden = false;
+
+    aiStartPanel.hidden = true;
+    aiResult.hidden = true;
+
+    aiSourcePhotoDataUrl = '';
+
+    startCameraFor(
+      aiVideo,
+      aiFallback,
+      aiStatus,
+      aiResult,
+      btnAiTake,
+      btnAiRetake
+    );
+  });
+
+  document.getElementById('btn-add-cluster').addEventListener('click', function () {
+    aiClusters.push({
+      clusterId: 'CL-MANUAL-' + Date.now(),
+      name: '',
+      category: '',
+      detectedCount: null,
+      photo: aiSourcePhotoDataUrl,
+      description: '',
+      price: '',
+      normalPrice: '',
+      stock: '',
+      unit: '',
+      status: 'Tersedia',
+      isEditingMeta: true
+    });
+
+    renderClusters();
+    showToast('Cluster baru ditambahkan');
+  });
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function renderClusters() {
+    aiClusterCountEl.textContent =
+      aiClusters.length + ' kelompok produk terdeteksi';
+
+    aiClustersContainer.innerHTML = '';
+
+    aiClusters.forEach(function (cluster, index) {
+      var card = document.createElement('article');
+
+      card.className =
+        'bg-surface rounded-lg p-4 shadow-sm border border-light-green flex flex-col gap-3';
+
+      var catOptions =
+        '<option value="">Pilih kategori</option>' +
+        CATEGORIES.map(function (category) {
+          return '<option value="' + escapeHtml(category) + '"' +
+            (cluster.category === category ? ' selected' : '') +
+            '>' + escapeHtml(category) + '</option>';
+        }).join('');
+
+      var unitOptions =
+        '<option value="">Pilih satuan</option>' +
+        UNITS.map(function (unit) {
+          return '<option value="' + escapeHtml(unit) + '"' +
+            (cluster.unit === unit ? ' selected' : '') +
+            '>' + escapeHtml(unit) + '</option>';
+        }).join('');
+
+      var detectedText = cluster.detectedCount
+        ? cluster.detectedCount + ' objek terdeteksi'
+        : 'Ditambahkan manual';
+
+      card.innerHTML =
+        '<div class="flex items-start justify-between gap-2">' +
+
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<img src="' + escapeHtml(cluster.photo) + '" alt="Foto produk" class="w-16 h-16 rounded object-cover bg-light-green shrink-0">' +
+
+            '<div class="flex flex-col gap-0.5 min-w-0">' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<span class="bg-light-green text-dark-green text-badge-sm px-2 py-0.5 rounded-full">Cluster ' + (index + 1) + '</span>' +
+                '<span class="font-body text-badge-sm text-secondary-text">' + escapeHtml(detectedText) + '</span>' +
+              '</div>' +
+
+              '<h3 class="font-title text-section-title text-main-text truncate">' +
+                escapeHtml(cluster.name || 'Produk Baru') +
+              '</h3>' +
+
+              '<span class="font-body text-body-sm text-dark-green">' +
+                escapeHtml(cluster.category || 'Belum ada kategori') +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex items-center gap-1 shrink-0">' +
+            '<button type="button" data-action="edit" data-idx="' + index + '" class="w-8 h-8 rounded-full bg-cream-background text-dark-green flex items-center justify-center">' +
+              '<span class="material-symbols-outlined text-base">edit</span>' +
+            '</button>' +
+
+            '<button type="button" data-action="delete" data-idx="' + index + '" class="w-8 h-8 rounded-full bg-cream-background text-danger flex items-center justify-center">' +
+              '<span class="material-symbols-outlined text-base">delete</span>' +
+            '</button>' +
+          '</div>' +
+
+        '</div>' +
+
+        '<div class="grid grid-cols-1 gap-2.5 pt-2 border-t border-light-green">' +
+
+          '<div class="grid grid-cols-2 gap-2.5">' +
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Nama Produk *</label>' +
+              '<input type="text" data-field="name" data-idx="' + index + '" value="' + escapeHtml(cluster.name) + '" placeholder="Nama produk" class="w-full rounded border-light-green bg-cream-background px-2.5 py-1.5 text-body-sm">' +
+            '</div>' +
+
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Kategori *</label>' +
+              '<select data-field="category" data-idx="' + index + '" class="w-full rounded border-light-green bg-cream-background px-2.5 py-1.5 text-body-sm">' +
+                catOptions +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex flex-col gap-1">' +
+            '<label class="font-product text-badge-sm">Deskripsi</label>' +
+            '<input type="text" data-field="description" data-idx="' + index + '" value="' + escapeHtml(cluster.description) + '" placeholder="Catatan kondisi atau asal produk" class="w-full rounded border-light-green bg-cream-background px-2.5 py-1.5 text-body-sm">' +
+          '</div>' +
+
+          '<div class="grid grid-cols-2 gap-2.5">' +
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Harga Jual (Rp) *</label>' +
+              '<input type="number" min="100" data-field="price" data-idx="' + index + '" value="' + escapeHtml(cluster.price) + '" placeholder="12000" class="w-full rounded border-light-green bg-cream-background px-2.5 py-1.5 text-body-sm">' +
+            '</div>' +
+
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Harga Normal</label>' +
+              '<input type="number" min="100" data-field="normalPrice" data-idx="' + index + '" value="' + escapeHtml(cluster.normalPrice) + '" placeholder="Opsional" class="w-full rounded border-light-green bg-cream-background px-2.5 py-1.5 text-body-sm">' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-3 gap-2">' +
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Stok *</label>' +
+              '<input type="number" min="0" data-field="stock" data-idx="' + index + '" value="' + escapeHtml(cluster.stock) + '" placeholder="10" class="w-full rounded border-light-green bg-cream-background px-2 py-1.5 text-body-sm">' +
+            '</div>' +
+
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Satuan *</label>' +
+              '<select data-field="unit" data-idx="' + index + '" class="w-full rounded border-light-green bg-cream-background px-2 py-1.5 text-body-sm">' +
+                unitOptions +
+              '</select>' +
+            '</div>' +
+
+            '<div class="flex flex-col gap-1">' +
+              '<label class="font-product text-badge-sm">Status</label>' +
+              '<select data-field="status" data-idx="' + index + '" class="w-full rounded border-light-green bg-cream-background px-2 py-1.5 text-body-sm">' +
+                '<option value="Tersedia"' + (cluster.status === 'Tersedia' ? ' selected' : '') + '>Tersedia</option>' +
+                '<option value="Habis"' + (cluster.status === 'Habis' ? ' selected' : '') + '>Habis</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+        '</div>';
+
+      aiClustersContainer.appendChild(card);
+    });
+  }
+
+  aiClustersContainer.addEventListener('input', function (event) {
+    var idx = event.target.getAttribute('data-idx');
+    var field = event.target.getAttribute('data-field');
+
+    if (idx === null || !field || !aiClusters[Number(idx)]) {
+      return;
+    }
+
+    aiClusters[Number(idx)][field] = event.target.value;
+
+    if (field === 'name' || field === 'category') {
+      var card = event.target.closest('article');
+
+      if (card) {
+        if (field === 'name') {
+          card.querySelector('h3').textContent =
+            event.target.value || 'Produk Baru';
+        }
+
+        if (field === 'category') {
+          card.querySelector('.text-dark-green').textContent =
+            event.target.value || 'Belum ada kategori';
+        }
+      }
+    }
+  });
+
+  aiClustersContainer.addEventListener('change', function (event) {
+    var idx = event.target.getAttribute('data-idx');
+    var field = event.target.getAttribute('data-field');
+
+    if (idx !== null && field && aiClusters[Number(idx)]) {
+      aiClusters[Number(idx)][field] = event.target.value;
+    }
+  });
+
+  aiClustersContainer.addEventListener('click', function (event) {
+    var btn = event.target.closest('button[data-action]');
+
+    if (!btn) return;
+
+    var action = btn.getAttribute('data-action');
+    var idx = Number(btn.getAttribute('data-idx'));
+
+    if (action === 'delete') {
+      aiClusters.splice(idx, 1);
+      renderClusters();
+      showToast('Cluster dihapus');
+
+    } else if (action === 'edit') {
+      var card = btn.closest('article');
+      var nameInput = card && card.querySelector('input[data-field="name"]');
+
+      if (nameInput) {
+        nameInput.focus();
+      }
+    }
+  });
+
+  document.getElementById('btn-ai-save-all').addEventListener('click', function () {
+    if (aiClusters.length === 0) {
+      showToast('Minimal harus ada 1 produk untuk disimpan');
+      return;
+    }
+
+    var records = [];
+
+    for (var i = 0; i < aiClusters.length; i++) {
+      var c = aiClusters[i];
+
+      if (
+        !c.name.trim() ||
+        !c.category ||
+        !c.price ||
+        Number(c.price) <= 0 ||
+        c.stock === '' ||
+        Number(c.stock) < 0 ||
+        !c.unit
+      ) {
+        showToast('Lengkapi data wajib pada Cluster ' + (i + 1));
+        return;
+      }
+
+      records.push(buildProductRecord({
+        name: c.name.trim(),
+        category: c.category,
+        photo: c.photo,
+        price: c.price,
+        normalPrice: c.normalPrice,
+        stock: c.stock,
+        unit: c.unit,
+        status: c.status,
+        description: c.description.trim(),
+        photoTimestamp: aiSourceTimestampIso
+      }, 'ai_clustering'));
+    }
+
+    if (saveProductsToStorage(records)) {
+      showToast(records.length + ' produk berhasil ditambahkan');
+    }
+  });
+
+  window.addEventListener('pagehide', stopCamera);
+  window.addEventListener('beforeunload', stopCamera);
+
+})();
+</script>
+
+</body>
+</html>

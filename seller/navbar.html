@@ -1,0 +1,124 @@
+<!-- SELLER BOTTOM NAVIGATION -->
+<div class="fixed bottom-4 left-1/2 z-40 w-full max-w-[390px] -translate-x-1/2 px-4">
+
+    <nav class="grid w-full grid-cols-4 items-center rounded-full bg-white px-3 py-2 shadow-[0_8px_24px_rgba(37,79,44,0.14)]">
+
+        <!-- BERANDA -->
+        <a
+            href="dashboard.html"
+            data-navbar="beranda"
+            class="flex flex-col items-center justify-center gap-0.5 py-0.5"
+        >
+            <span class="nav-icon-container flex h-8 w-8 items-center justify-center rounded-full">
+                <span class="material-symbols-outlined text-lg text-secondary-text">
+                    home
+                </span>
+            </span>
+
+            <span class="nav-label text-[11px] text-secondary-text">
+                Beranda
+            </span>
+        </a>
+
+        <!-- PESANAN -->
+        <a
+            href="pesanan.html"
+            data-navbar="pesanan"
+            class="flex flex-col items-center justify-center gap-0.5 py-0.5"
+        >
+            <span class="nav-icon-container flex h-8 w-8 items-center justify-center rounded-full">
+                <span class="material-symbols-outlined text-lg text-secondary-text">
+                    shopping_bag
+                </span>
+            </span>
+
+            <span class="nav-label text-[11px] text-secondary-text">
+                Pesanan
+            </span>
+        </a>
+
+        <!-- PRODUK -->
+        <a
+            href="produk.html"
+            data-navbar="produk"
+            class="flex flex-col items-center justify-center gap-0.5 py-0.5"
+        >
+            <span class="nav-icon-container flex h-8 w-8 items-center justify-center rounded-full">
+                <span class="material-symbols-outlined text-lg text-secondary-text">
+                    inventory_2
+                </span>
+            </span>
+
+            <span class="nav-label text-[11px] text-secondary-text">
+                Produk
+            </span>
+        </a>
+
+        <!-- PROFIL -->
+        <a
+            href="profil.html"
+            data-navbar="profil"
+            class="flex flex-col items-center justify-center gap-0.5 py-0.5"
+        >
+            <span class="nav-icon-container flex h-8 w-8 items-center justify-center rounded-full">
+                <span class="material-symbols-outlined text-lg text-secondary-text">
+                    person
+                </span>
+            </span>
+
+            <span class="nav-label text-[11px] text-secondary-text">
+                Profil
+            </span>
+        </a>
+
+    </nav>
+</div>
+
+
+<script>
+(function () {
+
+    // Tentukan halaman aktif
+    const currentPage = window.location.pathname.split('/').pop();
+
+    const activePages = {
+        'dashboard.html': 'beranda',
+        'pesanan.html': 'pesanan',
+        'produk.html': 'produk',
+        'edit-produk.html': 'produk',
+        'tambah-produk.html': 'produk',
+        'tambah-produk-manual.html': 'produk',
+        'tambah-produk-ai.html': 'produk',
+        'profil.html': 'profil'
+    };
+
+    const activeItem = activePages[currentPage];
+
+    // Atur tampilan menu aktif
+    document.querySelectorAll('[data-navbar]').forEach(function (item) {
+
+        const isActive = item.dataset.navbar === activeItem;
+
+        const iconContainer = item.querySelector('.nav-icon-container');
+        const icon = item.querySelector('.material-symbols-outlined');
+        const label = item.querySelector('.nav-label');
+
+        iconContainer.classList.toggle('bg-dark-green', isActive);
+
+        icon.classList.toggle('text-white', isActive);
+        icon.classList.toggle('text-secondary-text', !isActive);
+
+        label.classList.toggle('text-dark-green', isActive);
+        label.classList.toggle('text-secondary-text', !isActive);
+        label.classList.toggle('font-medium', isActive);
+
+        if (isActive) {
+            item.setAttribute('aria-current', 'page');
+        } else {
+            item.removeAttribute('aria-current');
+        }
+
+    });
+
+})();
+</script>

@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Pesanan - HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #FAF8F2;
+      color: #292929;
+    }
+
+    .material-symbols-outlined {
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .order-switch {
+      transition: all 0.2s ease;
+    }
+
+    .order-switch.active {
+      background: #254F2C;
+      color: white;
+    }
+
+    .modal {
+      background: rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="min-h-screen w-full max-w-[430px] mx-auto bg-[#FAF8F2] relative overflow-x-hidden pb-28">
+
+    <!-- HEADER -->
+    <header class="bg-[#254F2C] text-white px-4 py-4 flex items-center gap-3 shadow-sm">
+      <a href="pesanan.html"
+         aria-label="Kembali ke Pesanan Saya"
+         class="w-9 h-9 rounded-full bg-[#3B7043] flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-xl">chevron_left</span>
+      </a>
+
+      <div>
+        <h1 class="text-[18px] font-semibold">Detail Pesanan</h1>
+        <p class="text-[11px] opacity-85">Informasi dan pelacakan pesanan</p>
+      </div>
+    </header>
+
+    <main class="px-4 pt-4 flex flex-col gap-4">
+
+      <!-- PILIH PESANAN -->
+      <section>
+        <p class="text-[12px] font-medium text-[#757575] mb-2">
+          Pilih Pesanan
+        </p>
+
+        <div class="flex gap-2 overflow-x-auto pb-2">
+          <button class="order-switch active text-[10px] font-medium px-3 py-2 rounded-full bg-white shrink-0"
+                  data-order="HLM001">
+            #HLM001 Diproses
+          </button>
+
+          <button class="order-switch text-[10px] font-medium px-3 py-2 rounded-full bg-white shrink-0"
+                  data-order="HLM002">
+            #HLM002 Dikirim
+          </button>
+
+          <button class="order-switch text-[10px] font-medium px-3 py-2 rounded-full bg-white shrink-0"
+                  data-order="HLM003">
+            #HLM003 Selesai
+          </button>
+
+          <button class="order-switch text-[10px] font-medium px-3 py-2 rounded-full bg-white shrink-0"
+                  data-order="HLM004">
+            #HLM004 Menunggu
+          </button>
+        </div>
+      </section>
+
+      <!-- STATUS PESANAN -->
+      <section class="bg-white rounded-2xl p-4 text-center shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-[#E7EDE4] text-[#254F2C] mx-auto flex items-center justify-center">
+          <span id="statusIcon" class="material-symbols-outlined text-2xl">
+            inventory_2
+          </span>
+        </div>
+
+        <p id="orderId"
+           class="inline-block bg-[#F5F1E8] text-[#254F2C] text-[10px] font-medium px-3 py-1 rounded-full mt-3">
+          Pesanan #HLM001 · 12 Des 2026
+        </p>
+
+        <h2 id="statusTitle" class="text-[15px] font-semibold mt-2">
+          Pesanan Sedang Diproses
+        </h2>
+
+        <p id="statusDescription" class="text-[11px] text-[#757575] mt-1 leading-relaxed">
+          Penjual sedang menyiapkan pesanan kamu dengan bahan segar pilihan.
+        </p>
+      </section>
+
+      <!-- TRACKING -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm">
+        <h2 class="text-[14px] font-semibold mb-4">
+          Lacak Status Pesanan
+        </h2>
+
+        <div id="timeline" class="flex flex-col"></div>
+      </section>
+
+      <!-- INFORMASI PENGIRIMAN -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm">
+        <h2 class="text-[14px] font-semibold mb-3">
+          Informasi Pengiriman
+        </h2>
+
+        <div id="shippingInfo" class="divide-y divide-[#F0EEE7]"></div>
+      </section>
+
+      <!-- RINCIAN PRODUK -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm">
+        <div class="flex justify-between items-center mb-3 gap-2">
+          <h2 class="text-[14px] font-semibold">Rincian Produk</h2>
+          <span id="sellerName" class="text-[10px] text-[#254F2C] font-medium text-right"></span>
+        </div>
+
+        <div id="productList" class="flex flex-col gap-3"></div>
+      </section>
+
+      <!-- RINCIAN PEMBAYARAN -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm">
+        <h2 class="text-[14px] font-semibold mb-3">
+          Rincian Pembayaran
+        </h2>
+
+        <div class="flex justify-between gap-2 mb-2">
+          <span class="text-[11px] text-[#757575]">Metode Pembayaran</span>
+          <span id="paymentMethod" class="text-[11px] font-medium text-right"></span>
+        </div>
+
+        <div class="flex justify-between gap-2 mb-2">
+          <span class="text-[11px] text-[#757575]">Total Produk</span>
+          <span id="productTotal" class="text-[11px] font-medium"></span>
+        </div>
+
+        <div class="flex justify-between gap-2 mb-3">
+          <span class="text-[11px] text-[#757575]">Biaya Pengiriman</span>
+          <span id="shippingFee" class="text-[11px] font-medium"></span>
+        </div>
+
+        <div class="border-t border-[#F0EEE7] pt-3 flex justify-between items-center">
+          <span class="text-[12px] font-semibold">Total Pembayaran</span>
+          <span id="grandTotal" class="text-[15px] font-bold text-[#254F2C]"></span>
+        </div>
+      </section>
+
+      <!-- TOMBOL AKSI -->
+      <section id="actionButtons" class="flex flex-col gap-2 pb-2"></section>
+
+    </main>
+
+    <!-- NAVBAR BAWAH -->
+    <div id="buyer-navbar"></div>
+
+  </div>
+
+  <!-- MODAL BATALKAN PESANAN -->
+  <div id="cancelModal"
+       class="modal fixed inset-0 z-[60] flex items-center justify-center p-5"
+       hidden>
+
+    <div class="bg-white rounded-2xl p-5 w-full max-w-[350px] shadow-xl">
+      <div class="text-center">
+        <span class="material-symbols-outlined text-[38px] text-[#F2A93B]">
+          warning
+        </span>
+
+        <h2 class="text-[15px] font-semibold mt-2">
+          Batalkan Pesanan?
+        </h2>
+
+        <p class="text-[11px] text-[#757575] mt-2">
+          Apakah kamu yakin ingin membatalkan pesanan ini?
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-5">
+        <button onclick="closeCancelModal()"
+                class="border border-[#254F2C] text-[#254F2C] text-[11px] font-medium py-2.5 rounded-full">
+          Kembali
+        </button>
+
+        <button onclick="confirmCancel()"
+                class="bg-[#254F2C] text-white text-[11px] font-medium py-2.5 rounded-full">
+          Ya, Batalkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ORDERS = {
+      HLM001: {
+        id: "HLM001",
+        date: "12 Des 2026",
+        seller: "Pasar Mencos",
+        status: "diproses",
+        icon: "inventory_2",
+        title: "Pesanan Sedang Diproses",
+        description: "Penjual sedang menyiapkan pesanan kamu dengan bahan segar pilihan.",
+        activeStep: 2,
+
+        steps: [
+          ["Pesanan Dibuat", "Pesanan berhasil dibuat oleh pembeli.", "08.15 WIB", "receipt_long"],
+          ["Pesanan Dikonfirmasi", "Penjual telah menerima pesanan kamu.", "08.18 WIB", "check_circle"],
+          ["Pesanan Disiapkan", "Penjual sedang memilih dan mengemas produk.", "Sedang berlangsung", "inventory_2"],
+          ["Kurir Ditugaskan", "Menunggu kurir mengambil pesanan di lapak.", "Menunggu", "person_pin_circle"],
+          ["Pesanan Dalam Perjalanan", "Kurir mengantar pesanan ke alamat kamu.", "Menunggu", "two_wheeler"],
+          ["Pesanan Tiba", "Pesanan tiba di alamat tujuan.", "Menunggu", "where_to_vote"],
+          ["Pesanan Selesai", "Produk telah diterima oleh pembeli.", "Menunggu", "verified"]
+        ],
+
+        shipping: [
+          ["Metode Penerimaan", "Diantar ke Alamat"],
+          ["Kurir", "Kurir Penjual, sedang disiapkan"],
+          ["Estimasi Tiba", "09.15 - 09.30 WIB"],
+          ["Alamat Penerima", "Jl. Melati No. 18, Coblong, Bandung"],
+          ["Kontak Penerima", "Siti Aminah · 0812-3456-7890"]
+        ],
+
+        products: [
+          ["Tomat Merah", "2 kg", "Rp10.000/kg", "Rp20.000"],
+          ["Bayam Segar", "1 ikat", "Rp5.000/ikat", "Rp5.000"]
+        ],
+
+        payment: "QRIS",
+        productTotal: "Rp25.000",
+        shippingFee: "Rp10.000",
+        total: "Rp35.000"
+      },
+
+      HLM002: {
+        id: "HLM002",
+        date: "12 Des 2026",
+        seller: "Pasar Rumput",
+        status: "dikirim",
+        icon: "two_wheeler",
+        title: "Pesanan Dalam Perjalanan",
+        description: "Kurir lokal sedang mengantar pesanan menuju alamat kamu.",
+        activeStep: 4,
+
+        steps: [
+          ["Pesanan Dibuat", "Pesanan berhasil dibuat oleh pembeli.", "07.40 WIB", "receipt_long"],
+          ["Pesanan Dikonfirmasi", "Penjual telah menerima pesanan kamu.", "07.43 WIB", "check_circle"],
+          ["Pesanan Disiapkan", "Produk selesai dikemas oleh penjual.", "07.55 WIB", "inventory_2"],
+          ["Kurir Ditugaskan", "Kurir Pak Hendra mengambil pesanan.", "08.02 WIB", "person_pin_circle"],
+          ["Pesanan Dalam Perjalanan", "Kurir sedang menuju lokasi kamu.", "Sedang berlangsung", "two_wheeler"],
+          ["Pesanan Tiba", "Pesanan tiba di alamat tujuan.", "Estimasi 08.25 WIB", "where_to_vote"],
+          ["Pesanan Selesai", "Produk telah diterima oleh pembeli.", "Menunggu", "verified"]
+        ],
+
+        shipping: [
+          ["Metode Penerimaan", "Diantar ke Alamat"],
+          ["Nama Kurir", "Pak Hendra, Kurir Lokal"],
+          ["Estimasi Tiba", "08.25 WIB"],
+          ["Alamat Penerima", "Jl. Melati No. 18, Coblong, Bandung"],
+          ["Kontak Penerima", "Siti Aminah · 0812-3456-7890"]
+        ],
+
+        products: [
+          ["Wortel", "1 kg", "Rp12.000/kg", "Rp12.000"],
+          ["Cabai Merah", "1 kg", "Rp35.000/kg", "Rp35.000"]
+        ],
+
+        payment: "QRIS",
+        productTotal: "Rp47.000",
+        shippingFee: "Rp8.000",
+        total: "Rp55.000"
+      },
+
+      HLM003: {
+        id: "HLM003",
+        date: "10 Des 2026",
+        seller: "Pasar Mencos",
+        status: "selesai",
+        icon: "verified",
+        title: "Pesanan Selesai",
+        description: "Pesanan sudah diterima. Terima kasih sudah berbelanja!",
+        activeStep: 3,
+
+        steps: [
+          ["Pesanan Dibuat", "Pesanan berhasil dibuat oleh pembeli.", "08.00 WIB", "receipt_long"],
+          ["Pesanan Dikonfirmasi", "Penjual telah menerima pesanan kamu.", "08.05 WIB", "check_circle"],
+          ["Pesanan Disiapkan", "Pesanan siap diambil di lapak.", "08.20 WIB", "storefront"],
+          ["Pesanan Selesai", "Produk telah diterima oleh pembeli.", "09.10 WIB", "verified"]
+        ],
+
+        shipping: [
+          ["Metode Penerimaan", "Ambil di Pasar"],
+          ["Nama Pasar", "Pasar Mencos"],
+          ["Lokasi Lapak", "Los Buah Blok A No. 4"],
+          ["Kontak Penjual", "Siti Aminah · 0812-3456-7890"]
+        ],
+
+        products: [
+          ["Pisang", "1 sisir", "Rp18.000/sisir", "Rp18.000"],
+          ["Jeruk", "1 kg", "Rp24.000/kg", "Rp24.000"]
+        ],
+
+        payment: "Tunai di Lapak",
+        productTotal: "Rp42.000",
+        shippingFee: "Rp0",
+        total: "Rp42.000"
+      },
+
+      HLM004: {
+        id: "HLM004",
+        date: "12 Des 2026",
+        seller: "Pasar Rumput",
+        status: "menunggu",
+        icon: "hourglass_top",
+        title: "Menunggu Konfirmasi Penjual",
+        description: "Pesanan telah dikirim dan menunggu konfirmasi dari penjual.",
+        activeStep: 0,
+
+        steps: [
+          ["Pesanan Dibuat", "Pesanan berhasil dibuat oleh pembeli.", "09.05 WIB", "receipt_long"],
+          ["Pesanan Dikonfirmasi", "Menunggu penjual mengonfirmasi stok.", "Menunggu", "check_circle"],
+          ["Pesanan Disiapkan", "Penjual menyiapkan pesanan di lapak.", "Menunggu", "storefront"],
+          ["Pesanan Selesai", "Produk telah diterima oleh pembeli.", "Menunggu", "verified"]
+        ],
+
+        shipping: [
+          ["Metode Penerimaan", "Ambil di Pasar"],
+          ["Nama Pasar", "Pasar Rumput"],
+          ["Lokasi Lapak", "Blok C No. 9"],
+          ["Kontak Penjual", "Siti Aminah · 0812-3456-7890"]
+        ],
+
+        products: [
+          ["Kentang", "1 kg", "Rp16.000/kg", "Rp16.000"],
+          ["Brokoli", "1 kg", "Rp22.000/kg", "Rp22.000"]
+        ],
+
+        payment: "Tunai di Lapak",
+        productTotal: "Rp38.000",
+        shippingFee: "Rp0",
+        total: "Rp38.000"
+      }
+    };
+
+    let selectedOrder = "HLM001";
+
+    // RENDER DETAIL PESANAN
+    function renderOrder(id) {
+      const order = ORDERS[id];
+
+      if (!order) return;
+
+      selectedOrder = id;
+
+      document.querySelectorAll(".order-switch").forEach(button => {
+        button.classList.toggle("active", button.dataset.order === id);
+      });
+
+      document.getElementById("statusIcon").textContent = order.icon;
+      document.getElementById("orderId").textContent =
+        "Pesanan #" + order.id + " · " + order.date;
+
+      document.getElementById("statusTitle").textContent = order.title;
+      document.getElementById("statusDescription").textContent = order.description;
+
+      // TIMELINE
+      const timeline = document.getElementById("timeline");
+      timeline.innerHTML = "";
+
+      order.steps.forEach((step, index) => {
+        const done = index < order.activeStep ||
+          (order.status === "selesai" && index === order.activeStep);
+
+        const active = index === order.activeStep &&
+          order.status !== "selesai" &&
+          order.status !== "dibatalkan";
+
+        const row = document.createElement("div");
+        row.className = "flex gap-3";
+
+        const dotColor = order.status === "dibatalkan"
+          ? "bg-[#F5F1E8] text-[#757575]"
+          : done
+            ? "bg-[#E7EDE4] text-[#254F2C]"
+            : active
+              ? "bg-[#254F2C] text-white"
+              : "bg-[#F5F1E8] text-[#757575]";
+
+        const lineColor = done ? "bg-[#254F2C]" : "bg-[#E7EDE4]";
+
+        row.innerHTML = `
+          <div class="flex flex-col items-center">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${dotColor}">
+              <span class="material-symbols-outlined text-[17px]">${step[3]}</span>
+            </div>
+
+            ${index !== order.steps.length - 1
+              ? `<div class="w-0.5 flex-1 min-h-[35px] ${lineColor} my-1"></div>`
+              : ""}
+          </div>
+
+          <div class="flex-1 pb-4 ${index === order.steps.length - 1 ? "pb-0" : ""}">
+            <div class="flex justify-between gap-2">
+              <span class="text-[12px] font-medium ${active ? "text-[#254F2C]" : "text-[#292929]"}">
+                ${step[0]}
+              </span>
+
+              <span class="text-[10px] text-[#757575] shrink-0">${step[2]}</span>
+            </div>
+
+            <p class="text-[10px] text-[#757575] mt-1 leading-relaxed">
+              ${step[1]}
+            </p>
+          </div>
+        `;
+
+        timeline.appendChild(row);
+      });
+
+      // INFORMASI PENGIRIMAN
+      const shipping = document.getElementById("shippingInfo");
+      shipping.innerHTML = "";
+
+      order.shipping.forEach(info => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-5 gap-2 py-2 first:pt-0 last:pb-0";
+
+        row.innerHTML = `
+          <span class="col-span-2 text-[10px] text-[#757575]">${info[0]}</span>
+          <span class="col-span-3 text-[10px] font-medium text-[#292929]">${info[1]}</span>
+        `;
+
+        shipping.appendChild(row);
+      });
+
+      // RINCIAN PRODUK
+      document.getElementById("sellerName").textContent = order.seller;
+
+      const productList = document.getElementById("productList");
+      productList.innerHTML = "";
+
+      order.products.forEach(product => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2";
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-[#E7EDE4] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[#254F2C] text-xl">nutrition</span>
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-[12px] font-medium">${product[0]}</p>
+              <p class="text-[10px] text-[#757575]">${product[1]} · ${product[2]}</p>
+            </div>
+          </div>
+
+          <span class="text-[12px] font-semibold text-[#254F2C] shrink-0">
+            ${product[3]}
+          </span>
+        `;
+
+        productList.appendChild(row);
+      });
+
+      // PEMBAYARAN
+      document.getElementById("paymentMethod").textContent = order.payment;
+      document.getElementById("productTotal").textContent = order.productTotal;
+      document.getElementById("shippingFee").textContent = order.shippingFee;
+      document.getElementById("grandTotal").textContent = order.total;
+
+      // TOMBOL AKSI
+      renderActions(order);
+    }
+
+    // AKSI SESUAI STATUS
+    function renderActions(order) {
+      const container = document.getElementById("actionButtons");
+      container.innerHTML = "";
+
+      if (order.status === "menunggu") {
+        container.innerHTML = `
+          <button onclick="openCancelModal()"
+            class="w-full bg-white border border-[#254F2C] text-[#254F2C] text-[12px] font-medium py-3 rounded-full">
+            Batalkan Pesanan
+          </button>
+        `;
+      }
+
+      if (order.status === "diproses") {
+        container.innerHTML = `
+          <button onclick="contactSeller()"
+            class="w-full bg-[#254F2C] text-white text-[12px] font-medium py-3 rounded-full">
+            <span class="material-symbols-outlined text-[16px] mr-1">chat</span>
+            Hubungi Penjual
+          </button>
+        `;
+      }
+
+      if (order.status === "dikirim") {
+        container.innerHTML = `
+          <div class="bg-[#F2A93B] text-[#254F2C] text-center text-[11px] font-medium py-3 rounded-full">
+            <span class="material-symbols-outlined text-[16px] mr-1">two_wheeler</span>
+            Pesanan sedang diantar kurir
+          </div>
+        `;
+      }
+
+      if (order.status === "selesai") {
+        container.innerHTML = `
+          <div class="bg-[#E7EDE4] text-[#254F2C] text-center text-[11px] font-medium py-3 rounded-full">
+            <span class="material-symbols-outlined text-[16px] mr-1">verified</span>
+            Pesanan telah selesai
+          </div>
+        `;
+      }
+
+      if (order.status === "dibatalkan") {
+        container.innerHTML = `
+          <div class="bg-[#F5F1E8] text-[#757575] text-center text-[11px] font-medium py-3 rounded-full">
+            <span class="material-symbols-outlined text-[16px] mr-1">cancel</span>
+            Pesanan telah dibatalkan
+          </div>
+        `;
+      }
+
+      const backButton = document.createElement("a");
+      backButton.href = "pesanan.html";
+      backButton.className =
+        "w-full bg-white text-[#254F2C] text-[12px] font-medium py-3 rounded-full text-center border border-[#E7EDE4]";
+      backButton.textContent = "Kembali ke Pesanan Saya";
+
+      container.appendChild(backButton);
+    }
+
+    // PILIH PESANAN
+    document.querySelectorAll(".order-switch").forEach(button => {
+      button.addEventListener("click", () => {
+        renderOrder(button.dataset.order);
+      });
+    });
+
+    // BATALKAN PESANAN
+    function openCancelModal() {
+      document.getElementById("cancelModal").hidden = false;
+    }
+
+    function closeCancelModal() {
+      document.getElementById("cancelModal").hidden = true;
+    }
+
+    function confirmCancel() {
+      const order = ORDERS[selectedOrder];
+
+      order.status = "dibatalkan";
+      order.title = "Pesanan Dibatalkan";
+      order.description = "Pesanan ini telah dibatalkan.";
+      order.icon = "cancel";
+
+      closeCancelModal();
+      renderOrder(selectedOrder);
+    }
+
+    // HUBUNGI PENJUAL
+    function contactSeller() {
+      alert("Fitur chat penjual akan tersedia setelah kontak penjual dihubungkan.");
+    }
+
+    // LOAD NAVBAR BERSAMA
+    async function loadNavbar() {
+      try {
+        const response = await fetch("buyer/navbar.html");
+
+        if (!response.ok) {
+          throw new Error("Navbar tidak ditemukan");
+        }
+
+        const html = await response.text();
+        const navbarContainer = document.getElementById("buyer-navbar");
+
+        navbarContainer.innerHTML = html;
+
+        // Sesuaikan link navbar untuk halaman root
+        navbarContainer.querySelectorAll("a").forEach(link => {
+          const href = link.getAttribute("href");
+
+          if (!href) return;
+
+          if (href === "dashboard.html" || href === "./dashboard.html") {
+            link.setAttribute("href", "buyer/dashboard.html");
+          }
+
+          if (href === "../pesanan.html") {
+            link.setAttribute("href", "pesanan.html");
+          }
+
+          if (href === "../keranjang.html") {
+            link.setAttribute("href", "keranjang.html");
+          }
+
+          if (href === "../profil.html") {
+            link.setAttribute("href", "profil.html");
+          }
+        });
+
+        // Jalankan ulang script dari navbar
+        const scripts = navbarContainer.querySelectorAll("script");
+
+        scripts.forEach(oldScript => {
+          const newScript = document.createElement("script");
+
+          Array.from(oldScript.attributes).forEach(attribute => {
+            newScript.setAttribute(attribute.name, attribute.value);
+          });
+
+          newScript.textContent = oldScript.textContent;
+          oldScript.replaceWith(newScript);
+        });
+
+      } catch (error) {
+        console.error("Gagal memuat navbar:", error);
+      }
+    }
+
+    // BACA PESANAN TERPILIH DARI HALAMAN PESANAN
+    try {
+      const savedOrder = localStorage.getItem("hyperlocal_selected_order");
+
+      if (savedOrder && ORDERS[savedOrder]) {
+        renderOrder(savedOrder);
+      } else {
+        renderOrder("HLM001");
+      }
+    } catch (error) {
+      renderOrder("HLM001");
+    }
+
+    loadNavbar();
+  </script>
+
+</body>
+</html>

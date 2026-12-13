@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buyer Dashboard - HyperLocal Market</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'dark-green': '#254F2C',
+        'dark-green-active': '#3B7043',
+        'light-green': '#E7EDE4',
+        'yellow-accent': '#F2A93B',
+        'main-text': '#292929',
+        'secondary-text': '#757575',
+        'surface': '#FFFFFF'
+      },
+      fontFamily: {
+        heading: ['Poppins', 'sans-serif'],
+        body: ['Poppins', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+<style>
+* { font-family: 'Poppins', sans-serif; }
+.material-symbols-outlined {
+  display:inline-block;
+  line-height:1;
+  vertical-align:middle;
+}
+[hidden] { display:none !important; }
+.no-scrollbar::-webkit-scrollbar { display:none; }
+.no-scrollbar { scrollbar-width:none; }
+body { background:#E7EDE4; }
+.product-card, .store-card { cursor:pointer; }
+.product-card img, .store-card img { transition:transform .2s ease; }
+.product-card:hover img, .store-card:hover img { transform:scale(1.04); }
+.modal-backdrop { background:rgba(0,0,0,.48); }
+.modal-panel { max-height:85vh; overflow-y:auto; }
+</style>
+</head>
+
+<body class="bg-light-green text-main-text antialiased">
+
+<div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-green relative pb-32 overflow-x-hidden">
+
+<header class="relative bg-dark-green text-white pt-5 px-4 pb-16">
+  <div class="flex items-center justify-between mb-5">
+    <button id="location-button" class="flex items-center gap-1.5" type="button">
+      <span class="material-symbols-outlined text-lg">location_on</span>
+      <span id="location-text" class="text-[13px]">Pasar Terdekat</span>
+      <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+    </button>
+
+    <button id="profile-button" class="w-9 h-9 rounded-full bg-light-green text-dark-green flex items-center justify-center" type="button" aria-label="Buka profil">
+      <span class="material-symbols-outlined">person</span>
+    </button>
+  </div>
+
+  <div class="flex flex-col gap-1 pr-6">
+    <p class="text-[13px] opacity-90">Halo, Selamat Datang!</p>
+    <h1 class="text-[22px] leading-7 font-bold">Belanja Segar,<br>Lebih Dekat.</h1>
+  </div>
+
+  <svg class="absolute bottom-0 left-0 w-full h-14 text-light-green fill-current pointer-events-none" preserveAspectRatio="none" viewBox="0 0 390 56">
+    <path d="M0,56 C125,54 255,24 390,0 L390,56 L0,56 Z"></path>
+  </svg>
+</header>
+
+<main class="relative z-10 flex flex-col gap-5">
+
+  <!-- PENCARIAN DAN FILTER -->
+  <div class="-mt-8 px-4">
+    <form id="search-form" class="w-full flex items-center gap-2 bg-white rounded-xl px-3 py-2 shadow-[0_6px_18px_rgba(37,79,44,0.08)]">
+      <span class="material-symbols-outlined text-secondary-text text-xl">search</span>
+
+      <input id="dashboard-search" type="search" placeholder="Cari sayur, buah, dan bahan pangan..." class="w-full bg-transparent border-0 p-0 text-[12px] focus:ring-0">
+
+      <button type="button" id="filter-button" class="w-9 h-9 rounded-full bg-dark-green text-white flex items-center justify-center shrink-0" aria-label="Buka filter">
+        <span class="material-symbols-outlined text-base">tune</span>
+      </button>
+    </form>
+
+    <div id="filter-dropdown" class="hidden mt-2 bg-white rounded-xl shadow-lg p-3 border border-gray-100">
+      <p class="text-xs font-semibold mb-2">Urutkan produk</p>
+
+      <div class="grid grid-cols-1 gap-1">
+        <button class="sort-option text-left text-xs px-3 py-2 rounded-lg hover:bg-light-green" data-sort="default">Rekomendasi</button>
+        <button class="sort-option text-left text-xs px-3 py-2 rounded-lg hover:bg-light-green" data-sort="name">Nama A-Z</button>
+        <button class="sort-option text-left text-xs px-3 py-2 rounded-lg hover:bg-light-green" data-sort="low">Harga terendah</button>
+        <button class="sort-option text-left text-xs px-3 py-2 rounded-lg hover:bg-light-green" data-sort="high">Harga tertinggi</button>
+      </div>
+
+      <div class="flex items-center justify-between mt-3 pt-2 border-t border-gray-100">
+        <span id="sort-label" class="text-[11px] text-secondary-text">Urutan: Rekomendasi</span>
+        <button id="reset-filter" class="text-[11px] font-semibold text-dark-green" type="button">Reset filter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KATEGORI -->
+  <section>
+    <div class="flex items-center justify-between px-4 mb-3">
+      <h2 class="text-base font-semibold">Kategori</h2>
+
+      <button id="show-all-categories" class="flex items-center gap-1 text-dark-green text-[11px]" type="button">
+        <span>Lihat Semua</span>
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-5 gap-x-2 gap-y-3 px-4" id="main-categories">
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Semua">
+        <div class="w-14 h-14 rounded-full bg-white p-1 shadow-sm">
+          <div class="w-full h-full rounded-full bg-light-green flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl text-dark-green">apps</span>
+          </div>
+        </div>
+        <span class="text-[11px]">Semua</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Sayuran">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white shadow-sm" src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=240" alt="Sayuran">
+        <span class="text-[11px]">Sayuran</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Buah">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white shadow-sm" src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=240" alt="Buah">
+        <span class="text-[11px]">Buah</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Daging">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white shadow-sm" src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=240" alt="Daging">
+        <span class="text-[11px]">Daging</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Ikan">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white shadow-sm" src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=240" alt="Ikan">
+        <span class="text-[11px]">Ikan</span>
+      </button>
+    </div>
+
+    <div id="extra-categories" class="hidden grid grid-cols-5 gap-x-2 gap-y-3 px-4 pt-3">
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Bumbu">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=240" alt="Bumbu">
+        <span class="text-[11px]">Bumbu</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Sembako">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=240" alt="Sembako">
+        <span class="text-[11px]">Sembako</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Telur">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white" src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=240" alt="Telur">
+        <span class="text-[11px]">Telur</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Tahu & Tempe">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white" src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=240" alt="Tahu dan Tempe">
+        <span class="text-[11px]">Tahu & Tempe</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Susu">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white" src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=240" alt="Susu">
+        <span class="text-[11px]">Susu</span>
+      </button>
+
+      <button class="category-item flex flex-col items-center gap-1.5" data-category-filter="Makanan Olahan">
+        <img class="w-14 h-14 rounded-full object-cover border-4 border-white" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=240" alt="Makanan Olahan">
+        <span class="text-[11px]">Makanan Olahan</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TOKO TERDEKAT -->
+  <section>
+    <div class="px-4 mb-3 flex items-center justify-between">
+      <h2 class="text-base font-semibold">Toko Terdekat</h2>
+      <span class="text-[10px] text-secondary-text">Pilih pasar untuk detail</span>
+    </div>
+
+    <div class="flex gap-3.5 overflow-x-auto px-4 pb-1 no-scrollbar">
+
+      <article class="store-card w-[198px] shrink-0 bg-white rounded-xl p-2 shadow-sm" data-store-id="mencos">
+        <div class="relative h-24 rounded-lg overflow-hidden bg-light-green">
+          <img src="../assets/images/pasar-mencos.jpg" alt="Pasar Mencos" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=500'">
+          <button class="favorite-button absolute top-2 right-2 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-sm" type="button" aria-label="Simpan pasar">
+            <span class="material-symbols-outlined text-sm">favorite_border</span>
+          </button>
+        </div>
+        <div class="pt-2 px-1">
+          <h3 class="text-[12px] font-medium">Pasar Mencos (Karbela)</h3>
+          <p class="text-[11px] text-secondary-text mt-1">Jl. Karet Belakang Raya, Setiabudi</p>
+        </div>
+      </article>
+
+      <article class="store-card w-[198px] shrink-0 bg-white rounded-xl p-2 shadow-sm" data-store-id="rumput">
+        <div class="relative h-24 rounded-lg overflow-hidden bg-light-green">
+          <img src="../assets/images/pasar-rumput.jpg" alt="Pasar Rumput" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=500'">
+          <button class="favorite-button absolute top-2 right-2 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-sm" type="button" aria-label="Simpan pasar">
+            <span class="material-symbols-outlined text-sm">favorite_border</span>
+          </button>
+        </div>
+        <div class="pt-2 px-1">
+          <h3 class="text-[12px] font-medium">Pasar Rumput</h3>
+          <p class="text-[11px] text-secondary-text mt-1">Jl. Sultan Agung, Setiabudi</p>
+        </div>
+      </article>
+
+      <article class="store-card w-[198px] shrink-0 bg-white rounded-xl p-2 shadow-sm" data-store-id="menteng-pulo">
+        <div class="relative h-24 rounded-lg overflow-hidden bg-light-green">
+          <img src="../assets/images/pasar-menteng-pulo.jpg" alt="Pasar Menteng Pulo" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=500'">
+          <button class="favorite-button absolute top-2 right-2 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-sm" type="button" aria-label="Simpan pasar">
+            <span class="material-symbols-outlined text-sm">favorite_border</span>
+          </button>
+        </div>
+        <div class="pt-2 px-1">
+          <h3 class="text-[12px] font-medium">Pasar Menteng Pulo</h3>
+          <p class="text-[11px] text-secondary-text mt-1">Jl. Menteng Pulo, Setiabudi</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PRODUK -->
+  <section>
+    <div class="flex items-center justify-between px-4 mb-3">
+      <h2 id="produk-heading" class="text-base font-semibold">Produk Pilihan</h2>
+      <span id="product-total" class="text-[10px] text-secondary-text">10 produk</span>
+    </div>
+
+    <div id="product-grid" class="grid grid-cols-2 gap-3 px-4"></div>
+
+    <p id="empty-search" class="hidden text-center text-sm text-secondary-text py-8">
+      Produk tidak ditemukan.
+    </p>
+  </section>
+
+</main>
+
+<!-- NAVBAR -->
+<div id="navbar-container"></div>
+
+<!-- MODAL DETAIL PASAR -->
+<div id="detail-modal" class="hidden fixed inset-0 z-[70] modal-backdrop flex items-end justify-center px-3 pb-4" role="dialog" aria-modal="true">
+  <div class="modal-panel w-full max-w-[390px] bg-white rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-center justify-between mb-3">
+      <p id="modal-eyebrow" class="text-[11px] text-secondary-text">Informasi</p>
+      <button id="close-modal" class="w-8 h-8 rounded-full bg-light-green flex items-center justify-center" type="button" aria-label="Tutup">
+        <span class="material-symbols-outlined text-dark-green">close</span>
+      </button>
+    </div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const CART_KEY = 'hyperlocal_market_cart_v1';
+  const FAVORITE_STORE_KEY = 'hyperlocal_market_favorite_stores_v1';
+
+  // DATA PRODUK
+  const products = [
+    {
+      id:'tomat-merah',
+      name:'Tomat Merah',
+      category:'Sayuran',
+      seller:'Pasar Mencos',
+      price:10000,
+      unit:'kg',
+      stock:'15 kg',
+      badge:'Segar Hari Ini',
+      oldPrice:14000,
+      image:'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500&q=85',
+      description:'Tomat merah dengan tekstur segar. Cocok untuk tumisan, sambal, dan masakan sehari-hari.'
+    },
+    {
+      id:'bayam-segar',
+      name:'Bayam Segar',
+      category:'Sayuran',
+      seller:'Pasar Mencos',
+      price:5000,
+      unit:'ikat',
+      stock:'24 ikat',
+      badge:'Panen Pagi',
+      image:'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500&q=85',
+      description:'Bayam segar untuk sayur bening, tumisan, atau campuran sup.'
+    },
+    {
+      id:'wortel',
+      name:'Wortel',
+      category:'Sayuran',
+      seller:'Pasar Rumput',
+      price:12000,
+      unit:'kg',
+      stock:'18 kg',
+      badge:'Segar Hari Ini',
+      image:'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500&q=85',
+      description:'Wortel segar yang cocok untuk sup, tumisan, dan jus.'
+    },
+    {
+      id:'cabai-merah',
+      name:'Cabai Merah',
+      category:'Bumbu',
+      seller:'Pasar Rumput',
+      price:35000,
+      unit:'kg',
+      stock:'8 kg',
+      badge:'Baru Dipetik',
+      oldPrice:42000,
+      image:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=500&q=85',
+      description:'Cabai merah untuk sambal dan bumbu masakan.'
+    },
+    {
+      id:'kentang',
+      name:'Kentang',
+      category:'Sayuran',
+      seller:'Pasar Rumput',
+      price:16000,
+      unit:'kg',
+      stock:'20 kg',
+      badge:'Stok Tersedia',
+      image:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500&q=85',
+      description:'Kentang untuk perkedel, sup, kentang goreng, dan berbagai masakan.'
+    },
+    {
+      id:'pisang',
+      name:'Pisang',
+      category:'Buah',
+      seller:'Pasar Mencos',
+      price:18000,
+      unit:'sisir',
+      stock:'12 sisir',
+      badge:'Segar Hari Ini',
+      image:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500&q=85',
+      description:'Pisang untuk camilan atau pelengkap sarapan.'
+    },
+    {
+      id:'bawang-merah',
+      name:'Bawang Merah',
+      category:'Bumbu',
+      seller:'Pasar Mencos',
+      price:28000,
+      unit:'kg',
+      stock:'15 kg',
+      image:'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=500&q=85',
+      description:'Bawang merah untuk bumbu dasar berbagai masakan.'
+    },
+    {
+      id:'timun-segar',
+      name:'Timun Segar',
+      category:'Sayuran',
+      seller:'Pasar Rumput',
+      price:9000,
+      unit:'kg',
+      stock:'10 kg',
+      image:'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=500&q=85',
+      description:'Timun segar untuk lalapan, acar, dan minuman.'
+    },
+    {
+      id:'jeruk',
+      name:'Jeruk',
+      category:'Buah',
+      seller:'Pasar Mencos',
+      price:18000,
+      unit:'kg',
+      stock:'14 kg',
+      image:'https://images.unsplash.com/photo-1547514701-42782101795e?w=500&q=85',
+      description:'Jeruk untuk camilan dan jus segar.'
+    },
+    {
+      id:'brokoli',
+      name:'Brokoli',
+      category:'Sayuran',
+      seller:'Pasar Rumput',
+      price:22000,
+      unit:'kg',
+      stock:'7 kg',
+      image:'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=500&q=85',
+      description:'Brokoli untuk tumisan, sup, dan menu sehat.'
+    }
+  ];
+
+  // DATA PASAR
+  const stores = {
+    mencos: {
+      name:'Pasar Mencos (Pasar Karbela)',
+      address:'Jl. Karet Belakang Raya, Setiabudi, Jakarta Selatan',
+      hours:'Perkiraan buka pagi hingga sore',
+      info:'Pasar lingkungan yang menyediakan kebutuhan harian, sayuran, buah, dan bahan pangan.',
+      map:'Pasar Mencos Pasar Karbela Setiabudi Jakarta Selatan'
+    },
+    rumput: {
+      name:'Pasar Rumput',
+      address:'Jl. Sultan Agung, Setiabudi, Jakarta Selatan',
+      hours:'Perkiraan buka pagi hingga sore',
+      info:'Pasar tradisional dengan pilihan bahan pangan dan kebutuhan rumah tangga.',
+      map:'Pasar Rumput Jakarta Selatan'
+    },
+    'menteng-pulo': {
+      name:'Pasar Menteng Pulo',
+      address:'Jl. Menteng Pulo, Setiabudi, Jakarta Selatan',
+      hours:'Perkiraan buka pagi hingga sore',
+      info:'Pasar sekitar Menteng Pulo untuk belanja kebutuhan sehari-hari.',
+      map:'Pasar Menteng Pulo Jakarta Selatan'
+    }
+  };
+
+  const productGrid = document.getElementById('product-grid');
+  const searchInput = document.getElementById('dashboard-search');
+  const heading = document.getElementById('produk-heading');
+  const emptyMessage = document.getElementById('empty-search');
+  const totalLabel = document.getElementById('product-total');
+  const modal = document.getElementById('detail-modal');
+  const modalContent = document.getElementById('modal-content');
+
+  let activeCategory = 'Semua';
+  let activeSort = 'default';
+
+  function formatRupiah(value) {
+    return 'Rp' + Number(value).toLocaleString('id-ID');
+  }
+
+  // KERANJANG
+  function getCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const total = getCart().reduce((sum, item) => sum + Number(item.qty || 0), 0);
+    const badge = document.getElementById('cart-count');
+
+    if (!badge) return;
+
+    badge.textContent = total;
+    badge.classList.toggle('hidden', total === 0);
+  }
+
+  function addToCart(product, button) {
+    const cart = getCart();
+    const existing = cart.find(item => item.id === product.id);
+
+    if (existing) {
+      existing.qty = Number(existing.qty || 0) + 1;
+    } else {
+      cart.push({
+        id:product.id,
+        name:product.name,
+        seller:product.seller,
+        price:product.price,
+        unit:product.unit,
+        qty:1
+      });
+    }
+
+    saveCart(cart);
+
+    const original = button.innerHTML;
+
+    button.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span> Ditambahkan';
+    button.classList.remove('bg-light-green', 'text-dark-green');
+    button.classList.add('bg-dark-green', 'text-white');
+
+    setTimeout(() => {
+      button.innerHTML = original;
+      button.classList.remove('bg-dark-green', 'text-white');
+      button.classList.add('bg-light-green', 'text-dark-green');
+    }, 1000);
+  }
+
+  // TAMPILKAN PRODUK
+  function renderProducts() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    let filtered = products.filter(product => {
+      const matchQuery =
+        product.name.toLowerCase().includes(query) ||
+        product.seller.toLowerCase().includes(query);
+
+      const matchCategory =
+        activeCategory === 'Semua' ||
+        product.category === activeCategory;
+
+      return matchQuery && matchCategory;
+    });
+
+    if (activeSort === 'name') {
+      filtered.sort((a,b) => a.name.localeCompare(b.name, 'id'));
+    }
+
+    if (activeSort === 'low') {
+      filtered.sort((a,b) => a.price - b.price);
+    }
+
+    if (activeSort === 'high') {
+      filtered.sort((a,b) => b.price - a.price);
+    }
+
+    productGrid.innerHTML = '';
+
+    filtered.forEach(product => {
+      const card = document.createElement('article');
+
+      card.className = 'product-card bg-white rounded-xl p-2.5 shadow-sm';
+      card.dataset.productId = product.id;
+
+      card.innerHTML = `
+        <div class="relative h-24 rounded-lg overflow-hidden bg-light-green mb-2">
+          <img src="${product.image}" class="w-full h-full object-cover" alt="${product.name}">
+          ${product.badge ? `
+            <span class="absolute top-1.5 left-1.5 bg-white text-dark-green text-[10px] px-2 py-1 rounded-full">
+              ${product.badge}
+            </span>
+          ` : ''}
+        </div>
+
+        <h3 class="text-[13px] font-medium">${product.name}</h3>
+
+        <p class="text-[11px] text-secondary-text mt-0.5">
+          ${product.seller}
+        </p>
+
+        <p class="text-[11px] text-secondary-text">
+          Stok: ${product.stock}
+        </p>
+
+        <div class="pt-2">
+          <p class="text-sm font-bold text-dark-green">
+            ${formatRupiah(product.price)}/${product.unit}
+          </p>
+
+          ${product.oldPrice ? `
+            <p class="text-[11px] text-secondary-text line-through">
+              ${formatRupiah(product.oldPrice)}
+            </p>
+          ` : ''}
+        </div>
+
+        <button data-add-cart class="w-full mt-3 py-2 rounded-lg bg-light-green text-dark-green text-xs font-semibold" type="button">
+          <span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+          Tambah
+        </button>
+      `;
+
+      // KLIK KARTU PRODUK AKAN MEMBUKA HALAMAN DETAIL
+      card.addEventListener('click', function () {
+        openProductDetail(product);
+      });
+
+      // TOMBOL TAMBAH TIDAK MEMBUKA HALAMAN DETAIL
+      card.querySelector('[data-add-cart]').addEventListener('click', function (event) {
+        event.stopPropagation();
+        addToCart(product, this);
+      });
+
+      productGrid.appendChild(card);
+    });
+
+    heading.textContent = query
+      ? 'Hasil Pencarian'
+      : (activeCategory === 'Semua' ? 'Produk Pilihan' : 'Kategori: ' + activeCategory);
+
+    totalLabel.textContent = filtered.length + ' produk';
+
+    emptyMessage.classList.toggle('hidden', filtered.length !== 0);
+  }
+
+  // PINDAH KE HALAMAN DETAIL PRODUK
+  function openProductDetail(product) {
+    window.location.href = '../detail-produk.html?produk=' + encodeURIComponent(product.id);
+  }
+
+  // MODAL PASAR
+  function openModal(eyebrow, content) {
+    document.getElementById('modal-eyebrow').textContent = eyebrow;
+    modalContent.innerHTML = content;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function openStoreDetail(storeId) {
+    const store = stores[storeId];
+
+    if (!store) return;
+
+    openModal('DETAIL PASAR', `
+      <div class="w-full h-36 rounded-xl bg-light-green flex items-center justify-center mb-3">
+        <span class="material-symbols-outlined text-5xl text-dark-green">storefront</span>
+      </div>
+
+      <h2 class="text-lg font-semibold">${store.name}</h2>
+
+      <p class="text-xs text-secondary-text mt-2">${store.info}</p>
+
+      <div class="bg-light-green rounded-xl p-3 mt-3 space-y-3">
+        <div class="flex gap-2">
+          <span class="material-symbols-outlined text-dark-green text-lg">location_on</span>
+          <div>
+            <p class="text-[10px] text-secondary-text">Alamat</p>
+            <p class="text-xs font-medium">${store.address}</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <span class="material-symbols-outlined text-dark-green text-lg">schedule</span>
+          <div>
+            <p class="text-[10px] text-secondary-text">Jam operasional</p>
+            <p class="text-xs font-medium">${store.hours}</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.map)}" target="_blank" rel="noopener" class="block text-center w-full mt-3 py-3 rounded-xl border border-dark-green text-dark-green text-sm font-semibold">
+        <span class="material-symbols-outlined text-base align-middle">map</span>
+        Lihat Lokasi di Google Maps
+      </a>
+
+      <button id="open-store-products" class="w-full mt-2 py-3 rounded-xl bg-dark-green text-white text-sm font-semibold" type="button">
+        Lihat Produk dari Pasar Ini
+      </button>
+    `);
+
+    document.getElementById('open-store-products').addEventListener('click', () => {
+      const storeName = storeId === 'mencos'
+        ? 'Pasar Mencos'
+        : store.name;
+
+      searchInput.value = storeName;
+      activeCategory = 'Semua';
+
+      closeModal();
+      renderProducts();
+
+      document.getElementById('produk-heading').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+    });
+  }
+
+  // PENCARIAN
+  document.getElementById('search-form').addEventListener('submit', event => {
+    event.preventDefault();
+    renderProducts();
+
+    heading.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  });
+
+  searchInput.addEventListener('input', renderProducts);
+
+  // FILTER KATEGORI
+  document.querySelectorAll('[data-category-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.categoryFilter;
+      renderProducts();
+
+      heading.scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+    });
+  });
+
+  // KATEGORI TAMBAHAN
+  const extraCategories = document.getElementById('extra-categories');
+
+  document.getElementById('show-all-categories').addEventListener('click', function () {
+    const expanded = !extraCategories.classList.contains('hidden');
+
+    extraCategories.classList.toggle('hidden', expanded);
+
+    this.querySelector('span:first-child').textContent =
+      expanded ? 'Lihat Semua' : 'Tutup';
+
+    this.querySelector('.material-symbols-outlined').textContent =
+      expanded ? 'chevron_right' : 'expand_less';
+  });
+
+  // FILTER PENGURUTAN
+  const filterDropdown = document.getElementById('filter-dropdown');
+
+  document.getElementById('filter-button').addEventListener('click', () => {
+    filterDropdown.classList.toggle('hidden');
+  });
+
+  document.querySelectorAll('.sort-option').forEach(button => {
+    button.addEventListener('click', () => {
+      activeSort = button.dataset.sort;
+
+      const labels = {
+        default:'Rekomendasi',
+        name:'Nama A-Z',
+        low:'Harga terendah',
+        high:'Harga tertinggi'
+      };
+
+      document.getElementById('sort-label').textContent =
+        'Urutan: ' + labels[activeSort];
+
+      filterDropdown.classList.add('hidden');
+
+      renderProducts();
+    });
+  });
+
+  document.getElementById('reset-filter').addEventListener('click', () => {
+    activeSort = 'default';
+    activeCategory = 'Semua';
+    searchInput.value = '';
+
+    document.getElementById('sort-label').textContent =
+      'Urutan: Rekomendasi';
+
+    filterDropdown.classList.add('hidden');
+
+    renderProducts();
+  });
+
+  // FAVORIT PASAR
+  function getFavoriteStores() {
+    try {
+      return JSON.parse(localStorage.getItem(FAVORITE_STORE_KEY)) || [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function updateFavoriteButtons() {
+    const favorites = getFavoriteStores();
+
+    document.querySelectorAll('.store-card').forEach(card => {
+      const saved = favorites.includes(card.dataset.storeId);
+
+      const button = card.querySelector('.favorite-button');
+      const icon = button.querySelector('.material-symbols-outlined');
+
+      icon.textContent = saved ? 'favorite' : 'favorite_border';
+
+      icon.style.fontVariationSettings =
+        saved ? "'FILL' 1" : "'FILL' 0";
+
+      button.classList.toggle('text-red-500', saved);
+    });
+  }
+
+  document.querySelectorAll('.favorite-button').forEach(button => {
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+
+      const storeId = button.closest('.store-card').dataset.storeId;
+
+      let favorites = getFavoriteStores();
+
+      favorites = favorites.includes(storeId)
+        ? favorites.filter(id => id !== storeId)
+        : [...favorites, storeId];
+
+      localStorage.setItem(
+        FAVORITE_STORE_KEY,
+        JSON.stringify(favorites)
+      );
+
+      updateFavoriteButtons();
+    });
+  });
+
+  // KLIK PASAR
+  document.querySelectorAll('.store-card').forEach(card => {
+    card.addEventListener('click', () => {
+      openStoreDetail(card.dataset.storeId);
+    });
+  });
+
+  // UBAH LOKASI
+  document.getElementById('location-button').addEventListener('click', () => {
+    const location = prompt(
+      'Masukkan lokasi atau area pencarian:',
+      document.getElementById('location-text').textContent
+    );
+
+    if (location && location.trim()) {
+      document.getElementById('location-text').textContent = location.trim();
+    }
+  });
+
+  // NAVIGASI PROFIL
+  document.getElementById('profile-button').addEventListener('click', () => {
+    window.location.href = '../profil.html';
+  });
+
+  // TUTUP MODAL
+  document.getElementById('close-modal').addEventListener('click', closeModal);
+
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeModal();
+  });
+
+  // MUAT NAVBAR BERSAMA
+  fetch('navbar.html')
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('File navbar.html tidak ditemukan.');
+      }
+
+      return response.text();
+    })
+    .then(markup => {
+      const container = document.getElementById('navbar-container');
+
+      container.innerHTML = markup;
+
+      // Jalankan ulang script dari navbar
+      container.querySelectorAll('script').forEach(oldScript => {
+        const newScript = document.createElement('script');
+
+        if (oldScript.src) {
+          newScript.src = oldScript.src;
+        } else {
+          newScript.textContent = oldScript.textContent;
+        }
+
+        document.body.appendChild(newScript);
+        oldScript.remove();
+      });
+
+      updateCartCount();
+    })
+    .catch(error => {
+      console.error('Navbar gagal dimuat:', error);
+    });
+
+  // TAMPILKAN DATA AWAL
+  renderProducts();
+  updateFavoriteButtons();
+  updateCartCount();
+
+});
+</script>
+
+</body>
+</html>

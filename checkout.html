@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'dark-green-active': '#3B7043',
+            'light-green': '#E7EDE4',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'surface': '#FFFFFF',
+            'main-text': '#292929',
+            'secondary-text': '#757575'
+          },
+          fontFamily: {
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #FAF8F2;
+      color: #292929;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      line-height: 1 !important;
+      vertical-align: middle;
+    }
+
+    .order-modal {
+      background: rgba(0, 0, 0, .45);
+    }
+
+    input, textarea {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-cream-background text-main-text antialiased">
+
+<div class="relative mx-auto min-h-screen w-full max-w-[430px] overflow-x-hidden bg-cream-background pb-28 shadow-sm">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-dark-green px-4 py-4 shadow-sm">
+    <div class="flex items-center gap-3">
+      <button id="btn-back" type="button"
+        aria-label="Kembali ke keranjang"
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#3B7043] text-white">
+        <span class="material-symbols-outlined text-xl">chevron_left</span>
+      </button>
+
+      <div>
+        <h1 class="text-[16px] font-semibold text-white">Checkout</h1>
+        <p class="text-[10px] text-white/75">Periksa pesanan sebelum melanjutkan</p>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="mt-4 flex items-center justify-center gap-2 text-[10px] text-white">
+      <span class="flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">shopping_cart</span>
+        Keranjang
+      </span>
+
+      <span class="material-symbols-outlined text-[13px] opacity-60">chevron_right</span>
+
+      <span class="flex items-center gap-1 font-semibold text-yellow-accent">
+        <span class="material-symbols-outlined text-[14px]">local_shipping</span>
+        Checkout
+      </span>
+
+      <span class="material-symbols-outlined text-[13px] opacity-60">chevron_right</span>
+
+      <span class="flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">check_circle</span>
+        Selesai
+      </span>
+    </div>
+  </header>
+
+  <main class="flex flex-col gap-4 px-4 pb-5 pt-4">
+
+    <!-- ALAMAT -->
+    <section class="flex flex-col gap-2">
+      <h2 class="text-[14px] font-semibold">Alamat Pengiriman</h2>
+
+      <div class="flex items-start justify-between gap-3 rounded-2xl bg-white p-3.5 shadow-sm">
+        <div class="flex min-w-0 items-start gap-2.5">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-green text-dark-green">
+            <span class="material-symbols-outlined text-xl">location_on</span>
+          </div>
+
+          <div class="flex min-w-0 flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="addr-name" class="text-[12px] font-semibold">Siti Aminah</span>
+              <span class="text-[10px] text-secondary-text">•</span>
+              <span id="addr-phone" class="text-[10px] text-secondary-text">0812-3456-7890</span>
+            </div>
+
+            <p id="addr-detail" class="text-[10px] leading-relaxed text-secondary-text">
+              Jl. Melati No. 18, Kel. Sukamaju, Kec. Coblong, Bandung
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-edit-address" type="button"
+          class="shrink-0 rounded-full bg-light-green px-3 py-1.5 text-[10px] font-medium text-dark-green">
+          Ubah
+        </button>
+      </div>
+
+      <!-- FORM ALAMAT -->
+      <form id="address-editor" hidden
+        class="flex flex-col gap-3 rounded-2xl border border-light-green bg-white p-4 shadow-sm">
+
+        <div class="flex flex-col gap-1">
+          <label for="input-name" class="text-[11px] font-medium">Nama Penerima</label>
+          <input id="input-name" type="text" value="Siti Aminah"
+            class="rounded-lg border-light-green bg-cream-background text-[11px] focus:border-dark-green focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="input-phone" class="text-[11px] font-medium">Nomor Telepon</label>
+          <input id="input-phone" type="tel" value="0812-3456-7890"
+            class="rounded-lg border-light-green bg-cream-background text-[11px] focus:border-dark-green focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="input-addr" class="text-[11px] font-medium">Alamat Lengkap</label>
+          <textarea id="input-addr" rows="3"
+            class="rounded-lg border-light-green bg-cream-background text-[11px] focus:border-dark-green focus:ring-0">Jl. Melati No. 18, Kel. Sukamaju, Kec. Coblong, Bandung</textarea>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button id="btn-cancel-address" type="button"
+            class="rounded-full bg-cream-background px-4 py-2 text-[10px] font-medium">
+            Batal
+          </button>
+
+          <button type="submit"
+            class="rounded-full bg-dark-green px-4 py-2 text-[10px] font-medium text-white">
+            Simpan Alamat
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[14px] font-semibold">Produk yang Dipesan</h2>
+        <span id="item-count" class="text-[10px] text-secondary-text"></span>
+      </div>
+
+      <div id="checkout-groups" class="flex flex-col gap-3"></div>
+
+      <div id="empty-cart" hidden class="rounded-2xl bg-white p-6 text-center shadow-sm">
+        <span class="material-symbols-outlined text-4xl text-secondary-text">shopping_cart</span>
+        <p class="mt-2 text-[12px] font-medium">Keranjang kamu masih kosong</p>
+        <a href="buyer/dashboard.html" class="mt-3 inline-block text-[11px] font-semibold text-dark-green">
+          Mulai Belanja
+        </a>
+      </div>
+    </section>
+
+    <!-- METODE PENERIMAAN -->
+    <section class="flex flex-col gap-2.5">
+      <h2 class="text-[14px] font-semibold">Metode Penerimaan</h2>
+
+      <div class="flex flex-col gap-2.5">
+
+        <button type="button" data-method="pickup"
+          class="method-card flex w-full items-center justify-between gap-3 rounded-2xl border border-light-green bg-white p-3.5 text-left shadow-sm">
+
+          <div class="flex min-w-0 items-center gap-3">
+            <div class="icon-wrap flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-green text-dark-green">
+              <span class="material-symbols-outlined">storefront</span>
+            </div>
+
+            <div>
+              <p class="text-[12px] font-semibold">Ambil di Pasar</p>
+              <p class="text-[10px] text-secondary-text">Ambil langsung di lapak penjual.</p>
+            </div>
+          </div>
+
+          <span class="method-check material-symbols-outlined text-xl text-secondary-text">radio_button_unchecked</span>
+        </button>
+
+        <button type="button" data-method="delivery"
+          class="method-card flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-dark-green bg-white p-3.5 text-left shadow-sm">
+
+          <div class="flex min-w-0 items-center gap-3">
+            <div class="icon-wrap flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-dark-green text-white">
+              <span class="material-symbols-outlined">two_wheeler</span>
+            </div>
+
+            <div>
+              <p class="text-[12px] font-semibold">Diantar ke Alamat</p>
+              <p class="text-[10px] text-secondary-text">Pesanan dikirim ke alamat pembeli.</p>
+            </div>
+          </div>
+
+          <span class="method-check material-symbols-outlined text-xl text-dark-green">check_circle</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- PENGIRIMAN -->
+    <section id="delivery-info-section"
+      class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
+
+      <h2 class="text-[14px] font-semibold">Informasi Pengiriman</h2>
+
+      <div class="flex flex-col gap-2">
+
+        <button type="button" data-courier="Kurir Penjual" data-fee="8000"
+          class="courier-btn flex w-full items-center justify-between gap-2 rounded-xl border border-dark-green bg-light-green p-3 text-left">
+
+          <div>
+            <p class="text-[12px] font-semibold">Kurir Penjual</p>
+            <p class="text-[10px] text-secondary-text">Estimasi tiba 30-45 menit</p>
+          </div>
+
+          <span class="text-[12px] font-bold text-dark-green">Rp8.000</span>
+        </button>
+
+        <button type="button" data-courier="Kurir Lokal" data-fee="10000"
+          class="courier-btn flex w-full items-center justify-between gap-2 rounded-xl border border-light-green bg-cream-background p-3 text-left">
+
+          <div>
+            <p class="text-[12px] font-semibold">Kurir Lokal</p>
+            <p class="text-[10px] text-secondary-text">Estimasi tiba 20-35 menit</p>
+          </div>
+
+          <span class="text-[12px] font-bold">Rp10.000</span>
+        </button>
+
+      </div>
+
+      <div class="flex items-start gap-2 rounded-xl bg-cream-background p-3">
+        <span class="material-symbols-outlined text-base text-dark-green">info</span>
+        <p class="text-[10px] leading-relaxed text-secondary-text">
+          Biaya dan ketersediaan pengiriman dikonfirmasi oleh penjual setelah pesanan dibuat.
+        </p>
+      </div>
+    </section>
+
+    <!-- CATATAN -->
+    <section class="flex flex-col gap-2">
+      <label for="seller-note" class="text-[14px] font-semibold">Catatan untuk Penjual</label>
+      <textarea id="seller-note" rows="3"
+        placeholder="Contoh: Tolong pilih tomat yang matang dan segar."
+        class="w-full rounded-xl border border-light-green bg-white p-3 text-[11px] placeholder:text-secondary-text focus:border-dark-green focus:ring-0"></textarea>
+    </section>
+
+    <!-- PEMBAYARAN -->
+    <section class="flex flex-col gap-2.5">
+      <h2 class="text-[14px] font-semibold">Metode Pembayaran</h2>
+
+      <div class="flex flex-col gap-2.5">
+
+        <button type="button" data-payment="QRIS"
+          class="payment-card flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-dark-green bg-white p-3.5 text-left shadow-sm">
+
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-light-green text-dark-green">
+              <span class="material-symbols-outlined text-xl">qr_code_2</span>
+            </div>
+
+            <div>
+              <p class="text-[12px] font-semibold">QRIS</p>
+              <p class="text-[10px] text-secondary-text">Bayar melalui scan kode QRIS.</p>
+            </div>
+          </div>
+
+          <span class="payment-check material-symbols-outlined text-xl text-dark-green">check_circle</span>
+        </button>
+
+        <button type="button" data-payment="Tunai di Lapak"
+          class="payment-card flex w-full items-center justify-between gap-3 rounded-2xl border border-light-green bg-white p-3.5 text-left shadow-sm">
+
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-light-green text-dark-green">
+              <span class="material-symbols-outlined text-xl">payments</span>
+            </div>
+
+            <div>
+              <p class="text-[12px] font-semibold">Tunai di Lapak</p>
+              <p class="text-[10px] text-secondary-text">Bayar langsung kepada penjual.</p>
+            </div>
+          </div>
+
+          <span class="payment-check material-symbols-outlined text-xl text-secondary-text">radio_button_unchecked</span>
+        </button>
+
+      </div>
+
+      <div class="flex items-start gap-2 rounded-xl bg-light-green p-3">
+        <span class="material-symbols-outlined text-lg text-dark-green">info</span>
+        <p id="payment-info-text" class="text-[10px] leading-relaxed text-dark-green">
+          Pembayaran QRIS dilakukan setelah pesanan dikonfirmasi oleh penjual.
+        </p>
+      </div>
+    </section>
+
+    <!-- RINGKASAN -->
+    <section class="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
+      <h2 class="text-[14px] font-semibold">Ringkasan Pembayaran</h2>
+
+      <div class="flex justify-between gap-2">
+        <span class="text-[11px] text-secondary-text">Total Harga Produk</span>
+        <span id="pay-subtotal" class="text-[11px] font-medium">Rp0</span>
+      </div>
+
+      <div class="flex justify-between gap-2">
+        <span class="text-[11px] text-secondary-text">Biaya Pengiriman</span>
+        <span id="pay-shipping" class="text-[11px] font-medium">Rp8.000</span>
+      </div>
+
+      <div class="flex justify-between gap-2">
+        <span class="text-[11px] text-secondary-text">Metode Pembayaran</span>
+        <span id="pay-method" class="text-[11px] font-medium text-dark-green">QRIS</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 border-t border-light-green pt-3">
+        <span class="text-[13px] font-semibold">Total Pembayaran</span>
+        <span id="pay-total" class="text-[16px] font-bold text-dark-green">Rp0</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CHECKOUT -->
+  <footer class="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 items-center justify-between gap-3 border-t border-light-green bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(37,79,44,0.08)]">
+
+    <div class="shrink-0">
+      <span class="block text-[10px] text-secondary-text">Total Pembayaran</span>
+      <span id="footer-pay-total" class="text-[15px] font-bold text-dark-green">Rp0</span>
+    </div>
+
+    <button id="btn-place-order"
+      class="flex-1 rounded-full bg-dark-green px-4 py-3 text-[12px] font-semibold text-white transition active:scale-95">
+      Buat Pesanan
+    </button>
+  </footer>
+
+  <!-- MODAL BERHASIL -->
+  <div id="order-modal" hidden
+    class="order-modal fixed inset-0 z-[70] flex items-center justify-center px-5"
+    role="dialog" aria-modal="true">
+
+    <div class="flex w-full max-w-[340px] flex-col items-center gap-3 rounded-2xl bg-white p-6 text-center shadow-xl">
+
+      <div class="flex h-14 w-14 items-center justify-center rounded-full bg-light-green text-dark-green">
+        <span class="material-symbols-outlined text-3xl">check_circle</span>
+      </div>
+
+      <h2 class="text-[15px] font-semibold">Pesanan Berhasil Dibuat!</h2>
+
+      <p id="modal-desc" class="text-[11px] leading-relaxed text-secondary-text">
+        Pesananmu sedang diteruskan ke penjual untuk konfirmasi.
+      </p>
+
+      <button id="btn-close-modal"
+        class="mt-2 w-full rounded-full bg-dark-green px-5 py-3 text-[12px] font-semibold text-white">
+        Lihat Pesanan
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-banner" hidden
+    class="fixed bottom-24 left-1/2 z-[80] -translate-x-1/2 whitespace-nowrap rounded-full bg-main-text px-4 py-2.5 text-[11px] text-white shadow-lg">
+  </div>
+
+</div>
+
+<script>
+(function() {
+
+  const STORAGE_KEY = 'hyperlocal_market_cart_v1';
+  const ORDERS_KEY = 'hyperlocal_market_orders_v1';
+
+  // FOTO PRODUK CADANGAN BERDASARKAN NAMA
+  const productImages = {
+    'tomat merah': 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=300&h=300&fit=crop',
+    'bayam segar': 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=300&fit=crop',
+    'wortel': 'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=300&h=300&fit=crop',
+    'cabai merah': 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=300&h=300&fit=crop',
+    'kentang': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300&h=300&fit=crop',
+    'pisang': 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=300&fit=crop',
+    'bawang merah': 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=300&h=300&fit=crop',
+    'timun segar': 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=300&h=300&fit=crop',
+    'jeruk': 'https://images.unsplash.com/photo-1547514701-42782101795e?w=300&h=300&fit=crop',
+    'brokoli': 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=300&h=300&fit=crop'
+  };
+
+  const DEFAULT_ITEMS = [
+    {id:'tomat-merah',name:'Tomat Merah',seller:'Pasar Sayur Bu Rina',price:10000,unit:'kg',qty:2},
+    {id:'bayam-segar',name:'Bayam Segar',seller:'Pasar Sayur Bu Rina',price:5000,unit:'ikat',qty:3},
+    {id:'cabai-merah',name:'Cabai Merah',seller:'Pasar Sayur Bu Rina',price:35000,unit:'kg',qty:1},
+    {id:'wortel',name:'Wortel',seller:'Pasar Pak Budi',price:12000,unit:'kg',qty:1},
+    {id:'bawang-merah',name:'Bawang Merah',seller:'Pasar Pak Budi',price:15000,unit:'250g',qty:2}
+  ];
+
+  function loadCart() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      }
+    } catch(error) {
+      console.error('Gagal membaca keranjang:', error);
+    }
+
+    return DEFAULT_ITEMS.map(item => ({...item}));
+  }
+
+  function formatRupiah(number) {
+    return 'Rp' + Number(number).toLocaleString('id-ID');
+  }
+
+  function getProductImage(item) {
+    if (item.image && item.image.trim() !== '') {
+      return item.image;
+    }
+
+    const name = String(item.name || '').toLowerCase().trim();
+
+    if (productImages[name]) {
+      return productImages[name];
+    }
+
+    return 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&h=300&fit=crop';
+  }
+
+  let items = loadCart();
+  let subtotal = 0;
+  let grouped = {};
+
+  // TAMPILKAN PRODUK
+  const groupsContainer = document.getElementById('checkout-groups');
+
+  function renderProducts() {
+    groupsContainer.innerHTML = '';
+    grouped = {};
+    subtotal = 0;
+
+    if (items.length === 0) {
+      document.getElementById('empty-cart').hidden = false;
+      document.getElementById('item-count').textContent = '0 produk';
+      document.getElementById('btn-place-order').disabled = true;
+      document.getElementById('btn-place-order').classList.add('opacity-50');
+      updateTotals();
+      return;
+    }
+
+    document.getElementById('empty-cart').hidden = true;
+    document.getElementById('btn-place-order').disabled = false;
+    document.getElementById('btn-place-order').classList.remove('opacity-50');
+
+    let totalQty = 0;
+
+    items.forEach(item => {
+      const qty = Number(item.qty) || 0;
+      const price = Number(item.price) || 0;
+
+      totalQty += qty;
+      subtotal += price * qty;
+
+      const seller = item.seller || 'Penjual';
+
+      if (!grouped[seller]) {
+        grouped[seller] = [];
+      }
+
+      grouped[seller].push(item);
+    });
+
+    document.getElementById('item-count').textContent = totalQty + ' item';
+
+    Object.keys(grouped).forEach(seller => {
+      const card = document.createElement('div');
+      card.className = 'flex flex-col gap-3 rounded-2xl bg-white p-3.5 shadow-sm';
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center gap-2 border-b border-light-green pb-2';
+
+      header.innerHTML = `
+        <span class="material-symbols-outlined text-base text-dark-green">storefront</span>
+        <h3 class="text-[12px] font-semibold"></h3>
+      `;
+
+      header.querySelector('h3').textContent = seller;
+      card.appendChild(header);
+
+      grouped[seller].forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3';
+
+        const imageWrap = document.createElement('div');
+        imageWrap.className = 'h-[68px] w-[68px] shrink-0 overflow-hidden rounded-xl bg-light-green';
+
+        const image = document.createElement('img');
+        image.src = getProductImage(item);
+        image.alt = item.name;
+        image.className = 'h-full w-full object-cover';
+        image.loading = 'lazy';
+
+        image.onerror = function() {
+          this.onerror = null;
+          this.src = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&h=300&fit=crop';
+        };
+
+        imageWrap.appendChild(image);
+
+        const info = document.createElement('div');
+        info.className = 'flex min-w-0 flex-1 flex-col gap-1';
+
+        const name = document.createElement('p');
+        name.className = 'truncate text-[12px] font-semibold';
+        name.textContent = item.name;
+
+        const detail = document.createElement('p');
+        detail.className = 'text-[10px] text-secondary-text';
+        detail.textContent = item.qty + ' ' + item.unit + ' × ' + formatRupiah(item.price);
+
+        const price = document.createElement('p');
+        price.className = 'text-[11px] font-semibold text-dark-green';
+        price.textContent = formatRupiah(item.price * item.qty);
+
+        info.appendChild(name);
+        info.appendChild(detail);
+        info.appendChild(price);
+
+        row.appendChild(imageWrap);
+        row.appendChild(info);
+
+        card.appendChild(row);
+      });
+
+      groupsContainer.appendChild(card);
+    });
+
+    updateTotals();
+  }
+
+  // METODE PENERIMAAN
+  let selectedMethod = 'delivery';
+  let selectedFee = 8000;
+  let selectedCourier = 'Kurir Penjual';
+
+  const deliveryInfoSection = document.getElementById('delivery-info-section');
+
+  function updateTotals() {
+    const shipping = selectedMethod === 'pickup' ? 0 : selectedFee;
+    const total = subtotal + shipping;
+
+    document.getElementById('pay-subtotal').textContent = formatRupiah(subtotal);
+    document.getElementById('pay-shipping').textContent = formatRupiah(shipping);
+    document.getElementById('pay-total').textContent = formatRupiah(total);
+    document.getElementById('footer-pay-total').textContent = formatRupiah(total);
+  }
+
+  const methodCards = document.querySelectorAll('.method-card');
+
+  methodCards.forEach(card => {
+    card.addEventListener('click', function() {
+      selectedMethod = card.dataset.method;
+
+      methodCards.forEach(button => {
+        const active = button === card;
+
+        button.className = active
+          ? 'method-card flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-dark-green bg-white p-3.5 text-left shadow-sm'
+          : 'method-card flex w-full items-center justify-between gap-3 rounded-2xl border border-light-green bg-white p-3.5 text-left shadow-sm';
+
+        const iconWrap = button.querySelector('.icon-wrap');
+        const check = button.querySelector('.method-check');
+
+        iconWrap.className = active
+          ? 'icon-wrap flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-dark-green text-white'
+          : 'icon-wrap flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-light-green text-dark-green';
+
+        check.textContent = active ? 'check_circle' : 'radio_button_unchecked';
+        check.className = active
+          ? 'method-check material-symbols-outlined text-xl text-dark-green'
+          : 'method-check material-symbols-outlined text-xl text-secondary-text';
+      });
+
+      deliveryInfoSection.hidden = selectedMethod === 'pickup';
+
+      if (selectedMethod === 'pickup') {
+        selectedCourier = '';
+      } else {
+        selectedCourier = document.querySelector('.courier-btn.border-dark-green').dataset.courier;
+      }
+
+      updateTotals();
+    });
+  });
+
+  // PILIH KURIR
+  document.querySelectorAll('.courier-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      selectedFee = Number(btn.dataset.fee);
+      selectedCourier = btn.dataset.courier;
+
+      document.querySelectorAll('.courier-btn').forEach(button => {
+        const active = button === btn;
+
+        button.className = active
+          ? 'courier-btn flex w-full items-center justify-between gap-2 rounded-xl border border-dark-green bg-light-green p-3 text-left'
+          : 'courier-btn flex w-full items-center justify-between gap-2 rounded-xl border border-light-green bg-cream-background p-3 text-left';
+      });
+
+      updateTotals();
+    });
+  });
+
+  // METODE PEMBAYARAN
+  let selectedPayment = 'QRIS';
+
+  const paymentInfoText = document.getElementById('payment-info-text');
+
+  document.querySelectorAll('.payment-card').forEach(card => {
+    card.addEventListener('click', function() {
+      selectedPayment = card.dataset.payment;
+
+      document.querySelectorAll('.payment-card').forEach(button => {
+        const active = button === card;
+
+        button.className = active
+          ? 'payment-card flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-dark-green bg-white p-3.5 text-left shadow-sm'
+          : 'payment-card flex w-full items-center justify-between gap-3 rounded-2xl border border-light-green bg-white p-3.5 text-left shadow-sm';
+
+        const check = button.querySelector('.payment-check');
+
+        check.textContent = active ? 'check_circle' : 'radio_button_unchecked';
+
+        check.className = active
+          ? 'payment-check material-symbols-outlined text-xl text-dark-green'
+          : 'payment-check material-symbols-outlined text-xl text-secondary-text';
+      });
+
+      document.getElementById('pay-method').textContent = selectedPayment;
+
+      paymentInfoText.textContent = selectedPayment === 'QRIS'
+        ? 'Pembayaran QRIS dilakukan setelah pesanan dikonfirmasi oleh penjual.'
+        : 'Siapkan uang tunai dan lakukan pembayaran langsung kepada penjual di lapak.';
+    });
+  });
+
+  // EDIT ALAMAT
+  const addrEditor = document.getElementById('address-editor');
+
+  document.getElementById('btn-edit-address').addEventListener('click', function() {
+    addrEditor.hidden = !addrEditor.hidden;
+  });
+
+  document.getElementById('btn-cancel-address').addEventListener('click', function() {
+    addrEditor.hidden = true;
+  });
+
+  addrEditor.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('input-name').value.trim();
+    const phone = document.getElementById('input-phone').value.trim();
+    const address = document.getElementById('input-addr').value.trim();
+
+    if (!name || !phone || !address) {
+      alert('Lengkapi semua informasi alamat terlebih dahulu.');
+      return;
+    }
+
+    document.getElementById('addr-name').textContent = name;
+    document.getElementById('addr-phone').textContent = phone;
+    document.getElementById('addr-detail').textContent = address;
+
+    addrEditor.hidden = true;
+  });
+
+  // NOMOR PESANAN
+  function getNextOrderId() {
+    let existingOrders = [];
+
+    try {
+      existingOrders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+    } catch(error) {}
+
+    return 'HLM' + String(existingOrders.length + 5).padStart(3, '0');
+  }
+
+  // SIMPAN PESANAN
+  function saveOrder() {
+    const orderId = getNextOrderId();
+    const shipping = selectedMethod === 'pickup' ? 0 : selectedFee;
+    const total = subtotal + shipping;
+
+    const order = {
+      id: orderId,
+      date: new Date().toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }),
+      seller: Object.keys(grouped).join(', '),
+      status: 'Menunggu',
+      products: items.map(item => ({
+        id: item.id,
+        name: item.name,
+        seller: item.seller,
+        price: Number(item.price),
+        unit: item.unit,
+        qty: Number(item.qty),
+        image: getProductImage(item)
+      })),
+      method: selectedMethod,
+      courier: selectedCourier,
+      shippingFee: shipping,
+      payment: selectedPayment,
+      address: {
+        name: document.getElementById('addr-name').textContent,
+        phone: document.getElementById('addr-phone').textContent,
+        detail: document.getElementById('addr-detail').textContent
+      },
+      note: document.getElementById('seller-note').value.trim(),
+      productTotal: subtotal,
+      total: total
+    };
+
+    let existingOrders = [];
+
+    try {
+      existingOrders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+    } catch(error) {}
+
+    existingOrders.unshift(order);
+
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(existingOrders));
+    localStorage.setItem('hyperlocal_selected_order', orderId);
+    localStorage.setItem('hyperlocal_last_order', JSON.stringify(order));
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    return order;
+  }
+
+  // TOAST
+  let toastTimer;
+
+  function showToast(message) {
+    const toast = document.getElementById('toast-banner');
+
+    toast.textContent = message;
+    toast.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function() {
+      toast.hidden = true;
+    }, 2500);
+  }
+
+  // BUAT PESANAN
+  const orderModal = document.getElementById('order-modal');
+
+  document.getElementById('btn-place-order').addEventListener('click', function() {
+    if (items.length === 0) {
+      showToast('Keranjang kamu masih kosong.');
+      return;
+    }
+
+    if (selectedMethod === 'delivery') {
+      const address = document.getElementById('addr-detail').textContent.trim();
+
+      if (!address) {
+        showToast('Masukkan alamat pengiriman terlebih dahulu.');
+        return;
+      }
+    }
+
+    try {
+      const order = saveOrder();
+
+      document.getElementById('modal-desc').textContent =
+        'Pesanan ' + order.id + ' berhasil dibuat. Pesananmu sedang menunggu konfirmasi dari penjual.';
+
+      orderModal.hidden = false;
+
+    } catch(error) {
+      console.error(error);
+      showToast('Pesanan gagal disimpan. Silakan coba kembali.');
+    }
+  });
+
+  document.getElementById('btn-close-modal').addEventListener('click', function() {
+    orderModal.hidden = true;
+    window.location.href = 'pesanan.html';
+  });
+
+  // KEMBALI KE KERANJANG
+  document.getElementById('btn-back').addEventListener('click', function() {
+    window.location.href = 'keranjang.html';
+  });
+
+  // MULAI HALAMAN
+  renderProducts();
+  updateTotals();
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Seller | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'dark-green-active': '#3B7043',
+            'light-green': '#E7EDE4',
+            'cream-background': '#FAF8F2',
+            'yellow-accent': '#F2A93B',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'danger': '#C53030'
+          },
+          fontFamily: {
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: #E7EDE4;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #292929;
+      overflow-x: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+    }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      font-feature-settings: 'liga';
+    }
+
+    #seller-navbar a {
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #seller-navbar a.active .nav-icon-container {
+      background-color: #254F2C;
+      color: #FFFFFF;
+    }
+
+    #seller-navbar a.active .nav-label {
+      color: #254F2C;
+      font-weight: 600;
+    }
+
+    #seller-navbar a:not(.active) .nav-icon-container {
+      background-color: transparent;
+      color: #757575;
+    }
+
+    #seller-navbar a:not(.active) .nav-label {
+      color: #757575;
+    }
+
+    .product-image {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* AREA APLIKASI TENGAH */
+    .page-wrapper {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      background: #FAF8F2;
+      padding-bottom: 112px;
+      overflow-x: hidden;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="text-main-text antialiased">
+
+<div class="page-wrapper">
+
+  <!-- DAFTAR PESANAN -->
+  <div id="view-orders-list">
+
+    <header class="bg-dark-green text-white px-4 pt-5 pb-6 rounded-b-2xl shadow-sm">
+      <div class="flex items-start justify-between">
+        <div>
+          <h1 class="text-[22px] font-bold">Pesanan</h1>
+          <p class="text-[11px] opacity-90 mt-1">Kelola pesanan dari pelanggan Anda</p>
+        </div>
+
+        <button id="btn-notif" type="button"
+          class="relative w-10 h-10 rounded-full bg-dark-green-active flex items-center justify-center">
+          <span class="material-symbols-outlined">notifications</span>
+          <span id="notif-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-yellow-accent"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- RINGKASAN -->
+    <section class="px-4 pt-4 flex flex-col gap-2">
+
+      <div class="bg-white rounded-xl px-4 py-3 flex justify-between items-center shadow-sm">
+        <span class="text-sm text-secondary-text">Pesanan Baru</span>
+        <span id="summary-baru" class="font-bold text-dark-green">0</span>
+      </div>
+
+      <div class="bg-white rounded-xl px-4 py-3 flex justify-between items-center shadow-sm">
+        <span class="text-sm text-secondary-text">Sedang Diproses</span>
+        <span id="summary-diproses" class="font-bold">0</span>
+      </div>
+
+      <div class="bg-white rounded-xl px-4 py-3 flex justify-between items-center shadow-sm">
+        <span class="text-sm text-secondary-text">Selesai</span>
+        <span id="summary-selesai" class="font-bold">0</span>
+      </div>
+
+    </section>
+
+    <!-- FILTER -->
+    <section class="px-4 pt-4">
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+
+        <button data-status="all"
+          class="status-tab shrink-0 px-4 py-2 rounded-full bg-dark-green text-white text-xs">
+          Semua
+        </button>
+
+        <button data-status="menunggu"
+          class="status-tab shrink-0 px-4 py-2 rounded-full bg-white text-xs">
+          Menunggu
+        </button>
+
+        <button data-status="diproses"
+          class="status-tab shrink-0 px-4 py-2 rounded-full bg-white text-xs">
+          Diproses
+        </button>
+
+        <button data-status="siap_diambil"
+          class="status-tab shrink-0 px-4 py-2 rounded-full bg-white text-xs">
+          Siap Diambil
+        </button>
+
+        <button data-status="selesai"
+          class="status-tab shrink-0 px-4 py-2 rounded-full bg-white text-xs">
+          Selesai
+        </button>
+
+        <button data-status="dibatalkan"
+          class="status-tab shrink-0 px-4 py-2 rounded-full bg-white text-xs">
+          Dibatalkan
+        </button>
+
+      </div>
+    </section>
+
+    <!-- KARTU PESANAN -->
+    <main class="px-4 pt-2 flex flex-col gap-3">
+      <div id="orders-container" class="flex flex-col gap-3"></div>
+
+      <section id="orders-empty" hidden
+        class="bg-white rounded-xl p-8 flex flex-col items-center text-center gap-2">
+
+        <span class="material-symbols-outlined text-4xl text-secondary-text">receipt_long</span>
+        <h2 class="font-semibold">Belum ada pesanan</h2>
+        <p class="text-xs text-secondary-text">Tidak ada pesanan dengan status ini.</p>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- DETAIL PESANAN -->
+  <div id="view-order-detail" hidden>
+
+    <header class="bg-dark-green text-white px-4 pt-5 pb-6 rounded-b-2xl shadow-sm">
+      <div class="flex items-center justify-between gap-3">
+
+        <div class="flex items-center gap-3">
+          <button id="btn-back-detail"
+            class="w-9 h-9 rounded-full bg-dark-green-active flex items-center justify-center">
+
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+
+          <div>
+            <h1 class="text-xl font-bold">Detail Pesanan</h1>
+            <p id="detail-header-id" class="text-xs opacity-90"></p>
+          </div>
+        </div>
+
+        <span id="detail-header-badge"
+          class="text-xs bg-yellow-accent text-dark-green px-3 py-1 rounded-full font-medium">
+        </span>
+
+      </div>
+    </header>
+
+    <main id="detail-content" class="px-4 pt-4 flex flex-col gap-3.5"></main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-banner" hidden
+    class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-main-text text-white text-xs px-4 py-3 rounded-full shadow-lg z-50 whitespace-nowrap">
+  </div>
+
+  <!-- NAVBAR -->
+  <div id="seller-navbar"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 z-40">
+
+    <nav class="w-full bg-white rounded-full px-3 py-2 shadow-[0_8px_24px_rgba(37,79,44,0.14)] border border-light-green grid grid-cols-4 items-center">
+
+      <a href="./dashboard.html" data-navbar="beranda"
+        class="flex flex-col items-center justify-center gap-0.5 py-0.5">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">home</span>
+        </span>
+        <span class="nav-label text-[11px]">Beranda</span>
+      </a>
+
+      <a href="./pesanan.html" data-navbar="pesanan"
+        class="active flex flex-col items-center justify-center gap-0.5 py-0.5"
+        aria-current="page">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl"
+            style="font-variation-settings:'FILL' 1">assignment</span>
+        </span>
+        <span class="nav-label text-[11px]">Pesanan</span>
+      </a>
+
+      <a href="./produk.html" data-navbar="produk"
+        class="flex flex-col items-center justify-center gap-0.5 py-0.5">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">inventory_2</span>
+        </span>
+        <span class="nav-label text-[11px]">Produk</span>
+      </a>
+
+      <a href="./profil.html" data-navbar="profil"
+        class="flex flex-col items-center justify-center gap-0.5 py-0.5">
+        <span class="nav-icon-container w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-xl">person</span>
+        </span>
+        <span class="nav-label text-[11px]">Profil</span>
+      </a>
+
+    </nav>
+  </div>
+
+</div>
+
+<script>
+(function () {
+
+  const STORAGE_KEY = 'hyperlocal_seller_orders_v1';
+  const COURIER_STORAGE_KEY = 'hyperlocal_seller_courier_orders_v1';
+
+  const PRODUCT_IMAGES = {
+    'Tomat Merah':
+      'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=700&auto=format&fit=crop&q=80',
+
+    'Bayam Segar':
+      'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=700&auto=format&fit=crop&q=80',
+
+    'Wortel':
+      'https://images.unsplash.com/photo-1445282768818-728615cc910a?w=700&auto=format&fit=crop&q=80',
+
+    'Cabai Merah':
+      'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=700&auto=format&fit=crop&q=80',
+
+    'Kentang':
+      'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=700&auto=format&fit=crop&q=80',
+
+    'Bawang Merah':
+      'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=700&auto=format&fit=crop&q=80'
+  };
+
+  const DEFAULT_IMAGE =
+    'https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&auto=format&fit=crop&q=80';
+
+  function getProductImage(productName) {
+    return PRODUCT_IMAGES[productName] || DEFAULT_IMAGE;
+  }
+
+  const DEFAULT_ORDERS = [
+    {
+      id: 'HLM011',
+      dateTime: '12 Des 2026, 13:15',
+      customerName: 'Nadia Putri',
+      customerPhone: '0812-8834-2190',
+      status: 'menunggu',
+      paymentMethod: 'QRIS',
+      deliveryMethod: 'pengiriman',
+      address: 'Jl. Tebet Barat Dalam IX No. 14, Jakarta Selatan',
+      note: 'Pilih tomat yang masih segar dan tidak terlalu matang ya Pak.',
+      items: [
+        {
+          name: 'Tomat Merah',
+          qtyLabel: '2 Kg',
+          unitPrice: 10000,
+          subtotal: 20000
+        },
+        {
+          name: 'Bayam Segar',
+          qtyLabel: '2 Ikat',
+          unitPrice: 5000,
+          subtotal: 10000
+        }
+      ],
+      subtotal: 30000,
+      shippingFee: 5000,
+      total: 35000
+    },
+    {
+      id: 'HLM010',
+      dateTime: '12 Des 2026, 11:40',
+      customerName: 'Rizky Pratama',
+      customerPhone: '0856-7712-9043',
+      status: 'diproses',
+      paymentMethod: 'Transfer Bank (BCA)',
+      deliveryMethod: 'ambil_sendiri',
+      address: '',
+      note: 'Diambil sekitar pukul 15.00 WIB.',
+      items: [
+        {
+          name: 'Bayam Segar',
+          qtyLabel: '3 Ikat',
+          unitPrice: 5000,
+          subtotal: 15000
+        },
+        {
+          name: 'Wortel',
+          qtyLabel: '1 Kg',
+          unitPrice: 12000,
+          subtotal: 12000
+        }
+      ],
+      subtotal: 27000,
+      shippingFee: 0,
+      total: 27000
+    },
+    {
+      id: 'HLM012',
+      dateTime: '12 Des 2026, 10:25',
+      customerName: 'Dewi Lestari',
+      customerPhone: '0813-4421-6780',
+      status: 'siap_diambil',
+      paymentMethod: 'Bayar di Tempat (COD)',
+      deliveryMethod: 'ambil_sendiri',
+      address: '',
+      note: 'Tolong dipisah plastik untuk cabai dan bawang.',
+      items: [
+        {
+          name: 'Cabai Merah',
+          qtyLabel: '1 Kg',
+          unitPrice: 35000,
+          subtotal: 35000
+        },
+        {
+          name: 'Kentang',
+          qtyLabel: '1 Kg',
+          unitPrice: 16000,
+          subtotal: 16000
+        },
+        {
+          name: 'Bawang Merah',
+          qtyLabel: '250 g',
+          unitPrice: 13000,
+          subtotal: 13000
+        }
+      ],
+      subtotal: 64000,
+      shippingFee: 0,
+      total: 64000
+    },
+    {
+      id: 'HLM009',
+      dateTime: '11 Des 2026, 16:05',
+      customerName: 'Siti Aminah',
+      customerPhone: '0821-9033-1182',
+      status: 'selesai',
+      paymentMethod: 'QRIS',
+      deliveryMethod: 'pengiriman',
+      address: 'Komplek Menteng Dalam Blok C No. 5, Jakarta Selatan',
+      note: '',
+      items: [
+        {
+          name: 'Wortel',
+          qtyLabel: '1 Kg',
+          unitPrice: 12000,
+          subtotal: 12000
+        }
+      ],
+      subtotal: 12000,
+      shippingFee: 5000,
+      total: 17000
+    },
+    {
+      id: 'HLM008',
+      dateTime: '11 Des 2026, 09:50',
+      customerName: 'Budi Santoso',
+      customerPhone: '0878-5510-2241',
+      status: 'dibatalkan',
+      paymentMethod: 'QRIS',
+      deliveryMethod: 'pengiriman',
+      address: 'Jl. Saharjo No. 88, Tebet, Jakarta Selatan',
+      note: 'Pelanggan salah memilih jumlah pesanan.',
+      items: [
+        {
+          name: 'Bawang Merah',
+          qtyLabel: '500 g',
+          unitPrice: 15000,
+          subtotal: 30000
+        }
+      ],
+      subtotal: 30000,
+      shippingFee: 5000,
+      total: 35000
+    }
+  ];
+
+  const STATUS_META = {
+    menunggu: {
+      label: 'Menunggu',
+      badge: 'bg-yellow-accent text-dark-green'
+    },
+    diproses: {
+      label: 'Diproses',
+      badge: 'bg-light-green text-dark-green'
+    },
+    siap_diambil: {
+      label: 'Siap Diambil',
+      badge: 'bg-dark-green-active text-white'
+    },
+    selesai: {
+      label: 'Selesai',
+      badge: 'bg-dark-green text-white'
+    },
+    dibatalkan: {
+      label: 'Dibatalkan',
+      badge: 'bg-cream-background text-danger'
+    }
+  };
+
+  function readStorage(key, fallback) {
+    try {
+      const data = localStorage.getItem(key);
+      return data ? JSON.parse(data) : fallback;
+    } catch (error) {
+      console.error(error);
+      return fallback;
+    }
+  }
+
+  function loadOrders() {
+    const saved = readStorage(STORAGE_KEY, null);
+
+    if (Array.isArray(saved) && saved.length) {
+      return saved;
+    }
+
+    return JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+  }
+
+  let orders = loadOrders();
+  let activeFilter = 'all';
+  let toastTimer;
+
+  const viewList = document.getElementById('view-orders-list');
+  const viewDetail = document.getElementById('view-order-detail');
+  const ordersContainer = document.getElementById('orders-container');
+  const ordersEmpty = document.getElementById('orders-empty');
+  const detailContent = document.getElementById('detail-content');
+
+  function rupiah(number) {
+    return 'Rp' + Number(number || 0).toLocaleString('id-ID');
+  }
+
+  function saveOrders() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toast-banner');
+
+    toast.textContent = message;
+    toast.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function () {
+      toast.hidden = true;
+    }, 2200);
+  }
+
+  function updateSummary() {
+    const baru = orders.filter(o => o.status === 'menunggu').length;
+
+    const diproses = orders.filter(o =>
+      o.status === 'diproses' || o.status === 'siap_diambil'
+    ).length;
+
+    const selesai = orders.filter(o => o.status === 'selesai').length;
+
+    document.getElementById('summary-baru').textContent = baru;
+    document.getElementById('summary-diproses').textContent = diproses;
+    document.getElementById('summary-selesai').textContent = selesai;
+
+    document.getElementById('notif-dot').hidden = baru === 0;
+  }
+
+  // KARTU PESANAN
+  function renderOrderCard(order) {
+    const meta = STATUS_META[order.status] || STATUS_META.menunggu;
+    const first = order.items && order.items[0];
+    const second = order.items && order.items[1];
+
+    let productName = first ? first.name : 'Produk';
+
+    if (second) {
+      productName += ', ' + second.name;
+    }
+
+    const quantity = order.items.length > 2
+      ? '+' + (order.items.length - 2) + ' produk lainnya'
+      : (first ? first.qtyLabel : '');
+
+    const image = first
+      ? getProductImage(first.name)
+      : DEFAULT_IMAGE;
+
+    return `
+      <article data-id="${order.id}"
+        class="order-card cursor-pointer bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3 active:scale-[0.99]">
+
+        <div class="flex justify-between items-center gap-2 border-b border-light-green pb-2">
+          <div class="min-w-0">
+            <p class="text-xs text-dark-green font-semibold">#${order.id}</p>
+            <p class="text-[10px] text-secondary-text">${order.dateTime}</p>
+          </div>
+
+          <span class="${meta.badge} text-[10px] px-3 py-1 rounded-full shrink-0">
+            ${meta.label}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-16 h-16 rounded-lg overflow-hidden bg-cream-background shrink-0">
+            <img
+              src="${image}"
+              alt="${first ? first.name : 'Produk'}"
+              class="product-image"
+              onerror="this.onerror=null;this.src='${DEFAULT_IMAGE}'">
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <p class="text-xs text-secondary-text truncate">${order.customerName}</p>
+            <h2 class="text-sm font-semibold truncate">${productName}</h2>
+            <p class="text-[11px] text-secondary-text">${quantity}</p>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center border-t border-light-green pt-3">
+          <div>
+            <p class="text-[10px] text-secondary-text">Total Pembayaran</p>
+            <p class="text-sm font-bold text-dark-green">${rupiah(order.total)}</p>
+          </div>
+
+          <span class="bg-dark-green text-white text-xs px-4 py-2 rounded-full">
+            Lihat Detail
+          </span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderOrders() {
+    updateSummary();
+
+    const filtered = orders.filter(order =>
+      activeFilter === 'all' || order.status === activeFilter
+    );
+
+    ordersContainer.innerHTML = filtered.map(renderOrderCard).join('');
+    ordersEmpty.hidden = filtered.length !== 0;
+
+    document.querySelectorAll('.order-card').forEach(card => {
+      card.addEventListener('click', function () {
+        openDetail(card.dataset.id);
+      });
+    });
+  }
+
+  // TOMBOL AKSI
+  function renderActions(order) {
+
+    if (order.status === 'menunggu') {
+      return `
+        <section class="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3">
+          <h2 class="font-semibold text-base">Tindakan Penjual</h2>
+
+          <p class="text-xs text-secondary-text">
+            Periksa ketersediaan stok sebelum menerima pesanan.
+          </p>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button data-action="reject"
+              class="action-btn border border-danger text-danger rounded-full py-3 text-xs font-semibold">
+              Tolak Pesanan
+            </button>
+
+            <button data-action="accept"
+              class="action-btn bg-dark-green text-white rounded-full py-3 text-xs font-semibold">
+              Terima Pesanan
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    if (order.status === 'diproses') {
+      const info = order.deliveryMethod === 'pengiriman'
+        ? 'Setelah selesai dikemas, pesanan siap diserahkan kepada kurir.'
+        : 'Setelah selesai dikemas, pelanggan dapat mengambil pesanan di toko.';
+
+      return `
+        <section class="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3">
+          <h2 class="font-semibold text-base">Tindakan Penjual</h2>
+
+          <div class="bg-light-green rounded-lg p-3">
+            <p class="text-xs text-dark-green">${info}</p>
+          </div>
+
+          <button data-action="ready"
+            class="action-btn bg-dark-green text-white rounded-full py-3 text-xs font-semibold">
+            Pesanan Siap
+          </button>
+        </section>
+      `;
+    }
+
+    if (order.status === 'siap_diambil') {
+
+      if (order.deliveryMethod === 'ambil_sendiri') {
+        return `
+          <section class="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3">
+            <h2 class="font-semibold text-base">Tindakan Penjual</h2>
+
+            <div class="bg-light-green rounded-lg p-3">
+              <p class="text-xs text-dark-green">
+                Pelanggan dapat mengambil pesanan. Konfirmasi setelah pesanan diserahkan.
+              </p>
+            </div>
+
+            <button data-action="complete"
+              class="action-btn bg-dark-green text-white rounded-full py-3 text-xs font-semibold">
+              Konfirmasi Pesanan Diambil
+            </button>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3">
+          <h2 class="font-semibold text-base">Status Pengiriman</h2>
+
+          <div class="bg-light-green rounded-lg p-3">
+            <p class="text-xs text-dark-green">
+              Pesanan siap diserahkan kepada kurir.
+            </p>
+          </div>
+
+          <button data-action="complete"
+            class="action-btn bg-dark-green text-white rounded-full py-3 text-xs font-semibold">
+            Konfirmasi Diserahkan ke Kurir
+          </button>
+        </section>
+      `;
+    }
+
+    if (order.status === 'selesai') {
+      return `
+        <section class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
+          <span class="material-symbols-outlined text-3xl text-dark-green">check_circle</span>
+          <div>
+            <h2 class="font-semibold text-sm">Pesanan Selesai</h2>
+            <p class="text-xs text-secondary-text">Pesanan telah diterima pelanggan.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    return `
+      <section class="bg-white rounded-xl p-4 shadow-sm flex items-center gap-3">
+        <span class="material-symbols-outlined text-3xl text-danger">cancel</span>
+        <div>
+          <h2 class="font-semibold text-sm">Pesanan Dibatalkan</h2>
+          <p class="text-xs text-secondary-text">Pesanan ini tidak dilanjutkan.</p>
+        </div>
+      </section>
+    `;
+  }
+
+  // TOMBOL KELOLA KURIR
+  function renderCourierManagement(order) {
+    if (order.deliveryMethod !== 'pengiriman') {
+      return '';
+    }
+
+    return `
+      <section class="bg-white rounded-xl p-4 shadow-sm border border-light-green">
+
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-light-green text-dark-green flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl">local_shipping</span>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <h2 class="font-semibold text-sm">Pengelolaan Kurir</h2>
+            <p class="text-xs text-secondary-text mt-1">
+              Atur kurir dan pantau proses pengiriman pesanan.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-3 rounded-xl bg-light-green p-3">
+          <p class="text-xs text-secondary-text">Pesanan yang dikelola</p>
+          <p class="text-sm font-semibold text-dark-green mt-1">#${order.id}</p>
+        </div>
+
+        <button type="button" data-action="manage-courier"
+          class="mt-3 w-full bg-dark-green hover:bg-dark-green-active text-white rounded-full py-3 text-xs font-semibold flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined">two_wheeler</span>
+          Kelola Pengiriman
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+
+      </section>
+    `;
+  }
+
+  // DETAIL PESANAN
+  function renderDetail(order) {
+    const meta = STATUS_META[order.status] || STATUS_META.menunggu;
+
+    document.getElementById('detail-header-id').textContent =
+      '#' + order.id + ' • ' + order.dateTime;
+
+    const badge = document.getElementById('detail-header-badge');
+    badge.className = meta.badge + ' text-xs px-3 py-1 rounded-full shrink-0';
+    badge.textContent = meta.label;
+
+    const itemsHTML = order.items.map(item => {
+      const image = getProductImage(item.name);
+
+      return `
+        <div class="flex justify-between items-center gap-3 py-3 border-b border-light-green last:border-0">
+
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-14 h-14 rounded-lg overflow-hidden bg-cream-background shrink-0">
+              <img
+                src="${image}"
+                alt="${item.name}"
+                class="product-image"
+                onerror="this.onerror=null;this.src='${DEFAULT_IMAGE}'">
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-sm font-semibold truncate">${item.name}</p>
+              <p class="text-xs text-secondary-text">
+                ${item.qtyLabel} × ${rupiah(item.unitPrice)}
+              </p>
+            </div>
+          </div>
+
+          <span class="text-sm font-semibold shrink-0">
+            ${rupiah(item.subtotal)}
+          </span>
+
+        </div>
+      `;
+    }).join('');
+
+    const isDelivery = order.deliveryMethod === 'pengiriman';
+
+    const deliveryLabel = isDelivery
+      ? 'Pengiriman Kurir'
+      : 'Ambil Sendiri di Toko';
+
+    const addressHTML = isDelivery && order.address
+      ? `
+        <div class="border-t border-light-green pt-3">
+          <p class="text-xs text-secondary-text mb-1">Alamat Pengiriman</p>
+          <p class="text-xs">${order.address}</p>
+        </div>
+      `
+      : '';
+
+    const noteHTML = order.note
+      ? `
+        <div class="border-t border-light-green pt-3">
+          <p class="text-xs text-secondary-text mb-1">Catatan Pelanggan</p>
+          <p class="text-xs">${order.note}</p>
+        </div>
+      `
+      : '';
+
+    detailContent.innerHTML = `
+
+      <!-- INFORMASI PELANGGAN -->
+      <section class="bg-white rounded-xl p-4 shadow-sm flex flex-col gap-3">
+
+        <h2 class="font-semibold text-base">Informasi Pelanggan</h2>
+
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-green text-dark-green flex items-center justify-center">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold">${order.customerName}</p>
+            <p class="text-xs text-secondary-text">${order.customerPhone}</p>
+          </div>
+        </div>
+
+        <span class="bg-light-green text-dark-green text-[10px] px-3 py-1 rounded-full self-start">
+          ${deliveryLabel}
+        </span>
+
+        ${addressHTML}
+        ${noteHTML}
+
+      </section>
+
+      <!-- DAFTAR PRODUK -->
+      <section class="bg-white rounded-xl p-4 shadow-sm">
+
+        <h2 class="font-semibold text-base mb-2">Daftar Produk</h2>
+
+        ${itemsHTML}
+
+        <div class="border-t border-light-green pt-3 mt-2">
+
+          <div class="flex justify-between text-xs mb-2">
+            <span class="text-secondary-text">Subtotal Produk</span>
+            <span>${rupiah(order.subtotal || order.total)}</span>
+          </div>
+
+          <div class="flex justify-between text-xs mb-2">
+            <span class="text-secondary-text">Biaya Pengiriman</span>
+            <span>${order.shippingFee ? rupiah(order.shippingFee) : 'Gratis'}</span>
+          </div>
+
+          <div class="flex justify-between text-xs mb-3">
+            <span class="text-secondary-text">Metode Pembayaran</span>
+            <span>${order.paymentMethod}</span>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <span class="font-semibold text-sm">Total Pembayaran</span>
+            <span class="font-bold text-dark-green">${rupiah(order.total)}</span>
+          </div>
+
+        </div>
+      </section>
+
+      ${renderCourierManagement(order)}
+
+      ${renderActions(order)}
+    `;
+
+    detailContent.querySelectorAll('[data-action]').forEach(button => {
+      button.addEventListener('click', function () {
+        const action = button.dataset.action;
+
+        if (action === 'manage-courier') {
+          openCourierPage(order);
+          return;
+        }
+
+        handleAction(order.id, action);
+      });
+    });
+  }
+
+  // SIMPAN DATA DAN BUKA HALAMAN KURIR
+  function openCourierPage(order) {
+    if (order.deliveryMethod !== 'pengiriman') {
+      showToast('Pesanan ini menggunakan metode ambil sendiri.');
+      return;
+    }
+
+    try {
+      let courierOrders = readStorage(COURIER_STORAGE_KEY, []);
+
+      if (!Array.isArray(courierOrders)) {
+        courierOrders = [];
+      }
+
+      const courierOrder = {
+        ...order,
+        orderId: order.id,
+        customer: order.customerName,
+        phone: order.customerPhone,
+        deliveryAddress: order.address,
+        items: order.items.map(item => ({ ...item }))
+      };
+
+      const existingIndex = courierOrders.findIndex(item =>
+        (item.id || item.orderId) === order.id
+      );
+
+      if (existingIndex >= 0) {
+        courierOrders[existingIndex] = courierOrder;
+      } else {
+        courierOrders.push(courierOrder);
+      }
+
+      localStorage.setItem(
+        COURIER_STORAGE_KEY,
+        JSON.stringify(courierOrders)
+      );
+
+      saveOrders();
+
+      window.location.href =
+        './pengelolaan-kurir.html?order=' + encodeURIComponent(order.id);
+
+    } catch (error) {
+      console.error('Gagal membuka pengelolaan kurir:', error);
+      showToast('Gagal menyimpan data pengiriman.');
+    }
+  }
+
+  function openDetail(id) {
+    const order = orders.find(o => o.id === id);
+    if (!order) return;
+
+    renderDetail(order);
+
+    viewList.hidden = true;
+    viewDetail.hidden = false;
+
+    window.scrollTo(0, 0);
+  }
+
+  function closeDetail() {
+    viewDetail.hidden = true;
+    viewList.hidden = false;
+
+    renderOrders();
+    window.scrollTo(0, 0);
+  }
+
+  // PERUBAHAN STATUS PESANAN
+  function handleAction(id, action) {
+    const order = orders.find(o => o.id === id);
+    if (!order) return;
+
+    if (action === 'accept') {
+      order.status = 'diproses';
+      showToast('Pesanan diterima dan sedang diproses');
+    }
+
+    if (action === 'reject') {
+      order.status = 'dibatalkan';
+      showToast('Pesanan berhasil ditolak');
+    }
+
+    if (action === 'ready') {
+      order.status = 'siap_diambil';
+      showToast('Pesanan sudah siap');
+    }
+
+    if (action === 'complete') {
+      order.status = 'selesai';
+      showToast('Pesanan berhasil diselesaikan');
+    }
+
+    saveOrders();
+    renderDetail(order);
+    updateSummary();
+  }
+
+  // FILTER STATUS
+  document.querySelectorAll('.status-tab').forEach(button => {
+    button.addEventListener('click', function () {
+      activeFilter = button.dataset.status;
+
+      document.querySelectorAll('.status-tab').forEach(tab => {
+        tab.className =
+          'status-tab shrink-0 px-4 py-2 rounded-full text-xs ' +
+          (tab === button
+            ? 'bg-dark-green text-white'
+            : 'bg-white text-main-text');
+      });
+
+      renderOrders();
+    });
+  });
+
+  // KEMBALI DARI DETAIL
+  document.getElementById('btn-back-detail').addEventListener('click', closeDetail);
+
+  // NOTIFIKASI
+  document.getElementById('btn-notif').addEventListener('click', function () {
+    const count = orders.filter(o => o.status === 'menunggu').length;
+
+    showToast(
+      count > 0
+        ? count + ' pesanan baru menunggu konfirmasi'
+        : 'Semua pesanan sudah ditangani'
+    );
+  });
+
+  // NAVBAR
+  document.querySelectorAll('#seller-navbar [data-navbar]').forEach(link => {
+    link.classList.remove('active');
+    link.removeAttribute('aria-current');
+  });
+
+  const activeLink = document.querySelector(
+    '#seller-navbar [data-navbar="pesanan"]'
+  );
+
+  if (activeLink) {
+    activeLink.classList.add('active');
+    activeLink.setAttribute('aria-current', 'page');
+  }
+
+  // TAMPILKAN PESANAN
+  renderOrders();
+
+})();
+</script>
+
+</body>
+</html>

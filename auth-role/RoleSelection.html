@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Peran | HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'on-dark-green': '#FFFFFF',
+            'dark-green-active': '#3B7043',
+            'cream-background': '#FAF8F2',
+            'surface': '#FFFFFF',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'light-green': '#E7EDE4',
+            'yellow-accent': '#F2A93B'
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '14px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px'
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            title: ['Poppins', 'sans-serif'],
+            body: ['Poppins', 'sans-serif']
+          },
+          fontSize: {
+            'heading-lg': ['22px', {
+              lineHeight: '28px',
+              letterSpacing: '-0.25px',
+              fontWeight: '700'
+            }],
+            'section-title': ['16px', {
+              lineHeight: '22px',
+              fontWeight: '600'
+            }],
+            'body-md': ['13px', {
+              lineHeight: '18px'
+            }],
+            'body-sm': ['11px', {
+              lineHeight: '16px'
+            }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=block"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #FAF8F2;
+    }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      display: inline-block;
+      line-height: 1;
+      white-space: nowrap;
+      direction: ltr;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .role-card {
+      border: 2px solid transparent;
+      transition: background-color .2s, border-color .2s, transform .15s;
+    }
+
+    .role-card.selected {
+      background: #E7EDE4;
+      border-color: #FAF8F2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+    }
+
+    .role-card:active {
+      transform: scale(.99);
+    }
+
+    .role-card.selected .role-icon {
+      background: #254F2C;
+      color: white;
+    }
+
+    .role-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #E7EDE4;
+      color: #254F2C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .2s;
+    }
+
+    .continue-button {
+      transition: .2s;
+    }
+
+    .continue-button:active {
+      transform: scale(.97);
+    }
+
+    .continue-button:disabled {
+      opacity: .7;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #292929;
+      color: white;
+      font-size: 12px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, .18);
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="text-main-text antialiased">
+
+  <div class="min-h-screen min-h-[100dvh] w-full max-w-[390px] mx-auto bg-cream-background flex flex-col overflow-hidden">
+
+    <!-- HEADER LOGO -->
+    <header class="pt-10 pb-8 px-4 flex flex-col items-center justify-center text-center gap-3">
+
+      <div class="w-24 h-24 flex items-center justify-center">
+
+        <img
+          src="../assets/images/logo.png"
+          alt="Logo HyperLocal Market"
+          class="w-full h-full object-contain"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+        >
+
+        <div
+          id="logo-fallback"
+          class="hidden w-24 h-24 rounded-xl bg-dark-green text-white items-center justify-center"
+        >
+          <span class="material-symbols-outlined text-5xl">
+            shopping_cart
+          </span>
+        </div>
+
+      </div>
+
+      <span class="font-heading text-base font-semibold text-dark-green">
+        HyperLocal Market
+      </span>
+
+    </header>
+
+
+    <!-- ROLE SELECTION PANEL -->
+    <main class="flex-1 bg-dark-green text-white rounded-t-[24px] px-5 pt-8 pb-8 flex flex-col justify-between gap-7 shadow-[0_-6px_24px_rgba(37,79,44,0.12)]">
+
+      <div class="flex flex-col gap-6">
+
+        <!-- TITLE -->
+        <div class="flex flex-col gap-2">
+
+          <h1 class="font-heading text-heading-lg">
+            Selamat Datang!
+          </h1>
+
+          <p class="font-body text-body-md text-light-green">
+            Kamu ingin menggunakan HyperLocal Market sebagai siapa?
+          </p>
+
+        </div>
+
+
+        <!-- PILIHAN ROLE -->
+        <div
+          id="role-group"
+          role="radiogroup"
+          aria-label="Pilih peran pengguna"
+          class="flex flex-col gap-3"
+        >
+
+          <!-- PEMBELI -->
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-role="pembeli"
+            class="role-card w-full text-left bg-white text-main-text rounded-lg p-4 shadow-sm flex items-center gap-4"
+          >
+
+            <div class="role-icon shrink-0">
+              <span class="material-symbols-outlined text-2xl">
+                shopping_bag
+              </span>
+            </div>
+
+            <div class="flex-1 flex flex-col gap-1">
+
+              <h2 class="font-heading text-section-title">
+                Pembeli
+              </h2>
+
+              <p class="font-body text-body-sm text-secondary-text">
+                Temukan dan beli produk segar dari pedagang pasar lokal.
+              </p>
+
+            </div>
+
+            <span class="selection-check material-symbols-outlined text-dark-green opacity-0">
+              check_circle
+            </span>
+
+          </button>
+
+
+          <!-- PENJUAL -->
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-role="penjual"
+            class="role-card w-full text-left bg-white text-main-text rounded-lg p-4 shadow-sm flex items-center gap-4"
+          >
+
+            <div class="role-icon shrink-0">
+              <span class="material-symbols-outlined text-2xl">
+                storefront
+              </span>
+            </div>
+
+            <div class="flex-1 flex flex-col gap-1">
+
+              <h2 class="font-heading text-section-title">
+                Penjual
+              </h2>
+
+              <p class="font-body text-body-sm text-secondary-text">
+                Jual produk dan kelola toko kamu secara praktis.
+              </p>
+
+            </div>
+
+            <span class="selection-check material-symbols-outlined text-dark-green opacity-0">
+              check_circle
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- BUTTON LANJUTKAN -->
+      <div class="flex flex-col gap-3 pt-2">
+
+        <button
+          id="btn-continue"
+          type="button"
+          class="continue-button w-full bg-cream-background text-dark-green font-title text-section-title py-3.5 px-6 rounded-full shadow-lg flex items-center justify-center gap-2"
+        >
+
+          <span id="continue-text">Lanjutkan</span>
+
+          <span class="material-symbols-outlined text-xl">
+            arrow_forward
+          </span>
+
+        </button>
+
+        <p
+          id="role-hint"
+          class="font-body text-body-sm text-light-green text-center"
+        >
+          Pilih salah satu peran untuk melanjutkan
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast-banner"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <script>
+    (function () {
+
+      // ==================================
+      // KONFIGURASI
+      // ==================================
+
+      const ROLE_KEY = 'hyperlocal_selected_role';
+
+      const LOGIN_URL = '../auth-login/Login.html';
+
+      let selectedRole = '';
+
+      let toastTimer = null;
+
+
+      // ==================================
+      // ELEMENT HTML
+      // ==================================
+
+      const roleCards = document.querySelectorAll('.role-card');
+
+      const btnContinue = document.getElementById('btn-continue');
+
+      const continueText = document.getElementById('continue-text');
+
+      const roleHint = document.getElementById('role-hint');
+
+      const toastBanner = document.getElementById('toast-banner');
+
+
+      // ==================================
+      // NOTIFIKASI
+      // ==================================
+
+      function showToast(message) {
+
+        toastBanner.textContent = message;
+
+        toastBanner.classList.add('show');
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function () {
+
+          toastBanner.classList.remove('show');
+
+        }, 2500);
+
+      }
+
+
+      // ==================================
+      // PILIH ROLE
+      // ==================================
+
+      function selectRole(role) {
+
+        selectedRole = role;
+
+        try {
+
+          localStorage.setItem(ROLE_KEY, role);
+
+        } catch (error) {
+
+          showToast('Browser tidak mengizinkan penyimpanan pilihan.');
+
+        }
+
+
+        roleCards.forEach(function (card) {
+
+          const isSelected =
+            card.getAttribute('data-role') === role;
+
+          card.setAttribute(
+            'aria-checked',
+            isSelected ? 'true' : 'false'
+          );
+
+          card.classList.toggle('selected', isSelected);
+
+          const checkIcon = card.querySelector('.selection-check');
+
+          checkIcon.style.opacity = isSelected ? '1' : '0';
+
+        });
+
+
+        if (role === 'pembeli') {
+
+          roleHint.textContent = 'Kamu memilih masuk sebagai Pembeli.';
+
+        } else {
+
+          roleHint.textContent = 'Kamu memilih masuk sebagai Penjual.';
+
+        }
+
+      }
+
+
+      // ==================================
+      // EVENT PILIHAN ROLE
+      // ==================================
+
+      roleCards.forEach(function (card) {
+
+        card.addEventListener('click', function () {
+
+          const role = card.getAttribute('data-role');
+
+          selectRole(role);
+
+        });
+
+        card.addEventListener('keydown', function (event) {
+
+          if (event.key === 'Enter' || event.key === ' ') {
+
+            event.preventDefault();
+
+            selectRole(card.getAttribute('data-role'));
+
+          }
+
+        });
+
+      });
+
+
+      // ==================================
+      // TOMBOL LANJUTKAN KE LOGIN
+      // ==================================
+
+      btnContinue.addEventListener('click', function () {
+
+        if (!selectedRole) {
+
+          showToast('Pilih Pembeli atau Penjual terlebih dahulu.');
+
+          return;
+
+        }
+
+        try {
+
+          localStorage.setItem(ROLE_KEY, selectedRole);
+
+        } catch (error) {
+
+          showToast('Gagal menyimpan pilihan role.');
+
+          return;
+
+        }
+
+        btnContinue.disabled = true;
+
+        continueText.textContent = 'Memproses...';
+
+        const destination =
+          LOGIN_URL + '?role=' + encodeURIComponent(selectedRole);
+
+        window.location.href = destination;
+
+      });
+
+
+      // ==================================
+      // PULIHKAN PILIHAN SEBELUMNYA
+      // ==================================
+
+      try {
+
+        const savedRole = localStorage.getItem(ROLE_KEY);
+
+        if (savedRole === 'pembeli' || savedRole === 'penjual') {
+
+          selectRole(savedRole);
+
+        }
+
+      } catch (error) {
+
+        // Halaman tetap berjalan tanpa localStorage.
+
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

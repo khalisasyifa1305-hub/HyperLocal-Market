@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Akun — HyperLocal Market</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'dark-green': '#254F2C',
+            'on-dark-green': '#FFFFFF',
+            'dark-green-active': '#3B7043',
+            'cream-background': '#FAF8F2',
+            'on-cream-background': '#292929',
+            'yellow-accent': '#F2A93B',
+            'on-yellow-accent': '#254F2C',
+            'surface': '#FFFFFF',
+            'on-surface': '#292929',
+            'main-text': '#292929',
+            'secondary-text': '#757575',
+            'light-green': '#E7EDE4',
+            'on-light-green': '#254F2C',
+            'danger': '#C53030',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '14px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '20px',
+            'section': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'heading': ['"Poppins"', 'sans-serif'],
+            'title': ['"Poppins"', 'sans-serif'],
+            'price': ['"Poppins"', 'sans-serif'],
+            'product': ['"Poppins"', 'sans-serif'],
+            'body': ['"Poppins"', 'sans-serif'],
+            'label': ['"Poppins"', 'sans-serif'],
+            'badge': ['"Poppins"', 'sans-serif'],
+          },
+          fontSize: {
+            'heading-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'section-title': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'price': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'product-name': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+            'nav-label': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+            'badge-sm': ['10px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '220ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="bg-dark-green text-main-text font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-dark-green flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="bg-dark-green text-on-dark-green pt-5 px-gutter-lg pb-10 flex flex-col gap-4">
+
+      <div class="flex items-center justify-between gap-3">
+
+        <a
+          id="btn-back"
+          href="../auth-login/Login.html"
+          aria-label="Kembali ke halaman Login"
+          class="w-9 h-9 text-on-dark-green flex items-center justify-start shrink-0 transition-transform duration-state-change active:scale-95">
+
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">
+            chevron_left
+          </span>
+
+        </a>
+
+        <a
+          id="link-login"
+          href="../auth-login/Login.html"
+          class="font-title text-body-md text-on-dark-green hover:underline px-2 py-1">
+
+          Login
+
+        </a>
+
+      </div>
+
+      <div class="flex flex-col items-center justify-center text-center py-2">
+
+        <h1 class="font-heading text-heading-lg text-on-dark-green tracking-tight">
+          Buat Akun
+        </h1>
+
+      </div>
+
+    </header>
+
+    <!-- FORM REGISTER -->
+    <main class="flex-1 bg-surface rounded-t-xl -mt-4 px-gutter-lg pt-6 pb-8 flex flex-col justify-between gap-5 shadow-[0_-6px_24px_rgba(37,79,44,0.12)]">
+
+      <form id="signup-form" novalidate class="flex flex-col gap-3.5">
+
+        <!-- NAMA LENGKAP -->
+        <div class="flex flex-col gap-1.5">
+
+          <label for="reg-name" class="font-title text-body-sm text-main-text px-1">
+            Nama Lengkap
+          </label>
+
+          <input
+            id="reg-name"
+            type="text"
+            required
+            placeholder="Masukkan nama lengkap"
+            autocomplete="name"
+            class="w-full rounded-full border border-light-green bg-surface px-4 py-3 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="flex flex-col gap-1.5">
+
+          <label for="reg-email" class="font-title text-body-sm text-main-text px-1">
+            Email
+          </label>
+
+          <input
+            id="reg-email"
+            type="email"
+            required
+            placeholder="contoh@email.com"
+            autocomplete="email"
+            class="w-full rounded-full border border-light-green bg-surface px-4 py-3 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+
+        </div>
+
+        <!-- NOMOR TELEPON -->
+        <div class="flex flex-col gap-1.5">
+
+          <label for="reg-phone" class="font-title text-body-sm text-main-text px-1">
+            Nomor Telepon
+          </label>
+
+          <input
+            id="reg-phone"
+            type="tel"
+            required
+            placeholder="0812-xxxx-xxxx"
+            autocomplete="tel"
+            class="w-full rounded-full border border-light-green bg-surface px-4 py-3 font-body text-body-md text-main-text placeholder:text-secondary-text tabular-nums focus:border-dark-green focus:ring-0">
+
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="flex flex-col gap-1.5">
+
+          <label for="reg-password" class="font-title text-body-sm text-main-text px-1">
+            Password
+          </label>
+
+          <div class="relative flex items-center">
+
+            <input
+              id="reg-password"
+              type="password"
+              required
+              placeholder="Minimal 6 karakter"
+              autocomplete="new-password"
+              class="w-full rounded-full border border-light-green bg-surface pl-4 pr-11 py-3 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+
+            <button
+              type="button"
+              data-target="reg-password"
+              aria-label="Tampilkan password"
+              class="toggle-pass-btn absolute right-3 w-8 h-8 rounded-full text-secondary-text flex items-center justify-center">
+
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">
+                visibility_off
+              </span>
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- KONFIRMASI PASSWORD -->
+        <div class="flex flex-col gap-1.5">
+
+          <label for="reg-confirm-password" class="font-title text-body-sm text-main-text px-1">
+            Konfirmasi Password
+          </label>
+
+          <div class="relative flex items-center">
+
+            <input
+              id="reg-confirm-password"
+              type="password"
+              required
+              placeholder="Ulangi password"
+              autocomplete="new-password"
+              class="w-full rounded-full border border-light-green bg-surface pl-4 pr-11 py-3 font-body text-body-md text-main-text placeholder:text-secondary-text focus:border-dark-green focus:ring-0">
+
+            <button
+              type="button"
+              data-target="reg-confirm-password"
+              aria-label="Tampilkan konfirmasi password"
+              class="toggle-pass-btn absolute right-3 w-8 h-8 rounded-full text-secondary-text flex items-center justify-center">
+
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">
+                visibility_off
+              </span>
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- PERSETUJUAN -->
+        <label class="flex items-start gap-2.5 px-1 pt-0.5 cursor-pointer">
+
+          <input
+            id="signup-agree"
+            type="checkbox"
+            checked
+            class="mt-0.5 rounded border-light-green text-dark-green focus:ring-0">
+
+          <span class="font-body text-body-sm text-secondary-text text-pretty">
+
+            Saya telah membaca dan menyetujui
+            <span class="text-dark-green font-label">
+              Syarat & Ketentuan
+            </span>
+            dan
+            <span class="text-dark-green font-label">
+              Kebijakan Privasi
+            </span>.
+
+          </span>
+
+        </label>
+
+        <!-- BUTTON DAFTAR -->
+        <button
+          id="btn-register"
+          type="submit"
+          class="w-full bg-dark-green text-on-dark-green rounded-full py-3.5 px-6 font-title text-section-title shadow-sm flex items-center justify-center transition-transform duration-state-change active:scale-95">
+
+          <span id="register-button-text">
+            Daftar
+          </span>
+
+        </button>
+
+        <!-- GOOGLE SIGN UP -->
+        <div class="flex flex-col items-center gap-3 pt-1">
+
+          <span class="font-body text-body-sm text-secondary-text">
+            Atau daftar dengan
+          </span>
+
+          <button
+            id="btn-google-signup"
+            type="button"
+            aria-label="Continue with Google"
+            class="w-12 h-12 rounded-full bg-surface border border-light-green shadow-[0_2px_10px_rgba(37,79,44,0.08)] flex items-center justify-center transition-transform duration-state-change active:scale-95">
+
+            <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+
+              <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"></path>
+
+              <path fill="#34A853" d="M3.6 7.4l3.2 2.4C7.7 7.6 9.7 6 12 6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 8.3 2.5 5.1 4.6 3.6 7.4z"></path>
+
+              <path fill="#FBBC05" d="M12 21.5c2.5 0 4.6-.8 6.1-2.3l-2.9-2.4c-.8.6-1.9 1-3.2 1-2.5 0-4.6-1.7-5.3-4l-3.2 2.5c1.5 3.1 4.8 5.2 8.5 5.2z"></path>
+
+              <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.4-2.3 3.1l2.9 2.4c1.7-1.6 3-4 3-7.8z"></path>
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </form>
+
+      <!-- LOGIN FOOTER -->
+      <p class="text-center font-body text-body-sm text-secondary-text">
+
+        Sudah punya akun?
+
+        <a
+          id="footer-login"
+          href="../auth-login/Login.html"
+          class="font-title text-dark-green">
+
+          Login
+
+        </a>
+
+      </p>
+
+    </main>
+
+    <!-- TOAST -->
+    <div
+      id="toast-banner"
+      hidden
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-main-text text-surface font-body text-body-sm px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap">
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+
+      const ROLE_KEY = 'hyperlocal_selected_role';
+      const USERS_KEY = 'hyperlocal_users_v1';
+
+      const params = new URLSearchParams(window.location.search);
+
+      let role = params.get('role');
+
+      if (!role) {
+        try {
+          role = localStorage.getItem(ROLE_KEY);
+        } catch (error) {}
+      }
+
+      if (role !== 'penjual' && role !== 'pembeli') {
+        role = 'pembeli';
+      }
+
+      try {
+        localStorage.setItem(ROLE_KEY, role);
+      } catch (error) {}
+
+      // LINK LOGIN DAN BACK
+      const loginUrl =
+        '../auth-login/Login.html?role=' + encodeURIComponent(role);
+
+      document.getElementById('btn-back').href = loginUrl;
+      document.getElementById('link-login').href = loginUrl;
+      document.getElementById('footer-login').href = loginUrl;
+
+      // ELEMENT
+      const signupForm = document.getElementById('signup-form');
+      const nameInput = document.getElementById('reg-name');
+      const emailInput = document.getElementById('reg-email');
+      const phoneInput = document.getElementById('reg-phone');
+      const passwordInput = document.getElementById('reg-password');
+      const confirmPasswordInput = document.getElementById('reg-confirm-password');
+      const agreeCheckbox = document.getElementById('signup-agree');
+
+      const registerButton = document.getElementById('btn-register');
+      const registerButtonText = document.getElementById('register-button-text');
+
+      const toastBanner = document.getElementById('toast-banner');
+
+      let toastTimer = null;
+
+      // NOTIFIKASI
+      function showToast(message) {
+
+        toastBanner.textContent = message;
+        toastBanner.hidden = false;
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(function () {
+          toastBanner.hidden = true;
+        }, 2500);
+
+      }
+
+      // SHOW / HIDE PASSWORD
+      document.querySelectorAll('.toggle-pass-btn').forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+          const targetId = button.getAttribute('data-target');
+          const input = document.getElementById(targetId);
+          const icon = button.querySelector('.material-symbols-outlined');
+
+          const isHidden = input.type === 'password';
+
+          input.type = isHidden ? 'text' : 'password';
+
+          icon.textContent = isHidden ? 'visibility' : 'visibility_off';
+
+          button.setAttribute(
+            'aria-label',
+            isHidden ? 'Sembunyikan password' : 'Tampilkan password'
+          );
+
+        });
+
+      });
+
+      // AMBIL DATA AKUN
+      function getRegisteredUsers() {
+
+        try {
+
+          const users = JSON.parse(
+            localStorage.getItem(USERS_KEY) || '[]'
+          );
+
+          return Array.isArray(users) ? users : [];
+
+        } catch (error) {
+
+          return [];
+
+        }
+
+      }
+
+      // SIMPAN DATA AKUN
+      function saveRegisteredUsers(users) {
+
+        try {
+
+          localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+          return true;
+
+        } catch (error) {
+
+          showToast('Gagal menyimpan akun. Periksa penyimpanan browser.');
+
+          return false;
+
+        }
+
+      }
+
+      // PROSES REGISTER
+      signupForm.addEventListener('submit', function (event) {
+
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        const phone = phoneInput.value.trim();
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        // CEK DATA KOSONG
+        if (!name || !email || !phone || !password || !confirmPassword) {
+
+          showToast('Lengkapi seluruh data pendaftaran.');
+
+          return;
+
+        }
+
+        // CEK FORMAT EMAIL
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+          showToast('Format email tidak valid.');
+
+          emailInput.focus();
+
+          return;
+
+        }
+
+        // CEK NOMOR TELEPON
+        const cleanPhone = phone.replace(/[\s-]/g, '');
+
+        const phonePattern = /^\+?[0-9]{9,15}$/;
+
+        if (!phonePattern.test(cleanPhone)) {
+
+          showToast('Nomor telepon tidak valid.');
+
+          phoneInput.focus();
+
+          return;
+
+        }
+
+        // CEK PASSWORD
+        if (password.length < 6) {
+
+          showToast('Password minimal 6 karakter.');
+
+          passwordInput.focus();
+
+          return;
+
+        }
+
+        // CEK KONFIRMASI PASSWORD
+        if (password !== confirmPassword) {
+
+          showToast('Konfirmasi password tidak cocok.');
+
+          confirmPasswordInput.focus();
+
+          return;
+
+        }
+
+        // CEK PERSETUJUAN
+        if (!agreeCheckbox.checked) {
+
+          showToast('Silakan setujui syarat dan ketentuan.');
+
+          agreeCheckbox.focus();
+
+          return;
+
+        }
+
+        // AMBIL AKUN YANG SUDAH TERDAFTAR
+        const users = getRegisteredUsers();
+
+        // CEK EMAIL DUPLIKAT
+        const emailExists = users.some(function (user) {
+
+          return String(user.email || '').toLowerCase() === email;
+
+        });
+
+        if (emailExists) {
+
+          showToast('Email sudah terdaftar. Gunakan email lain.');
+
+          emailInput.focus();
+
+          return;
+
+        }
+
+        // CEK NOMOR TELEPON DUPLIKAT
+        const phoneExists = users.some(function (user) {
+
+          const savedPhone = String(user.phone || '').replace(/[\s-]/g, '');
+
+          return savedPhone === cleanPhone;
+
+        });
+
+        if (phoneExists) {
+
+          showToast('Nomor telepon sudah terdaftar.');
+
+          phoneInput.focus();
+
+          return;
+
+        }
+
+        // BUAT DATA AKUN
+        const newUser = {
+          id: 'USER-' + Date.now(),
+          name: name,
+          email: email,
+          phone: cleanPhone,
+          password: password,
+          role: role,
+          createdAt: new Date().toISOString()
+        };
+
+        // SIMPAN AKUN
+        users.push(newUser);
+
+        if (!saveRegisteredUsers(users)) {
+          return;
+        }
+
+        // JANGAN LOGIN OTOMATIS
+        // KEMBALI KE HALAMAN LOGIN
+        registerButton.disabled = true;
+        registerButtonText.textContent = 'Berhasil Daftar...';
+
+        showToast(
+          'Akun ' +
+          (role === 'penjual' ? 'Penjual' : 'Pembeli') +
+          ' berhasil dibuat. Silakan Login.'
+        );
+
+        setTimeout(function () {
+
+          window.location.href = loginUrl;
+
+        }, 1200);
+
+      });
+
+      // GOOGLE SIGN UP
+      document.getElementById('btn-google-signup').addEventListener('click', function () {
+
+        showToast('Pendaftaran Google belum terhubung.');
+
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
